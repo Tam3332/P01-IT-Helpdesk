@@ -2,15 +2,15 @@ ID,Chế độ,Kiểm tra,Expected,Owner,Build,Actual,EV,Trạng thái
 WAF-01,DetectionOnly,Startup module/rules/nginx -t,Parse thành công,Nhi/Chính,,,,NOT RUN
 WAF-02,DetectionOnly,Giữ project volumes network port,Chỉ thay gateway; dữ liệu giữ nguyên,Chính,,,,NOT RUN
 WAF-03,DetectionOnly,TLS headers rate limit và API docs,Tương đương control gateway trước,Nhi/Chính,,,,NOT RUN
-WAF-04,DetectionOnly,P1 hợp lệ,Không chặn nhầm,Trí/Chính/Khánh,,,,NOT RUN
-WAF-05,DetectionOnly,P3 approve hợp lệ,Không chặn nhầm,Trí/Chính/Khánh,,,,NOT RUN
-WAF-06,DetectionOnly,P3 reject hợp lệ,Không chặn nhầm,Trí/Chính/Khánh,,,,NOT RUN
-WAF-07,DetectionOnly,Upload gần10MB/JSON/ký tự hợp lệ,Đúng giới hạn ứng dụng không falsepositive,Khánh/Nhi,,,,NOT RUN
+WAF-04,DetectionOnly,P1 hợp lệ,Không chặn nhầm,Trí/Chính/Khánh,v0.6-final 701c00c,"P1 ticket 1055: 201, 200×4; Nhi tra audit: rules=[], message_count=0",EV-HD-28_WAF_detection_final,PASS (DetectionOnly)
+WAF-05,DetectionOnly,P3 approve hợp lệ,Không chặn nhầm,Trí/Chính/Khánh,v0.6-final 701c00c,P3 duyệt ticket 1056/yêu cầu 7: 201…200; audit sạch,EV-HD-28_WAF_detection_final,PASS (DetectionOnly)
+WAF-06,DetectionOnly,P3 reject hợp lệ,Không chặn nhầm,Trí/Chính/Khánh,v0.6-final 701c00c,P3 từ chối ticket 1057/yêu cầu 8: 201…200; audit sạch,EV-HD-28_WAF_detection_final,PASS (DetectionOnly)
+WAF-07,DetectionOnly,Upload gần10MB/JSON/ký tự hợp lệ,Đúng giới hạn ứng dụng không falsepositive,Khánh/Nhi,v0.6-final 701c00c,Upload 9.5MB vào ticket mở 201; vào ticket đóng 422 (nghiệp vụ); bình luận tiếng Việt + ký tự đặc biệt 201; audit sạch,EV-HD-28_WAF_detection_final,PASS (DetectionOnly)
 WAF-08,Cả hai,Audit privacy và correlation,Không header/bodysecret; đủ trace tối thiểu,Nhi/Hoà,,,,NOT RUN
-WAF-09,On sau duyệt,Ca chặn WAF đã duyệt,HTTP403 có audit interrupted đúng lớp,Khánh,,,,NOT RUN
+WAF-09,On sau duyệt,Ca chặn WAF đã duyệt,HTTP403 có audit interrupted đúng lớp,Khánh,v0.6-final 701c00c,Chờ Chính chuyển On sau video demo và Nhi xác nhận,,NOT RUN (chờ On)
 WAF-10,On sau duyệt,UI khi nhận WAF403,Thông báo thân thiện không rawserver/rule/stack,Chính,,,,NOT RUN
-WAF-11,Cả hai,403 RBAC từ Backend,Mã/body backend không bị gán thành WAF,Khánh/Chính,,,,NOT RUN
-WAF-12,On sau duyệt,Luồng hợp lệ regression,Không chặn nhầm P1/P3/upload/API,Khánh/SE,,,,NOT RUN
+WAF-11,Cả hai,403 RBAC từ Backend,Mã/body backend không bị gán thành WAF,Khánh/Chính,v0.6-final 701c00c,"DetectionOnly: Employee GET /admin/users → 403 code FORBIDDEN (backend), không phải GATEWAY_FORBIDDEN. Chế độ On: chờ",EV-HD-28_WAF_detection_final,PASS DetectionOnly · On: NOT RUN
+WAF-12,On sau duyệt,Luồng hợp lệ regression,Không chặn nhầm P1/P3/upload/API,Khánh/SE,v0.6-final 701c00c,Chờ Chính chuyển On sau video demo và Nhi xác nhận,,NOT RUN (chờ On)
 WAF-13,On sau duyệt,Audit WAF sang MonitoringR3,Alert đủ schema/correlation đúng lượt,Hoà,,,,NOT RUN
 WAF-14,Cả hai,CPU RAM và rollback,Đo VM nhóm và có phương án phục hồi gateway,Chính/Nhi,,,,NOT RUN
-WAF-15,Trước On,Chốt PL1 và anomaly5/4,Reviewer/ngày/scope/lịch được ghi nhận,Nhi/Khánh,,,,Chờ xác nhận
+WAF-15,Trước On,Chốt PL1 và anomaly5/4,Reviewer/ngày/scope/lịch được ghi nhận,Nhi/Khánh,,"28/11 ~23:00 Nhi tra audit WAF 21/21 request hợp lệ: rules=[], không false positive; Nhi đang xác minh runtime policy và nginx -t trước khi cho On",,Chờ Nhi chốt On

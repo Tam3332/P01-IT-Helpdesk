@@ -1,0 +1,18 @@
+== BUG-HD-012 AFTER
+2026-11-28 22:24:27+0700 | v0.6-final (701c00c) | WAF=detection | 012.A mật khẩu CŨ của employee bị từ chối | expected=401 actual=401 | PASS
+2026-11-28 22:24:34+0700 | v0.6-final (701c00c) | WAF=detection | 012.A mật khẩu CŨ của employee2 bị từ chối | expected=401 actual=401 | PASS
+2026-11-28 22:24:42+0700 | v0.6-final (701c00c) | WAF=detection | 012.A mật khẩu CŨ của staff bị từ chối | expected=401 actual=401 | PASS
+2026-11-28 22:24:50+0700 | v0.6-final (701c00c) | WAF=detection | 012.A mật khẩu CŨ của staff2 bị từ chối | expected=401 actual=401 | PASS
+2026-11-28 22:24:58+0700 | v0.6-final (701c00c) | WAF=detection | 012.A mật khẩu CŨ của manager bị từ chối | expected=401 actual=401 | PASS
+2026-11-28 22:25:05+0700 | v0.6-final (701c00c) | WAF=detection | 012.A mật khẩu CŨ của admin bị từ chối | expected=401 actual=401 | PASS
+Tài khoản test X: khanh.final.2225@helpdesk.local id=9
+2026-11-28 22:25:15+0700 | v0.6-final (701c00c) | WAF=detection | 012.1 reset body trống | expected=400 actual=400 | PASS
+2026-11-28 22:25:15+0700 | v0.6-final (701c00c) | WAF=detection | 012.1b reset newPassword rỗng | expected=400 actual=400 | PASS
+2026-11-28 22:25:15+0700 | v0.6-final (701c00c) | WAF=detection | 012.4 reset 7 ký tự | expected=400 actual=400 | PASS
+2026-11-28 22:25:16+0700 | v0.6-final (701c00c) | WAF=detection | 012.5 reset 101 ký tự | expected=400 actual=400 | PASS
+2026-11-28 22:25:25+0700 | v0.6-final (701c00c) | WAF=detection | 012.6 reset hợp lệ (8–100 ký tự) | expected=200 actual=200 | PASS
+2026-11-28 22:25:25+0700 | v0.6-final (701c00c) | WAF=detection | 012.6b token cũ của X sau reset | expected=401 actual=401 | PASS
+2026-11-28 22:25:26+0700 | v0.6-final (701c00c) | WAF=detection | 012.7 Admin tự reset chính mình | expected=403 actual=403 | PASS
+2026-11-28 22:25:36+0700 | v0.6-final (701c00c) | WAF=detection | 012.3 số chunk tĩnh chứa chuỗi cũ (34 file quét) | expected=0 actual=0 | PASS
+2026-11-28 22:25:36+0700 | v0.6-final (701c00c) | WAF=detection | 012.8 chunk cũ /assets/UsersPage-m1T3_b_N.js | expected=404 actual=404 | PASS
+Ghi chú: tài khoản audit-test cũng đã đổi mật khẩu (Chính); Khánh không có mật khẩu cũ của tài khoản này → ghi NOT RUN hoặc nhờ Hoà kiểm.

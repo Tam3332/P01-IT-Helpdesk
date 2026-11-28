@@ -62,6 +62,32 @@ Payload đúng và payload sai cho kết quả giống hệt nhau và giống ch
 
 **Đề xuất (Informational):** `/admin/audit-logs` bỏ qua bộ lọc khi `result` không hợp lệ (trả toàn bộ 737 bản ghi). Nên trả 400 cho giá trị ngoài `ok|fail`.
 
+## Lượt 2 – v0.6-final (701c00c), WAF DetectionOnly
+
+28/11/2026, 23:02–23:10 (UTC+7) · Khánh (SE193903) · cùng VM lab, cùng công cụ và cấu hình quét như lượt 1 (`zap-baseline.py` + `zap-api-scan.py` với `openapi-readonly.yaml`, `-T 12` mỗi role).
+
+| Lượt | FAIL-NEW | WARN-NEW lượt 1 → lượt 2 | PASS lượt 1 → lượt 2 |
+|---|---|---|---|
+| baseline (anon) | 0 | 8 → **7** | 60 → **61** |
+| api-employee | 0 | 5 → **4** | 115 → **116** |
+| api-staff | 0 | 5 → **4** | 115 → **116** |
+| api-manager | 0 | 5 → **4** | 115 → **116** |
+| api-admin | 0 | 5 → **4** | 115 → **116** |
+
+| Rule | Lượt 1 (rc1) | Lượt 2 (final) | Kết luận |
+|---|---|---|---|
+| 90003 Sub Resource Integrity Attribute Missing | có (baseline) | **không còn** | **BUG-HD-010 đã sửa** (#64 tự host font) |
+| 10035 Strict-Transport-Security Multiple Header Entries | có (4 role) | **không còn** | **BUG-HD-011 đã sửa** (#66 tắt HSTS ở backend); khớp kiểm tra header: HSTS 1 dòng ở 200/401/404 |
+| 10055 CSP: style-src unsafe-inline | có | còn (baseline) | BUG-HD-009 – Accepted risk riêng lab v0.6-final (02 §8.2) |
+| 40018, 100001, 10096 | có | còn | False positive như lượt 1 |
+| 90004, 10063 | có | còn | Hardening gap (Low) – chờ duyệt |
+| 10049, 10015, 10109, 10027 | có | còn | Informational / false positive như lượt 1 |
+
+- Lượt quét 22:57 không hợp lệ (Docker Desktop chưa chạy, container ZAP không khởi động) – đã ghi chú trong `zap-summary.txt`.
+- Đếm rule còn lại chỉ tính dòng `WARN-NEW`/`FAIL-NEW` (dòng `PASS` trong log cũng ghi ID rule).
+- Đề xuất bổ sung: CSP vẫn cho phép `fonts.googleapis.com` và `fonts.gstatic.com` dù font đã tự host → bỏ 2 domain khỏi `nginx/nginx.conf` và `nginx/nginx-waf.conf`.
+- Evidence: `final_20261128/zap-summary.txt`, `screenshots/EV-HD-27_ZAP_after_final_20261128.png`. Report thô giữ ngoài repo.
+
 ## Evidence
 - `screenshots/EV-HD-27_ZAP_after_rc1_20261127.png` (tổng hợp lượt quét + kiểm tra tay 40018).
 - Report HTML/JSON thô giữ ngoài repo (có thể chứa header). Bản đầy đủ chuyển cho Khiêm khi cần.
