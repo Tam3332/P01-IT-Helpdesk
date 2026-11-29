@@ -43,3 +43,10 @@ Khiêm đã đối chiếu trực tiếp video R-07 (112,133 giây) trên final 
 
 
 Nguồn Nhi mới trên Drive Doc05: `.env` 0664 chưa đạt 0600, `X-Content-Type-Options` còn lặp, non-root 3/5 (frontend master/monitoring còn root); chưa kiểm Kali remote, Docker qua UFW hoặc DB least privilege. Các mục này Open, khác phạm vi BUG-HD-011 HSTS đã đóng. ZIP/report nguồn chưa được mở độc lập.
+
+
+## Bổ sung sau review PR #74
+
+PR #74 đã được Khiêm review và merge c1d210a; evidence kiểm chứng trên v0.6-final 701c00c ngày 28–29/11. Đã đọc 27 ảnh, 23 audit records và 2 alert records trong gói trích mẫu đã che dữ liệu. Correlation có 15/15 request ID khớp 16 audit records: R1/R2 8/9, recovery 3/3, nghiệp vụ 4/4. Chín bản ghi nghiệp vụ final gồm SLA_BREACHED, COMMENT_ADDED, FILE_UPLOAD_REJECTED, REOPEN_APPROVED và FILE_UPLOADED. R1/R2 detection và phục hồi tài khoản test id 9 PASS trong phạm vi gói; SEC-TC-HD-02/04 vẫn PARTIAL, R-01 OPEN. Mẫu có 22 alias, REQ-018 dùng chung cho LOGIN_FAILED và ACCOUNT_LOCKED; alert không có request ID, đối chiếu qua timestamp/event/rule. Không coi mẫu đã che là raw log đầy đủ. Retention 30 ngày, daily rotation, non-root (monitor UID 0), R3, phê duyệt ngưỡng R2, persistence/JWT lifecycle/lockout expiry và forced password change còn thiếu. Recovery id 9 không thay audit-test của BUG-HD-012, vẫn High/Open. Checkout SHA và backend image ID được chứng minh riêng, chưa xác minh image-to-source manifest. Nguồn: evidence/T6-10/final/README.md và PR #74; log/ảnh gốc được giữ nguyên. Các ghi chú trước đây chờ nguồn Hoà cần đọc cùng bản bổ sung này; chưa chốt security sign-off toàn bộ.
+
+[Nguồn PR #74](https://github.com/Tam3332/P01-IT-Helpdesk/pull/74), [gói evidence đã review](https://github.com/Tam3332/P01-IT-Helpdesk/blob/72691d79cc7867884d0dfe319f93901b5e244f15/evidence/T6-10/final/README.md).
