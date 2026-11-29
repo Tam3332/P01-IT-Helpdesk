@@ -104,7 +104,10 @@ Mở http://localhost:8081 (dòng `ports` này chỉ để thử, không có tro
 - `.git/index` bị chuyển chủ sở hữu sang root sau khi chạy `preflight` bằng root. Xử lý: trả quyền sở hữu `.git` về chủ thư mục triển khai.
 
 ### Phạm vi và hạn chế
-- WAF chạy `DetectionOnly` lúc triển khai và được chuyển sang `On` ngày 29/11/2026 theo xác nhận của Nhi (đối chiếu audit 21/21 request, không có false positive trong các request đã thử). Bản sao lưu `.env` trước khi đổi giữ trên VM để quay lui.
+- WAF chạy `DetectionOnly` lúc triển khai và được chuyển sang `On` khoảng 01:00 ngày 29/11/2026 (Chính bật, Nhi xác nhận). Bản sao lưu `.env` trước khi đổi giữ trên VM để quay lui.
+- Retest WAF `On` (Khánh, 29/11): chặn đúng XSS/SQLi, luồng P1/P3 không bị chặn. Upload qua trình duyệt không bị chặn; 403 khi test bằng curl là do header `Expect: 100-continue` (rule 920450).
+- Hạn chế, xử lý ở v0.6.1 (Khánh quyết định theo ủy quyền của Khiêm, 29/11 15:42): bình luận chứa `< > && { }` bị 403 (FP-2); truy cập bằng IP bị rule 920350 cộng 3 điểm anomaly (OBS-1).
+- Audit WAF để `MODSEC_AUDIT_LOG_PARTS=AZ` nên không ghi rule khớp; khi điều tra thì bật `AHZ` tạm thời rồi trả về `AZ`. Kết luận "21/21 không false positive" ngày 28/11 chưa đủ căn cứ.
 - BUG-HD-009 (CSP còn `style-src 'unsafe-inline'`) là rủi ro còn lại đã được duyệt riêng cho lab v0.6-final.
 - Container giám sát chạy từ file compose khác (compose báo là orphan): không dùng `--remove-orphans`.
 - Container giám sát vẫn chạy với UID 0 (hạn chế đã ghi nhận). Hòa đã kiểm tra trên bản final: SHA khớp tag, volume `audit_logs` mount chế độ chỉ đọc, tiến trình `--follow` đang chạy.
