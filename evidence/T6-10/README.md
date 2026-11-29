@@ -4,7 +4,7 @@
 
 **Owner:** Huỳnh Minh Hòa — IA  
 
-**Ngày cập nhật:** 26/11/2026  
+**Ngày cập nhật:** 29/11/2026 (nội dung gốc ngày 26/11/2026)
 
 **Task:** T6-10, kế thừa T5-03 và T5-10  
 
@@ -94,4 +94,60 @@ Các ca retest còn thiếu, Monitoring live trên v0.6 và hoàn thiện tài l
 Audit Event đã được kiểm chứng trên v0.5 ngày 24/11/2026.
 Build v0.5 đã ngừng hoạt động, chưa truy xuất lại JSONL gốc.
 Các ảnh T6-12 được dẫn chiếu để bổ trợ bằng chứng.
-Chưa retest REOPEN_APPROVED trên v0.6.
+Tại thời điểm 26/11/2026, chưa retest REOPEN_APPROVED trên v0.6. Kết quả retest trên v0.6-final được cập nhật tại mục 6.
+
+## 6. Evidence kiểm chứng v0.6-final — 28–29/11/2026
+
+- Build: v0.6-final.
+- Source commit: 701c00c9d5b6103fb014b17dc4441c92ccf4e454.
+- Phạm vi: T6-03, T6-10, EV-HD-22 và EV-HD-24.
+- Test cases: SEC-TC-HD-02, SEC-TC-HD-04.
+
+### 6.1. Kết quả kiểm chứng bổ sung
+
+| Hạng mục | Kết quả |
+|---|---|
+| Runtime và volume mounts | PASS |
+| Monitoring sidecar live | PASS |
+| Audit Event Coverage trên final | 9 bản ghi nghiệp vụ |
+| REOPEN_APPROVED trên final | PASS |
+| R1 live detection | PASS |
+| R2 live detection | PASS |
+| Account Recovery | PASS trong phạm vi khôi phục và đăng nhập |
+| Request ID correlation | 15/15 request IDs, 16 audit records |
+| Audit JSONL đã che dữ liệu | 23 records, JSON_VALID=YES |
+| Alert JSONL | 2 records, JSON_VALID=YES |
+| Evidence inventory | 27 PNG, 2 JSONL, 1 README |
+
+### 6.2. Evidence package
+
+- [README kiểm chứng v0.6-final](final/README.md)
+- [Runtime evidence](final/runtime/)
+- [Audit evidence](final/audit/)
+- [Monitoring evidence](final/monitoring/)
+- [Redacted Audit Events](final/samples/audit_events_redacted.jsonl)
+- [Redacted Alerts](final/samples/alerts_redacted.jsonl)
+
+### 6.3. PR và tài liệu liên quan
+
+- PR #55: Audit và Monitoring evidence trước final.
+- PR #69: Deployment v0.6-final.
+- PR #70: Evidence retest final và Access Matrix v1.4.
+- PR #71: WAF On, backup/restore và hạn chế triển khai.
+- PR #72: Bổ sung nhãn REOPEN_REJECTED cho phiên bản sau final.
+- PR #73: Cập nhật hạn chế WAF On sau retest.
+
+### 6.4. Kết luận và hạn chế
+
+- SEC-TC-HD-02: PARTIAL.
+- SEC-TC-HD-04: PARTIAL.
+- R-01: OPEN, chờ IA Lead review và phê duyệt.
+- Monitoring R1/R2 live đã được xác minh.
+- Retention, log rotation, non-root runtime và các điều kiện kiểm thử còn thiếu chưa được xác nhận đầy đủ.
+- Account Recovery không đồng nghĩa với hoàn thành toàn bộ kiểm thử forced password change hoặc JWT lifecycle.
+- Việc kiểm kê ảnh đã hoàn thành; rà soát thông tin nhạy cảm trước khi công bố vẫn thuộc trách nhiệm của người bàn giao.
+- Không thay thế hoặc đánh PASS ngược các kết quả của build trước.
+
+Chi tiết kết quả, phạm vi kiểm chứng và các hạn chế được trình bày trong [Final Evidence README](final/README.md).
+
+Evidence được chuẩn bị để phục vụ review T6-03/T6-10. Trạng thái nghiệm thu cuối cùng thuộc quyết định của IA Lead và nhóm.

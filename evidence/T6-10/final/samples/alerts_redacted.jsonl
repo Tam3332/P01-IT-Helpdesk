@@ -1,0 +1,2 @@
+{"detected_at": "2026-11-29T07:21:04Z", "rule_id": "R2_UNAUTHORIZED_TICKET_ACCESS", "severity": "MEDIUM", "event_count": 3, "window_seconds": 300, "status": "DETECTED"}
+{"detected_at": "2026-11-29T07:21:53Z", "rule_id": "R1_BRUTE_FORCE_LOGIN", "severity": "HIGH", "event_count": 5, "window_seconds": 300, "status": "DETECTED"}
