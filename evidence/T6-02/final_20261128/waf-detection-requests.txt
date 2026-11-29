@@ -1,0 +1,27 @@
+== WAF DetectionOnly – request hợp lệ (Nhi đối chiếu audit theo X-Request-Id)
+22:52:41 | WAF-04 tạo | POST /tickets -> 201 | X-Request-Id: 1cac2a7a5125cb87abb0763c9cd3f6a5
+22:52:41 | WAF-04 phân công | PUT /tickets/1055/assign -> 200 | X-Request-Id: 87816eb90d3290ce784bfb7fdfa294a2
+22:52:42 | WAF-04 IN_PROGRESS | PATCH /tickets/1055/status -> 200 | X-Request-Id: ddbf7b13d32d8880a730d37dc74fd874
+22:52:42 | WAF-04 RESOLVED | PATCH /tickets/1055/status -> 200 | X-Request-Id: 263d1684cfdcf77c9881a084b72ec57d
+22:52:42 | WAF-04 Employee đóng | POST /tickets/1055/close -> 200 | X-Request-Id: 6870feecb8e544e155a1aa900832ac32
+22:52:43 | WAF-05 tạo | POST /tickets -> 201 | X-Request-Id: 9a0d05e995029566926fc4b38f1da222
+22:52:43 | WAF-05 phân công | PUT /tickets/1056/assign -> 200 | X-Request-Id: d080ee6370c6c526fe3480c43cf1f38d
+22:52:44 | WAF-05 IN_PROGRESS | PATCH /tickets/1056/status -> 200 | X-Request-Id: a874ad7014f6ce3bcb78359b2d29feca
+22:52:44 | WAF-05 RESOLVED | PATCH /tickets/1056/status -> 200 | X-Request-Id: 5916cd99acb52ae1c74245422008b1e1
+22:52:44 | WAF-05 Employee mở lại | POST /tickets/1056/reopen -> 201 | X-Request-Id: 43571f03c68356dc197d2472bfec862a
+22:52:45 | WAF-05 Manager duyệt | POST /reopen-requests/7/approve -> 200 | X-Request-Id: 8534d54783afe8062925efa9528f9a9d
+22:52:45 | WAF-06 tạo | POST /tickets -> 201 | X-Request-Id: b366e51834c816ce56c27bed808b3824
+22:52:46 | WAF-06 phân công | PUT /tickets/1057/assign -> 200 | X-Request-Id: 047e6fd1d636c713047e6de6069a12aa
+22:52:46 | WAF-06 IN_PROGRESS | PATCH /tickets/1057/status -> 200 | X-Request-Id: 35e42abdcaf673d527ac29334de42445
+22:52:47 | WAF-06 RESOLVED | PATCH /tickets/1057/status -> 200 | X-Request-Id: d0c890ac50a6c5d1e8a26c465af1271f
+22:52:47 | WAF-06 Employee mở lại | POST /tickets/1057/reopen -> 201 | X-Request-Id: 1a4594df5a2ebc0ab2136b416cb46bbb
+22:52:47 | WAF-06 Manager từ chối | POST /reopen-requests/8/reject -> 200 | X-Request-Id: 76d73f047e69e8d804a2d8e2eaf7fbc0
+22:52:51 | WAF-07 upload 9.5MB (ticket CLOSED → 422 là đúng nghiệp vụ) | -> 422 | X-Request-Id: be39d6018249de6a1242fc1f001968a4
+22:52:57 | WAF-07 upload 9.5MB vào ticket đang mở | -> 201 | X-Request-Id: 759d52feced6b282b4fd01bba71e0f79
+22:52:57 | WAF-07 bình luận ký tự đặc biệt | POST /tickets/1056/comments -> 201 | X-Request-Id: 7a4b6daf2d3b346d2fadd2ce2698135f
+22:52:57 | WAF-11 Employee GET /admin/users (403 từ backend) | GET /admin/users -> 403 | X-Request-Id: a94a9ad91ac97738bfd011150dbee758
+WAF-11 code trong body: {
+  "code": "FORBIDDEN",
+  "message": "Bạn không có quyền thực hiện hành động này"
+} (mong đợi KHÁC GATEWAY_FORBIDDEN)
+GHI CHÚ 2026-11-29 (Khánh): file này là bản trích các request hợp lệ 22:52:41–22:52:57 ngày 28/11. Lượt 22:39 và 22:47 không hợp lệ (id ticket lẫn dòng log; curl Windows đổi mã tiếng Việt khi truyền body qua tham số); log thô giữ ngoài repo (~/p01-private/T6-02-final-20261128-2216).

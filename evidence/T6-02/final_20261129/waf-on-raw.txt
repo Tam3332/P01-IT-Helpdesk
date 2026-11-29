@@ -1,0 +1,20 @@
+== WAF On | v0.6-final (701c00c) | bắt đầu 2026-11-29 14:23:17+0700
+--- WAF-09a: 11 probe GET-only (smoke.py)
+Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases.
+--- WAF-09b: payload trong request có đăng nhập (phải 403 GATEWAY_FORBIDDEN)
+14:23:25 | WAF-09b XSS trong tiêu đề ticket | POST /tickets -> 403 | X-Request-Id: c6d7621d5ba0e5833da0b53571ab0981
+    code=GATEWAY_FORBIDDEN
+14:23:25 | WAF-09c SQLi trong tham số search | GET /tickets?search=x%27%20UNION%20SELECT%20NULL-- -> 403 | X-Request-Id: 024ccac3d06d92c3f2214fe2b4088b2c
+    code=GATEWAY_FORBIDDEN
+--- WAF-12 + WAF-11 ở On: chạy lại waf_flows (log riêng waf-detection-requests.txt, có ghi mốc On)
+--- SEC-TC-HD-07 chế độ on
+== kết thúc 2026-11-29 14:24:55+0700
+14:27:43 | DIAG đóng 1058 (không body) | POST /tickets/1058/close -> 403 | X-Request-Id: 98ae07d187affcdaf37dc68037c1fb17
+14:27:44 | DIAG đóng 1058 (body {}) | POST /tickets/1058/close -> 200 | X-Request-Id: e5a00b069620ce53a6077430af7f3872
+14:27:45 | DIAG bình luận chữ thường | POST /tickets/1059/comments -> 201 | X-Request-Id: f9a2981be5be1acee65ba6318ae9c1dc
+14:27:46 | DIAG upload file nhỏ | -> 201 | X-Request-Id: e033b00413dafe83ef95021f4206ba3e | code=
+14:31:57 | DIAG đóng 1058 Content-Length: 0 (giống trình duyệt) | -> 422 | X-Request-Id: f2ee18cb56b3b526f87f5967d98fee51 | code=
+14:32:16 | DIAG upload 9.5MB chữ a (lặp) | -> 403 | X-Request-Id: 5ed274c25ffa6bdc1d99ec8f69863ce8 | code=GATEWAY_FORBIDDEN
+14:32:18 | DIAG upload 1MB base64 ngẫu nhiên | -> 201 | X-Request-Id: cc8becb0a03d1939a089add6b3ba26ee | code=
+14:32:20 | DIAG upload 3MB base64 ngẫu nhiên | -> 403 | X-Request-Id: c478046f3ec91225af4947a9783af3c7 | code=GATEWAY_FORBIDDEN
+GHI CHÚ 2026-11-29 (Khánh): bản sao log gốc từ thư mục ngoài repo ~/p01-private/T6-02-final-20261129-1419 (script t6_final_retest.sh, phiên 14:19). Đã che IP VM và email tài khoản test X; không sửa dòng nào khác.

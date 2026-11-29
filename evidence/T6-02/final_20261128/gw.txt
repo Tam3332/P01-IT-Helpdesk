@@ -1,0 +1,6 @@
+== Gateway / header
+/login -> 200 | HSTS=1 dòng | X-Request-Id=1
+/api/v1/tickets -> 401 | HSTS=1 dòng | X-Request-Id=1
+/swagger-ui.html -> 404 | HSTS=1 dòng | X-Request-Id=1
+Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+token mới có iatMs: CÓ
