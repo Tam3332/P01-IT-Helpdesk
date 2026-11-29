@@ -1,9 +1,10 @@
 # T6-02 – Danh sách ca retest after
 Nguồn: 04 §4 Defect Log, Access Matrix v1.2 (f519d84).
-Build retest: lượt 1 trên v0.6-rc1 (ed229a3); lượt 2 trên v0.6-final (701c00c).
+Build retest: lượt 1 trên v0.6-rc1 (ed229a3); lượt 2 và lượt 3 trên v0.6-final (701c00c).
 
 **Lượt 1:** 27/11/2026, 21:00–22:35 (UTC+7) · Khánh (SE193903) · VM lab nhóm `helpdesk-security-lab` qua Tailscale (`https://<IP-VM>:8443`) · build v0.6-rc1 (ed229a3) · **WAF: không có** (gateway `nginx:1.27-alpine`, PR #52 chưa deploy) · máy test: Git Bash trên Windows.
 **Lượt 2:** 28/11/2026, 22:16–23:10 (UTC+7) · Khánh (SE193903) · cùng VM lab · build **v0.6-final (tag, 701c00c)** · **WAF: DetectionOnly** (gateway `owasp/modsecurity-crs`, PL1, ngưỡng 5/4) · máy test: Git Bash trên Windows · script `t6_final_retest.sh` (ngoài repo). Mật khẩu demo đã đổi (Cường gửi nhóm qua kênh riêng).
+**Lượt 3:** 29/11/2026, 14:20–15:42 (UTC+7) · Khánh (SE193903) · cùng VM lab · build v0.6-final (701c00c) · **WAF: On** (chuyển ~01:00 29/11, Nhi xác nhận; PL1, ngưỡng 5/4) · máy test: Git Bash trên Windows · Nhi tra rule qua audit AHZ bật tạm thời.
 
 | BUG-ID | Mô tả ngắn | SEC-TC | Commit/PR fix | Có trong build | Người retest | Kết quả after |
 |---|---|---|---|---|---|---|
@@ -55,7 +56,7 @@ Ghi chú: các BUG còn lại trong 04 §4 (001, 002, 004, 005, 007) đã Closed
 | SEC-TC-HD-07 | XSS/SQLi/IDOR qua search, leo quyền endpoint mới (API) | 28/28 PASS (WAF=none) | `evidence/T5-02/EV-HD-27-XSS_api_none_20261127_2155.txt` · `screenshots/EV-HD-27_SEC-TC-07_none_rc1_20261127.png` |
 
 - 06.4.8 lượt đầu `actual=000`: `mktemp` trả đường dẫn `/tmp` mà curl Windows không đọc được (lỗi môi trường). Chạy lại bằng file cục bộ → 422 PASS.
-- SEC-TC-HD-07 chế độ DetectionOnly / On: **NOT RUN**, VM chưa có WAF (xem `evidence/T6-15/checklist.csv`).
+- SEC-TC-HD-07 chế độ DetectionOnly / On: **NOT RUN** ở lượt 1, VM chưa có WAF (xem `evidence/T6-15/checklist.csv`). DetectionOnly chạy ở lượt 2, On chạy ở lượt 3.
 - 07.5h/i: `/dashboard/stats` trả 200 cho Employee/IT Staff (đã lọc theo role), khác `openapi.yaml` (chỉ IT_MANAGER). Không phải lỗ hổng; cần Trí/Khiêm chốt Expected và cập nhật tài liệu.
 
 ## Ca bổ sung SEC-TC-HD-06 (P3 / reopen, theo code ReopenController)
@@ -128,8 +129,33 @@ Ghi chú: các BUG còn lại trong 04 §4 (001, 002, 004, 005, 007) đã Closed
 | WAF-11 Employee `GET /admin/users` | 403 `code: FORBIDDEN` từ backend, không phải `GATEWAY_FORBIDDEN` |
 
 - **Nhi tra audit WAF 21/21 request ID (28/11, ~23:00): `message_count=0`, `rules=[]`, không có false positive.**
+  - *Bổ sung 29/11:* audit để `MODSEC_AUDIT_LOG_PARTS=AZ` nên không ghi phần H (rule khớp); `rules=[]` không đủ căn cứ kết luận "không có false positive". Xem lượt 3.
 - Hai lượt trước (22:39, 22:47) không hợp lệ do lỗi script/môi trường Windows (id ticket lẫn dòng log; curl Windows đổi mã tiếng Việt khi truyền body qua tham số → chuyển sang gửi qua stdin). Đã ghi GHI CHÚ trong log.
-- Chế độ **On** (WAF-09, WAF-12, SEC-TC-07 on): **chờ** Chính chuyển gateway sau khi quay video demo và Nhi xác nhận.
+- Chế độ **On** (WAF-09, WAF-12, SEC-TC-07 on): đã chạy ngày 29/11, xem lượt 3.
 
 ### ZAP after lượt 2 (23:02–23:10, WAF DetectionOnly)
 Xem `ZAP_after_triage.md` mục "Lượt 2". Tóm tắt: FAIL-NEW 0; **90003 (BUG-HD-010) và 10035 (BUG-HD-011) không còn**; 10055 (BUG-HD-009) còn, đúng như Accepted risk.
+
+## Lượt 3 – v0.6-final (701c00c), WAF On, 29/11/2026
+
+### WAF On (14:23–15:32)
+| Ca | Kết quả | Kết luận |
+|---|---|---|
+| WAF-09 XSS tiêu đề / SQLi `search` | 403 `GATEWAY_FORBIDDEN` ×2 | PASS |
+| SEC-TC-07 (`WAF_MODE=on`) | 24 PASS; 4 ca (07.3b ×3, 07.3h) bị gateway chặn 403 trước backend | Đạt về bảo mật |
+| WAF-11 Employee `GET /admin/users` | 403 `FORBIDDEN` (backend) | PASS |
+| WAF-12 P1/P3 tạo, phân công, đổi trạng thái, mở lại, duyệt, từ chối | 2xx | PASS |
+| Đóng ticket, curl không body / `Content-Length: 0` | 403 / 422 nghiệp vụ (qua WAF) | Không phải lỗi; trình duyệt gửi `Content-Length: 0` |
+| Upload 3 MB, 9.5 MB (curl mặc định) | 403 | Root cause: 920450 (`Expect: 100-continue`) + 920350 (Host là IP) = 8 > 5 → 949110 (Nhi xác nhận qua audit AHZ) |
+| Upload 3 MB, 9.5 MB (curl `-H 'Expect:'`) | 201 ×3 | PASS; trình duyệt không gửi `Expect` |
+| Bình luận chứa `< > && { }` / chữ thường | 403 / 201 | FP-2: ghi limitation (Khánh quyết định theo uỷ quyền của Khiêm, 29/11 15:42) |
+
+- **OBS-1:** 920350 cộng +3 điểm cho mọi request vào lab bằng IP, khiến request chỉ cần khớp thêm một rule mức WARNING là bị chặn. Giữ nguyên ở v0.6-final, ghi limitation, đề xuất dùng hostname ở v0.6.1.
+- **Bài học cho script test WAF bằng curl:** upload phải thêm `-H 'Expect:'`; POST rỗng phải gửi `Content-Length: 0` hoặc `{}`, để giống trình duyệt.
+- **Audit:** compose để `MODSEC_AUDIT_LOG_PARTS=AZ` nên audit không ghi rule khớp. Khi điều tra, bật AHZ tạm thời rồi trả về AZ (Nhi đã trả về AZ sau lượt này).
+- WAF-09a (`scripts/waf/smoke.py --mode On`): NOT RUN, máy test không có Python.
+- Log: `final_20261128/waf-on.txt` (dòng GHI CHÚ 15:28, 15:29, 15:32 và dòng quyết định 15:42), `evidence/T5-02/EV-HD-27-XSS_api_on_20261129_1424.txt`. EV: `screenshots/EV-HD-28_WAF_on_final_20261129.png`.
+
+### R1/R2 (14:20:34–14:22:00, hỗ trợ Hoà, IA-HD05)
+- Tài khoản test riêng X (không dùng tài khoản demo): R2 truy cập 3 ticket không thuộc quyền trong 5 phút, R1 đăng nhập sai liên tiếp đến khi khóa. Request ID đã gửi Hoà; kết quả cảnh báo xem evidence của Hoà.
+- Sau lượt 3: tài khoản X đã khóa lại; báo Chính nạp lại dữ liệu demo.

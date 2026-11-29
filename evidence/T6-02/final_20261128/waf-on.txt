@@ -1,0 +1,7 @@
+2026-11-29 15:24:40+0700 | AUDIT-AHZ upload 3MB base64 ngẫu nhiên | -> 403 | X-Request-Id: 27bf91b39d23b7b2225c8e8d8ca39818 | code=GATEWAY_FORBIDDEN
+2026-11-29 15:24:42+0700 | AUDIT-AHZ upload 3MB chữ a (lặp) | -> 403 | X-Request-Id: bd7b09ec2540e78663d4aab3da253018 | code=GATEWAY_FORBIDDEN
+2026-11-29 15:32:00+0700 | RETEST-NO-EXPECT upload 3MB base64 ngẫu nhiên (-H Expect:) | -> 201 | X-Request-Id: 905049a459f06fb65ce9ffc889bdc304 | code=
+2026-11-29 15:32:02+0700 | RETEST-NO-EXPECT upload 3MB chữ a (-H Expect:) | -> 201 | X-Request-Id: b2bb0450caea7089695f23df75707332 | code=
+2026-11-29 15:32:06+0700 | RETEST-NO-EXPECT upload 9.5MB chữ a (-H Expect:) | -> 201 | X-Request-Id: e5d39954ab3b103dcb81f17d5039d008 | code=
+GHI CHÚ 2026-11-29 15:32 (KẾT LUẬN): tắt header Expect (curl -H 'Expect:') thì upload 3 MB base64, 3 MB chữ a, 9.5 MB chữ a đều 201 (905049a4..., b2bb0450..., e5d39954...). Upload qua trình duyệt không bị WAF On chặn; lỗi 403 trước đó là do công cụ test (curl). Còn lại: 920350 cộng +3 điểm nền cho mọi request truy cập bằng IP.
+GHI CHÚ 2026-11-29 15:42: giữ nguyên WAF On PL1 inbound 5 / outbound 4 ở v0.6-final. FP-2 (bình luận chứa < > && { } → 403) và OBS-1 (920350: truy cập bằng IP +3 điểm nền) ghi nhận là limitation, đề xuất xử lý ở v0.6.1. Khiêm xác nhận bằng review/approve PR #70.
