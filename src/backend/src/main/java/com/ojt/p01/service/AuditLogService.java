@@ -206,6 +206,9 @@ public class AuditLogService {
         if ("REOPEN_APPROVE".equalsIgnoreCase(action) || "REOPEN_APPROVED".equalsIgnoreCase(eventType)) {
             return "Duyệt mở lại ticket";
         }
+        if ("REOPEN_REJECT".equalsIgnoreCase(action) || "REOPEN_REJECTED".equalsIgnoreCase(eventType)) {
+            return "Từ chối mở lại ticket";
+        }
         if ("REOPEN_REQUEST".equalsIgnoreCase(action) || "REOPEN_REQUESTED".equalsIgnoreCase(eventType)) {
             return "Gửi yêu cầu mở lại ticket";
         }
