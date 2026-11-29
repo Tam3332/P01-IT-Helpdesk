@@ -1,44 +1,45 @@
-# Finding Before và trạng thái đối chiếu ngày 28 tháng 11 năm 2026
+# Finding Before và trạng thái final ngày 29 tháng 11 năm 2026
 
-Nguyễn Trọng Khiêm · IA Lead. Dữ liệu VA Before ngày 26/11 giữ nguyên trong CSV/log gốc, build v0.5-mvp 35c573d trên Ubuntu cá nhân. Bảng dưới cập nhật trạng thái xử lý sau đó, không đổi kết quả Before thành AFTER.
+Nguyễn Trọng Khiêm · IA Lead. **Bản cập nhật theo review PR #70 ngày 29/11**; nguồn final PR70 `d42c186f20304745ebbb72adf313e0ed027dd751`. Giữ nguyên CSV/log VA Before26/11 của T6-16; không có lượt test VM mới trong cập nhật này.
 
-Cập nhật sau xác nhận deploy ngày28/11: tag v0.6-final trỏ701c00c (đã đối chiếu remote); PR #69 head97ca96d có ảnh deploy/header và ghi chú rotation 7 tài khoản. Không có lượt test VM độc lập trong review này; kết quả Chính cung cấp được ghi riêng với phần chờ Khánh retest.
-
-| BUG_ID | Severity hiện hành | Owner | Status ngày 28/11 | Evidence / điều kiện còn lại |
+| BUG | Severity | Owner | Trạng thái đề xuất | AFTER và điều kiện còn lại |
 |---|---|---|---|---|
-| BUG-HD-008 | Low lịch sử; phần role/biên giây còn theo dõi | Trí/Cường sửa; Chính deploy; Khánh retest | Đã deploy theo Chính; chờ Khánh retest, vẫn Open/chưa Accepted/Closed | #66 có trong final 701c00c, ảnh #69 khớp SHA. Chờ e1 token cũ cùng giây 401, e2 token mới cùng giây 200 và phiên legacy thiếu iatMs; giữ BEFORE rc1 riêng |
-| BUG-HD-009 | Medium | Chính cải thiện; Nhi review; Khánh retest | Accepted risk riêng lab v0.6-final; chưa Fixed | Khiêm duyệt28/11; nay gắn SHA 701c00c và CSP thực trong ảnh #69, vẫn unsafe-inline/Google allowlist. Hết hiệu lực khi đổi SHA/CSP/phạm vi hoặc đến v0.6.1 theo 02§8.2; không bao gồm WAF On |
-| BUG-HD-010 | Medium | Cường/Chính; Nhi review | Fix có trong final; chờ Network/ZAP lab, chưa Closed | #64 self-host font có trong SHA 701c00c. CSP còn Google allowlist không tự chứng minh còn tải font Google; dọn policy là backlog riêng, chờ evidence final |
-| BUG-HD-011 | Low | Trí sửa backend; Chính deploy; Nhi/Khánh retest | AFTER triển khai: Chính báo PASS/ảnh3 URL; chờ Khánh xác nhận đóng, chưa Closed | #66 có trong final. Ảnh #69: / → 200, tickets → 401, swagger → 404 mỗi URL một HSTS max-age=31536000; response 403 chưa có trong ảnh |
-| BUG-HD-012 | High, Khiêm duyệt28/11 | Cường sửa BE/seed; Chính deploy/rotation; Nhi phối hợp; Khánh retest | Chính xác nhận rotation 7 tài khoản; chờ Khánh AFTER, giữ High/Open/không Accepted | Final701c00c có #57/#60/#67. #69 ghi6 tài khoản seed + audit-test đã đổi trên DB hiện có, giữvolume/không down-v; mật khẩu cũ401 và phiên cũ thu hồi theo Chính. Chưa có retest đầy đủ của Khánh |
+| BUG-HD-008 | Low lịch sử | Trí/Cường; Khánh retest | Closed ngày 29/11 trong phạm vi evidence đã kiểm | Final701c00c,#66; a/b/c/g401,d200; e1 cũ10/10→401,e2 mới10/10→200; f chỉ unit, legacy có giới hạn |
+| BUG-HD-009 | Medium | Chính; Nhi; Khánh | Giữ Accepted risk28/11, riêng lab final; chưa Fixed | CSP unsafe-inline/ZAP10055 còn; hết hiệu lực khi đổi SHA/CSP/phạm vi, mở ngoài lab hoặc v0.6.1 |
+| BUG-HD-010 | Medium | Cường/Chính; Nhi; Khánh | Closed ngày 29/11 trong phạm vi evidence đã kiểm | #64 self-host; ZAP90003 không còn cảnh báo trong5 lượt; Google CSP allowlist là backlog |
+| BUG-HD-011 | Low | Trí/Chính/Nhi; Khánh | Closed ngày 29/11 trong phạm vi evidence đã kiểm | #66; HSTS1 dòng ở200/401/404; ZAP10035 hết; chưa có403 trong bộ đối chiếu |
+| BUG-HD-012 | High | Cường/Chính; Nhi/Hoà; Khánh | Open, không Accepted | #57/#60/#67; Chính báo rotation7; Khánh AFTER15/15 PASS, audit-test NOT RUN; kiểm kê tài khoản từng reset trống nếu ngoài danh sách |
 
-Nguồn tổng hợp: [báo cáo T6-01 cập nhật sau merge](../T6-01/Before_After_Vulnerability_Report.md), [PR #66](https://github.com/Tam3332/P01-IT-Helpdesk/pull/66), [#67](https://github.com/Tam3332/P01-IT-Helpdesk/pull/67), [#61](https://github.com/Tam3332/P01-IT-Helpdesk/pull/61), [#63](https://github.com/Tam3332/P01-IT-Helpdesk/pull/63), [#64](https://github.com/Tam3332/P01-IT-Helpdesk/pull/64). [Quyết định IA 28/11](../T6-01/REVIEW_DECISIONS_20261128.md) giữ snapshot khi lập #65; trạng thái merge mới theo bảng trên.
+## WAF và hardening cần theo dõi
 
-## Điều kiện chờ sau deploy final
+| Mã theo dõi | Phát hiện | Trạng thái và việc tiếp theo |
+|---|---|---|
+| FP-1 upload | curl Expect920450 cộng5, IP Host920350 cộng3, tổng8 dẫn949110 | Khánh retest bỏ Expect201×3, phân loại do công cụ test; không còn chờ retest upload, chưa sửa rule |
+| FP-2 commentText | On chặn bình luận hợp lệ `< > && { }` trả403, chữ thường201 | Open limitation theo review PR #70; hạn v0.6.1 hoặc 06/12/2026; Nhi/Chính đề xuất sửa hẹp và Khánh retest; chưa cấp BUG-ID mới |
+| OBS-1 | Numeric IP Host thêm3 điểm, không tự chặn mọi request | Open limitation theo review #70; Nhi/Chính rà hostname, Khánh retest; hạn v0.6.1 hoặc 06/12/2026, không hạ threshold |
+| TLS-PARTIAL | Nhi báo còn CBC/static RSA, self-signed; TLS1.2/1.3 enabled | PARTIAL PASS; chờ report và triage cipher, chưa tự Accepted |
+| SCAN-PENDING | Nhi báo Trivy270 HIGH/16 CRITICAL,1 Gitleaks chưa triage | Chờ report/ref/image/digest/ngày quét; không đếm thành286 BUG độc lập hoặc ghi Gitleaks PASS |
 
-Chính đã cung cấp tag/SHA final 701c00c, ngày28/11, image/digest trong PR #69 và ảnh DetectionOnly 5/4; báo rotation 7 tài khoản giữvolume, mật khẩu cũ401, thu hồi phiên cũ. Cần Khánh retest đúng build và bổ sung Actual/Status/evidence; không đổi kết quả deploy/rotation do Chính xác nhận thành bộ AFTER độc lập đã PASS.
+AuditAZ không có phầnH, `rules=[]` không chứng minh không có false positive. Privacy/R3/tài nguyên/rollback/UI403 và smoke On chưa đủ bộ nghiệm thu. Không coi HTTP403 đơn lẻ là WAF_BLOCKED. Theo PR70, Nhi đã trả AHZ tạm thời về AZ; gói này không thay audit parts.
 
-BUG008 còn yêu cầu kiểm phiên legacy thiếu iatMs. BUG012: Chính xác nhận đã rotation 7 tài khoản (6 tài khoản seed và audit-test), thay cho thông tin6tài khoản trước đó; nếu có tài khoản từng reset trống ngoài danh sách, phải đối chiếu thêm kiểm kê. Việc rotation không thay các ca reset/token/chunk final. Không ghi credential vào repo. Dữ liệu/tài khoản test cũ của Khánh đã được Chính báo dọn; Khánh chuẩn bị lại dữ liệu kiểm thử.
+## Nguồn và giới hạn
 
-## Lịch sử và giới hạn
+Đọc [đối chiếu final](../T6-01/REVIEW_FINAL_20261129.md), [báo cáo Before/After](../T6-01/Before_After_Vulnerability_Report.md) và [PR70](https://github.com/Tam3332/P01-IT-Helpdesk/pull/70). Log BUG008/012/gateway/ZAP và checklist được đọc trực tiếp ở head70. Tin Nhi về backup/TLS/scan giữ là xác nhận của Nhi; người tổng hợp đã xem trực tiếp video R-07; chưa mở ZIP và report TLS/scan. Giữ lịch sử BEFORE; quyết định mới dẫn review PR #70, không coi là security sign-off toàn bộ.
 
-VA Before đã được duyệt xuất bản 26/11; việc xuất bản không phải chấp nhận residual risk. Giữ finding 009/010/011 theo nguồn ZAP và triage, không khẳng định XSS/CDN compromise. Quyết định Accepted risk mới chỉ áp dụng riêng BUG009 với giới hạn trên, không bao gồm 008/010/011/012 hoặc toàn hệ thống.
+T6-16 Before giữ Done; AFTER theo T6-01/T6-02. Bản 04§4–5 và02§8–9 cập nhật theo review #70; giữ02§5,04§3/§6 của Khánh. T6-01/T6-08/T6-15 còn In progress, chưa security sign-off.
 
-BUG012 ban đầu là Medium đề xuất theo đọc source ngày 26/11; evidence VM của Khánh ngày 27/11 là căn cứ nâng High. [Hồ sơ credential](BUG-HD-012_Fixed_Credential.md) giữ lịch sử review trước #67, cần đọc cùng trạng thái mới ở bảng trên. Không dùng kết quả rc1/WAF none để đánh PASS final/WAF. T6-01/T6-02 vẫn In progress; hai DOCX 02/04 để Khánh cập nhật riêng.
+## Backlog v0.6.1
 
-## Evidence triển khai đã tiếp nhận
+BL-v061-01: mã ticket fallback epoch sau xóa dữ liệu (Functional/Low theo Chính), đề xuất Trí/Cường xử lý và Khánh retest gap/concurrency. BL-v061-02: thu hẹp Google Fonts allowlist trong CSP sau self-host, đề xuất Chính/Nhi và Khánh retest. Không tự gán BUG-ID hoặc Approved/Accepted mới; owner/hạn lịch cần nhóm xác nhận.
 
-[PR #69](https://github.com/Tam3332/P01-IT-Helpdesk/pull/69) tại `97ca96d206148c9be165501e5e04c2bd3c4bc028` còn mở khi review. Hai ảnh trạng thái/header hỗ trợ kết quả SHA, health, nginx-t, DetectionOnly 5/4 và HSTS một dòng ở ba URL. Ghi chú deploy xác nhận rotation 7; log build/preflight/smoke 11/11/lab-check exit 0 giữ ngoài repo. Hai ảnh P3 hỗ trợ UI gửi/từ chối, không đại diện toàn bộ E2E4 role. Xem [bảng nguồn và giới hạn](../T6-01/Before_After_Vulnerability_Report.md#9-evidence-deploy-final-từ-pr-69).
 
-WAF vẫn DetectionOnly, On chưa chạy; smoke11 GET không phải toàn bộ15 ca WAF. `/actuator/health` UP là kiểm nội bộ backend, không phải endpoint public qua gateway. Monitoring Up chưa xác nhận alert/R3/retention. T6-01/T6-02 vẫn In progress, chưa sign-off mới.
+## Bổ sung sau review PR #70 ngày 29/11/2026
 
-## Backlog v0.6.1 (đề xuất)
+Khiêm xác nhận khi review PR #70 ngày 29/11: giữ WAF On PL1 5/4 trên lab nội bộ final 701c00c. FP-2/OBS-1 còn Open limitation, không phải Fixed hoặc nghiệm thu WAF toàn bộ. Nhi phân tích rule/exclusion hẹp và hostname, Chính triển khai theo review, Khánh retest bình luận hợp lệ cùng XSS/SQLi. Hạn xử lý v0.6.1 hoặc 06/12/2026, mốc nào trước; quyết định hết hiệu lực sớm khi đổi SHA/cấu hình/phạm vi lab. Không đổi rule/threshold trong lượt cập nhật này.
 
-Các mục dưới là backlog do Chính đề nghị, chưa phải finding VA mới, chưa cấp BUG-ID hoặc tự đánh Accepted risk. Owner/hạn lịch cần nhóm xác nhận.
+Bổ sung commit cuối PR #70 d42c186: Chính kích hoạt tài khoản test id 9, Khánh reset ngẫu nhiên và đăng nhập 200; Hoà báo đối chiếu ACTIVATE_USER/ADMIN_RESET_PASSWORD/LOGIN_SUCCESS khớp 3/3 request ID (20:43, 29/11). Log gốc do Hoà lưu ngoài repo; mục account recovery này không thay kiểm audit-test của BUG-HD-012. Chính nạp seed demo tuần 7 lúc 21:00; xoá id 9 còn chờ xác nhận. Số liệu R-07 là snapshot trước thay đổi dữ liệu này.
 
-| Mã tạm | Nội dung / mức độ | Căn cứ | Hướng xử lý và tiêu chí retest | Owner đề nghị / trạng thái |
-|---|---|---|---|---|
-| BL-v061-01 | Mã ticket fallback sang epoch 13 chữ số sau xóa dữ liệu; Functional, Low theo Chính | Chính báo trên lab final; ảnh Employee P3 trong #69 có mã dạng epoch. [TicketService.generateTicketNumber](https://github.com/Tam3332/P01-IT-Helpdesk/blob/701c00c9d5b6103fb014b17dc4441c92ccf4e454/src/backend/src/main/java/com/ojt/p01/service/TicketService.java#L779) dùng COUNT + 1, lặp 10 lần cùng candidate nếu trùng rồi fallback currentTimeMillis | Trí/Cường xác nhận contract; dùng cơ chế cấp số bền vững/atomic phù hợp. Retest sau xóa ticket/gap và tạo song song, giữ tính duy nhất và format; không tự sửa mã ticket đã cấp. Chính báo luồng cơ bản vẫn chạy, ảnh không chứng minh concurrency/uniqueness mọi trường hợp | Trí/Cường đề nghị; Khánh retest; Open backlog v0.6.1 |
-| BL-v061-02 | Dọn Google Fonts allowlist khỏi CSP sau self-host; hardening debt liên quan BUG009/010 | SHA 701c00c có #64 self-host; ảnh header #69 vẫn cho phép fonts.googleapis.com/fonts.gstatic.com | Chính/Nhi rà style/font đang dùng rồi thu hẹp policy; retest Network, font tiếng Việt, luồng UI và ZAP. Không chỉ đổi style-src-attr unsafe-inline rồi coi loại bỏ mọi inline style | Chính/Nhi đề nghị; Khánh retest; Open backlog v0.6.1 |
+Khiêm đã đối chiếu trực tiếp video R-07 (112,133 giây) trên final 701c00c: backup DB/uploads/audit exit 0, checksum 3/3; clone cô lập Network none/không publish port; restore exit 0; before/after khớp 12 bảng, 8 users, 22 tickets, 7 attachments; integrity uploads 12/12 và audit 2/2 entries PASS; main healthy/HTTPS200, cleanup clone/3 volume/restore.env hoàn tất. SHA256 video 0C82F5BCD5C6F674F8156165F3327E9BC87C4A2216EE53217C2681E99E40E4C1. Chưa mở trực tiếp ZIP/dump/archive; chưa đo RPO/RTO/full application DR hoặc xác minh toàn bộ owner/ACL (restore dùng --no-owner --no-privileges).
 
-Không sửa source, cấu hình gateway, dữ liệu VM hoặc tag final trong lần lập backlog này. Các quyết định ở 02/04/08 và snapshot review cũ cần được chủ tài liệu đối chiếu với cập nhật mới trước nghiệm thu; không sửa DOCX đang do Khánh làm trong lần cập nhật hai file này.
+
+Nguồn Nhi mới trên Drive Doc05: `.env` 0664 chưa đạt 0600, `X-Content-Type-Options` còn lặp, non-root 3/5 (frontend master/monitoring còn root); chưa kiểm Kali remote, Docker qua UFW hoặc DB least privilege. Các mục này Open, khác phạm vi BUG-HD-011 HSTS đã đóng. ZIP/report nguồn chưa được mở độc lập.

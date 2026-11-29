@@ -25,3 +25,21 @@ PR #52 đã merge vào main tại 11df1cf; head trước merge 77046f2 sau khi x
 Finding Gitleaks tại test_tools.py:127 của commit 2ca3143 là fixture privacy scanner; chỉ finding đó được phân loại false positive. Không allowlist cả thư mục tests hoặc kết luận Gitleaks toàn repo PASS. Nhi cần ghi ref/range thực tế: commit này không nằm trong ancestry rc1 ed229a3. Căn cứ và giới hạn tại [quyết định IA 28/11](../T6-01/REVIEW_DECISIONS_20261128.md#5-finding-gitleaks-trong-fixture-waf).
 
 BUG012 BE/FE đã có bản sửa trên main qua #57/#60; credential seed/VM và AFTER final vẫn mở, không dùng thay đổi lab-check để đóng. Các đoạn ngày 26/11 ở trên là lịch sử chuẩn bị.
+
+
+## Đối chiếu runtime ngày 29 tháng 11 năm 2026
+
+Các đoạn ngày26/11 ở trên là lịch sử chuẩn bị. Final701c00c đã deploy; WAF On PL1 ngưỡng5/4, auditAZ theo Chính/Nhi và PR70; nginx-t PASS857 rules. Khánh đã retest DetectionOnly/On; upload bỏ Expect201×3. FP-2 comment403 và OBS-1 IP Host cộng3 giữ Open limitation theo review PR #70. Chưa tạo exclusion hoặc thay threshold trong gói này.
+
+Giữ checklist của Khánh tại PR70: WAF09 còn audit interrupted, WAF12 PARTIAL; privacy/R3/UI403/CPU-RAM/rollback và smoke On cần owner bổ sung. Snapshot không chứng minh rollback đã chạy; data restore PASS không thay nghiệm thu WAF. AuditAZ không có phầnH nên không kết luận “21/21 không false positive”.
+
+Nguồn hiện hành: evidence/T6-02/retest_list.md tại headd42c186 và evidence/T6-01/REVIEW_FINAL_20261129.md trong gói này. Bản tổng hợp theo review PR #70; ADR/SecRS chưa tự chuyển Approved, T6-15 vẫn In progress. Không chạy VM hoặc thay audit parts/chính sách trong lượt cập nhật.
+
+
+## Bổ sung sau review PR #70 ngày 29/11/2026
+
+Khiêm xác nhận khi review PR #70 ngày 29/11: giữ WAF On PL1 5/4 trên lab nội bộ final 701c00c. FP-2/OBS-1 còn Open limitation, không phải Fixed hoặc nghiệm thu WAF toàn bộ. Nhi phân tích rule/exclusion hẹp và hostname, Chính triển khai theo review, Khánh retest bình luận hợp lệ cùng XSS/SQLi. Hạn xử lý v0.6.1 hoặc 06/12/2026, mốc nào trước; quyết định hết hiệu lực sớm khi đổi SHA/cấu hình/phạm vi lab. Không đổi rule/threshold trong lượt cập nhật này.
+
+Bổ sung commit cuối PR #70 d42c186: Chính kích hoạt tài khoản test id 9, Khánh reset ngẫu nhiên và đăng nhập 200; Hoà báo đối chiếu ACTIVATE_USER/ADMIN_RESET_PASSWORD/LOGIN_SUCCESS khớp 3/3 request ID (20:43, 29/11). Log gốc do Hoà lưu ngoài repo; mục account recovery này không thay kiểm audit-test của BUG-HD-012. Chính nạp seed demo tuần 7 lúc 21:00; xoá id 9 còn chờ xác nhận. Số liệu R-07 là snapshot trước thay đổi dữ liệu này.
+
+Khiêm đã đối chiếu trực tiếp video R-07 (112,133 giây) trên final 701c00c: backup DB/uploads/audit exit 0, checksum 3/3; clone cô lập Network none/không publish port; restore exit 0; before/after khớp 12 bảng, 8 users, 22 tickets, 7 attachments; integrity uploads 12/12 và audit 2/2 entries PASS; main healthy/HTTPS200, cleanup clone/3 volume/restore.env hoàn tất. SHA256 video 0C82F5BCD5C6F674F8156165F3327E9BC87C4A2216EE53217C2681E99E40E4C1. Chưa mở trực tiếp ZIP/dump/archive; chưa đo RPO/RTO/full application DR hoặc xác minh toàn bộ owner/ACL (restore dùng --no-owner --no-privileges).
