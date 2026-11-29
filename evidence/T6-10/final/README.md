@@ -144,7 +144,7 @@ Inventory verified on Windows: 27 PNG images, 2 JSONL files, 1 README (30 files 
 | 06 | [EV-HD-22_24_FINAL_06_Audit_Readable_Baseline_20261128.png](runtime/EV-HD-22_24_FINAL_06_Audit_Readable_Baseline_20261128.png) | Audit readability |
 | 07 | [EV-HD-22_24_FINAL_07_Monitoring_Process_20261128.png](runtime/EV-HD-22_24_FINAL_07_Monitoring_Process_20261128.png) | Monitoring follower process |
 | 08 | [EV-HD-22_24_FINAL_08_Audit_Alert_Statistics_20261128.png](runtime/EV-HD-22_24_FINAL_08_Audit_Alert_Statistics_20261128.png) | Runtime audit/alert statistics |
-| 9 | [EV-HD-24_FINAL_9_Audit_Event_Coverage_20261128.png](audit/EV-HD-24_FINAL_9_Audit_Event_Coverage_20261128.png) | Business event coverage |
+| 09 | [EV-HD-24_FINAL_09_Audit_Event_Coverage_20261128.png](audit/EV-HD-24_FINAL_09_Audit_Event_Coverage_20261128.png) | Business event coverage |
 | 10 | [EV-HD-24_FINAL_10_Audit_Schema_20261128.png](audit/EV-HD-24_FINAL_10_Audit_Schema_20261128.png) | Schema key validation |
 | 11 | [EV-HD-24_FINAL_11_Audit_Transition_Validation_20261128.png](audit/EV-HD-24_FINAL_11_Audit_Transition_Validation_20261128.png) | Business transitions |
 | 12 | [EV-HD-24_FINAL_12_Audit_Validation_20261128.png](audit/EV-HD-24_FINAL_12_Audit_Validation_20261128.png) | Selected audit validation |
