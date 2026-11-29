@@ -25,3 +25,4 @@ WAF-11 code trong body: {
   "message": "Bạn không có quyền thực hiện hành động này"
 } (mong đợi KHÁC GATEWAY_FORBIDDEN)
 GHI CHÚ 2026-11-29 (Khánh): bản sao log gốc từ thư mục ngoài repo ~/p01-private/T6-02-final-20261129-1419 (script t6_final_retest.sh, phiên 14:19). Đã che IP VM và email tài khoản test X; không sửa dòng nào khác.
+GHI CHÚ 2026-11-29 (Khánh): dòng tiêu đề 'WAF DetectionOnly' do hàm waf_flows trong script in cứng; thực tế lượt này chạy ở WAF On (14:23:49–14:24:06, gọi từ waf_on), dòng đánh dấu 'LƯỢT WAF ON' bị ghi đè. Các nhãn WAF-04..07 ở đây tương ứng ca WAF-12 (On), WAF-11 giữ nguyên. Ba ca 403 (đóng 1058 không body, upload 9.5 MB, bình luận ký tự đặc biệt) giải thích ở retest_list.md lượt 3: hai ca đầu do cách curl gửi request, ca bình luận là FP-2.
