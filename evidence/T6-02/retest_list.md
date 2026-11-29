@@ -154,7 +154,7 @@ Xem `ZAP_after_triage.md` mục "Lượt 2". Tóm tắt: FAIL-NEW 0; **90003 (BU
 | Upload 3 MB, 9.5 MB (curl `-H 'Expect:'`) | 201 ×3 | PASS; trình duyệt không gửi `Expect` |
 | Bình luận chứa `< > && { }` / chữ thường | 403 / 201 | FP-2: chặn nhầm bình luận hợp lệ, ghi limitation (Khánh quyết định theo uỷ quyền của Khiêm, 29/11 15:42) → WAF-12 PARTIAL |
 
-- **Quyết định:** Khiêm uỷ quyền cho Khánh chốt phương án trong trao đổi ngày 29/11 (khoảng 15:40): giữ WAF On PL1 5/4, FP-2 và OBS-1 ghi limitation, xử lý ở v0.6.1. Khiêm xác nhận lại bằng review PR #70; FP-2/OBS-1 cần đưa vào 04 §4 Defect Log và Risk log.
+- **Quyết định (29/11 15:42):** Khánh quyết định theo uỷ quyền của Khiêm (uỷ quyền trong trao đổi ngày 29/11): giữ WAF On PL1 5/4, FP-2 và OBS-1 ghi limitation, xử lý ở v0.6.1. Tại thời điểm cập nhật file này, Khiêm chưa review PR #70; Khiêm xác nhận khi review, và đưa FP-2/OBS-1 vào 04 §4 Defect Log và Risk log.
 - **OBS-1:** 920350 cộng +3 điểm cho mọi request vào lab bằng IP, khiến request chỉ cần khớp thêm một rule mức WARNING là bị chặn. Giữ nguyên ở v0.6-final, ghi limitation, đề xuất dùng hostname ở v0.6.1.
 - **Bài học cho script test WAF bằng curl:** upload phải thêm `-H 'Expect:'`; POST rỗng phải gửi `Content-Length: 0` hoặc `{}`, để giống trình duyệt.
 - **Audit:** compose để `MODSEC_AUDIT_LOG_PARTS=AZ` nên audit không ghi rule khớp. Khi điều tra, bật AHZ tạm thời rồi trả về AZ (Nhi đã trả về AZ sau lượt này).
