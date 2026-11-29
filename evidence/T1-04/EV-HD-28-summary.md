@@ -149,3 +149,46 @@ PARTIAL PASS - Local VM security hardening verification.
 
 Retest execution completed for the documented cases.
 Outstanding security findings and final acceptance remain open.
+
+## Remote security retest supplement - v0.6-final (2026-11-29)
+
+- Commit tested: 701c00c9d5b6103fb014b17dc4441c92ccf4e454
+- Client: Kali Linux via private Tailscale network.
+- Evidence: evidence/EV-Remote-v06-final.zip
+
+| Control | Remote observation | Status |
+|---|---|---|
+| HTTPS connectivity | HTTP 200 on port 8443 | PASS |
+| Remote port exposure | 22/8443 open; 80/443/5432/8080/9090 closed | PARTIAL PASS |
+| TLS protocol hardening | TLS 1.2/1.3 enabled; legacy protocols disabled | PASS |
+| TLS cipher hardening | CBC and static RSA suites accepted | PARTIAL PASS |
+| Certificate trust | Lab certificate, curl -k used | NOT VERIFIED |
+| Security headers | Duplicate API nosniff header | PARTIAL PASS |
+| Swagger/Actuator | HTTP 404/401 on tested unauthenticated paths | PASS |
+| Expired JWT | HTTP 401 | PASS |
+| Attachment authorization | Cross-ticket and other Employee access denied | PASS |
+| Backend audit | 13 extracted events, including 7 upload rejections and AUTHZ_DENIED | PASS |
+| Post-test runtime | Four core containers healthy, nginx test successful | PASS |
+| WAF configuration | On, PL1, thresholds 5/4, audit AZ | PASS |
+
+Remote assessment: **PARTIAL PASS**.
+
+Remaining limitations:
+- SSH port 22 is reachable from the remote client.
+- Public Internet exposure and SSH access policy were not verified.
+- TLS cipher hardening and duplicate headers remain unresolved.
+- HTTP 413 rejection was observed but its origin was not confirmed.
+- Remote tests do not resolve existing vulnerability scan findings.
+- Gitleaks CI, DB least privilege, retention/rotation and RPO/RTO
+  remain outside the verified scope of this supplement.
+
+Evidence package:
+- 31 evidence files, README.md and SHA256SUMS.
+- Internal checksum verification: 32/32 OK.
+- ZIP integrity and transfer checksum: PASS.
+- Network identifiers and personal filesystem paths were redacted.
+
+ZIP SHA256:
+27481b32e1cadad185585971878009835f1747687b29d8177022c16fd3043362
+
+This supplement preserves the previous local hardening assessment.
