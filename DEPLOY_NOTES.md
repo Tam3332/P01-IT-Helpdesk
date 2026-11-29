@@ -78,7 +78,7 @@ Mở http://localhost:8081 (dòng `ports` này chỉ để thử, không có tro
 | Mã nguồn ứng dụng | tag `v0.6-final` = commit `701c00c9d5b6103fb014b17dc4441c92ccf4e454` |
 | VM lab | `Helpdesk-Security-Lab`; thư mục `~/P01-lab-v06`, project compose `p01-lab-v06`; HTTPS cổng `8443` |
 | Cách cập nhật | Giữ project và volume (không `down -v`). Chuyển thư mục triển khai sang đúng commit của tag, build lại `backend` và `frontend`, tạo lại hai container đó; sau đó chỉ thay container gateway |
-| Gateway | `owasp/modsecurity-crs@sha256:c95914e1855c41791e6745c2a63864a218f99e04948b64d8b31cb7b29b1ba5b3`, chế độ `DetectionOnly`, ngưỡng PL1 inbound 5 / outbound 4. Gateway nghe `8443` trong container và được publish `8443:8443` |
+| Gateway | `owasp/modsecurity-crs@sha256:c95914e1855c41791e6745c2a63864a218f99e04948b64d8b31cb7b29b1ba5b3`, chế độ `DetectionOnly` lúc triển khai (28/11), chuyển sang `On` ngày 29/11/2026, ngưỡng PL1 inbound 5 / outbound 4. Gateway nghe `8443` trong container và được publish `8443:8443` |
 | TLS cho WAF | Bản sao riêng ngoài repo (thư mục `0700`, key `0400`, crt `0444`, chủ UID/GID 101); key gốc giữ nguyên quyền để rollback |
 | Quay lui | Snapshot gateway trước thay đổi lưu riêng trên VM (ngoài repo) |
 
@@ -90,6 +90,7 @@ Mở http://localhost:8081 (dòng `ports` này chỉ để thử, không có tro
 | `nginx -t` | Exit 0 (đã nạp 857 luật CRS) |
 | `preflight check` (đúng SHA, cây sạch, cấu hình hợp lệ) | PASS, cả trước và sau khi thay gateway |
 | `scripts/waf/smoke.py` (DetectionOnly) | 11/11 kiểm tra PASS |
+| WAF `On` (29/11/2026, sau xác nhận của Nhi) | Chỉ tạo lại gateway; `nginx -t` đạt; trang thường 200, request XSS thử 403; sau khi VM khởi động lại gateway và 3 container ứng dụng healthy |
 | `scripts/lab-check.sh 8443` | Exit 0; 4 vai trò đăng nhập được; Swagger 404; API không token 401 |
 | Header qua gateway | `Strict-Transport-Security` đúng 1 dòng ở phản hồi 200, 401, 404; có `Content-Security-Policy` |
 | Backend nội bộ | `/actuator/health` trong container backend trả `{"status":"UP"}` |
@@ -103,9 +104,26 @@ Mở http://localhost:8081 (dòng `ports` này chỉ để thử, không có tro
 - `.git/index` bị chuyển chủ sở hữu sang root sau khi chạy `preflight` bằng root. Xử lý: trả quyền sở hữu `.git` về chủ thư mục triển khai.
 
 ### Phạm vi và hạn chế
-- WAF chạy `DetectionOnly`; chưa chuyển sang `On`.
+- WAF chạy `DetectionOnly` lúc triển khai và được chuyển sang `On` ngày 29/11/2026 theo xác nhận của Nhi (đối chiếu audit 21/21 request, không có false positive trong các request đã thử). Bản sao lưu `.env` trước khi đổi giữ trên VM để quay lui.
 - BUG-HD-009 (CSP còn `style-src 'unsafe-inline'`) là rủi ro còn lại đã được duyệt riêng cho lab v0.6-final.
 - Container giám sát chạy từ file compose khác (compose báo là orphan): không dùng `--remove-orphans`.
+- Container giám sát vẫn chạy với UID 0 (hạn chế đã ghi nhận). Hòa đã kiểm tra trên bản final: SHA khớp tag, volume `audit_logs` mount chế độ chỉ đọc, tiến trình `--follow` đang chạy.
+- Lỗi mức Low, để v0.6.1: `generateTicketNumber` sinh mã bằng số ticket hiện có cộng 1, nên sau khi xóa ticket có thể trùng mã đã có và rơi vào mã dự phòng dạng `HD-2026-<13 chữ số>`. Không ảnh hưởng chức năng; đề xuất sinh theo số lớn nhất hoặc dùng sequence của DB.
+
+### Sao lưu và khôi phục (R-07, 29/11/2026)
+Chạy theo bộ lệnh §5 của Nhi trên VM lab (commit `701c00c`). Video dự phòng lưu trên Drive nhóm, không đưa vào repo. Tệp sao lưu giữ trên VM trong `~/P01-export` (quyền `0700`), không đưa vào repo.
+
+| Bước | Kết quả |
+|---|---|
+| Sao lưu DB (`pg_dump`), uploads, audit | Cả 3 lệnh exit 0 |
+| SHA256 của 3 tệp sao lưu | OK |
+| Khôi phục vào clone PostgreSQL cô lập (`Network=none`, không mở cổng) | `pg_restore` exit 0 |
+| Số liệu trước và sau khôi phục | Khớp: 12 bảng, 8 users, 22 tickets, 7 attachments |
+| Toàn vẹn tệp sau khôi phục | uploads 12 mục và audit 2 mục khớp (SHA256, kích thước, UID, GID, quyền): PASS |
+| Hệ thống chính sau thao tác | Container healthy, HTTPS 200 |
+| Dọn dẹp | Đã xóa container và 3 volume của clone; SHA256 tệp sao lưu vẫn OK |
+
+Ghi chú: bước 10 của bộ lệnh gốc có đoạn Python thụt dòng sai; đã dùng bản đã sửa khi chạy.
 
 ## Bản triển khai tuần 6 (T6-07)
 
