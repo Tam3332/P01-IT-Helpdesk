@@ -70,3 +70,4 @@ reopen-request id=6
 06.4.8   upload vào ticket CLOSED (HTTP)               expected=422 actual=422 PASS
 06.4.9   trạng thái vẫn CLOSED                     expected=CLOSED actual=CLOSED PASS
 Tổng: PASS=60 FAIL=0  -> evidence/T4-02/result_20261128_2233.txt (không chứa token)
+GHI CHÚ 2026-11-29 (Khánh): lượt 2, chạy 28/11/2026 khoảng 22:33 (UTC+7), build v0.6-final 701c00c, WAF DetectionOnly, VM lab nhóm; script không in đủ header build/WAF.

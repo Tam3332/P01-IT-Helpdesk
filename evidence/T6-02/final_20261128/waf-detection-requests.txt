@@ -24,3 +24,4 @@ WAF-11 code trong body: {
   "code": "FORBIDDEN",
   "message": "Bạn không có quyền thực hiện hành động này"
 } (mong đợi KHÁC GATEWAY_FORBIDDEN)
+GHI CHÚ 2026-11-29 (Khánh): file này là bản trích các request hợp lệ 22:52:41–22:52:57 ngày 28/11. Lượt 22:39 và 22:47 không hợp lệ (id ticket lẫn dòng log; curl Windows đổi mã tiếng Việt khi truyền body qua tham số); log thô giữ ngoài repo (~/p01-private/T6-02-final-20261128-2216).

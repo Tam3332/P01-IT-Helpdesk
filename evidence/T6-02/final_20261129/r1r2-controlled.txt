@@ -1,0 +1,15 @@
+== R1/R2 có kiểm soát | v0.6-final (701c00c) | WAF=on | tài khoản test <X-test id 9> (id 9) | bắt đầu 2026-11-29 14:20:34+0700
+X /me: 200
+--- R2: 3 lần X truy cập ticket không thuộc X (1055, 1056, 1057 của employee)
+14:20:42 | R2 X GET ticket 1055 (mong đợi 404 + AUTHZ_DENIED) | GET /tickets/1055 -> 404 | X-Request-Id: aec64bdec0f4e56b181f65fc8884c211
+14:20:53 | R2 X GET ticket 1056 (mong đợi 404 + AUTHZ_DENIED) | GET /tickets/1056 -> 404 | X-Request-Id: 0285bfe0be7ad349c10795203ca6e664
+14:21:03 | R2 X GET ticket 1057 (mong đợi 404 + AUTHZ_DENIED) | GET /tickets/1057 -> 404 | X-Request-Id: 34ff07daeeb3e66426f23dfd02aa5df4
+--- R1: 5 lần đăng nhập sai mật khẩu vào X
+14:21:21 | R1 sai mật khẩu lần 1 | -> 401 | X-Request-Id: 4ab4ed98077dc94815c0162b7c47ebb7 | code=
+14:21:29 | R1 sai mật khẩu lần 2 | -> 401 | X-Request-Id: 849d24b2c9b662f898e087344266717a | code=
+14:21:36 | R1 sai mật khẩu lần 3 | -> 401 | X-Request-Id: 40a9a9d866ba19332f133f41964abec4 | code=
+14:21:44 | R1 sai mật khẩu lần 4 | -> 401 | X-Request-Id: 18b95a8939eeb8dd63bdb59f334e59e3 | code=
+14:21:52 | R1 sai mật khẩu lần 5 | -> 429 | X-Request-Id: 95b1360bbe120b8655ed332f4165c146 | code=
+--- X bị khóa? đăng nhập ĐÚNG mật khẩu -> 429 (mong đợi khác 200)
+== kết thúc 2026-11-29 14:22:00+0700
+GHI CHÚ 2026-11-29 (Khánh): bản sao log gốc từ thư mục ngoài repo ~/p01-private/T6-02-final-20261129-1419 (script t6_final_retest.sh, phiên 14:19). Đã che IP VM và email tài khoản test X; không sửa dòng nào khác.

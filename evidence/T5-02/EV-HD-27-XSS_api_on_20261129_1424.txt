@@ -32,3 +32,4 @@ Build: v0.6-final (701c00c)  WAF=on  BASE=https://<IP-VM>:8443  ngay=2026-11-29 
 07.5i   IT Staff /dashboard/stats chỉ đếm vé được giao   expected=16     actual=16     PASS
 Ghi chú 07.5h/i: dashboard trả 200 cho Employee/IT Staff (lọc theo role). Khác openapi (chỉ IT_MANAGER) → hỏi Trí/Khiêm chốt expected.
 Tổng: PASS=24 FAIL=4 -> evidence/T5-02/EV-HD-27-XSS_api_on_20261129_1424.txt
+GHI CHÚ 2026-11-29 (Khánh): 4 FAIL (07.3b ×3, 07.3h) do WAF On trả 403 GATEWAY_FORBIDDEN trước backend, nên script không đọc được số kết quả (ERR) hoặc nhận 403 thay vì 400. Không phải lỗi ứng dụng: hành vi backend của các payload này đã PASS ở lượt DetectionOnly (EV-HD-27-XSS_api_detection_20261128_2234.txt). Theo log này, WAF chặn 6 payload (3 SQLi search, 07.3g, 07.3h, 07.3i); payload \' OR 1=1-- lọt WAF (200) và backend trả 0 kết quả.

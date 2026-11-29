@@ -19,3 +19,4 @@ Ticket của B: id=1050
 05.7       POST   /api/v1/admin/categories                         expected=403 actual=403 PASS
 05.8       PATCH  /api/v1/tickets/1050/status                      expected=403 actual=403 PASS
 05.9       GET    /api/v1/tickets                                  expected=401 actual=401 PASS
+GHI CHÚ 2026-11-29 (Khánh): lượt 2, chạy 28/11/2026 khoảng 22:33 (UTC+7), build v0.6-final 701c00c, WAF DetectionOnly, VM lab nhóm; script không in đủ header build/WAF.

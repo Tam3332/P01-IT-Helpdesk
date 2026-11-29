@@ -1,6 +1,6 @@
 # T6-02 – ZAP after (VA retest)
 
-27/11/2026, 22:10–22:31 (UTC+7) · Khánh (SE193903) · **Draft – chờ Khiêm review**
+27/11/2026, 22:10–22:31 (UTC+7) · Khánh (SE193903) · **Draft – chờ Khiêm review** · Lượt 2: 28/11/2026 trên v0.6-final (xem mục "Lượt 2")
 
 | Mục | Giá trị |
 |---|---|
@@ -28,8 +28,8 @@ Mỗi lượt API chạy khoảng 2 phút, ngắn hơn thời hạn JWT 15 phút
 | Rule | Tên | Before | After | Phân loại | BUG / ghi chú |
 |---|---|---|---|---|---|
 | 10055 | CSP: style-src unsafe-inline | có | có | True configuration weakness | BUG-HD-009 – Open |
-| 90003 | Sub Resource Integrity Attribute Missing | có | có | True hardening gap | BUG-HD-010 – Open |
-| 10035 | Strict-Transport-Security Multiple Header Entries | có | có (4 role) | True configuration weakness | BUG-HD-011 – Open |
+| 90003 | Sub Resource Integrity Attribute Missing | có | có | True hardening gap | BUG-HD-010 – Open trên rc1 → đã sửa ở lượt 2 (final) |
+| 10035 | Strict-Transport-Security Multiple Header Entries | có | có (4 role) | True configuration weakness | BUG-HD-011 – Open trên rc1 → đã sửa ở lượt 2 (final) |
 | 40018 | SQL Injection | không | có (4 role) | **False positive (đã xác minh)** | Xem mục dưới |
 | 100001 | Unexpected Content-Type was returned | không | có | False positive | ZAP thử đường dẫn metadata cloud (`/opc/v2/instance/`, `/openstack/latest/meta_data.json`); gateway trả `index.html` (SPA fallback). Không có endpoint metadata |
 | 10096 | Timestamp Disclosure – Unix | không | có | False positive / Informational | Giá trị epoch trong JSON của `/dashboard/sla-monitor`, `/notifications` (thời gian nghiệp vụ) |
@@ -50,7 +50,7 @@ ZAP báo kiểu boolean-based trên các tham số `result`, `search` (`/admin/a
 - `/tickets`: `TicketService` dựng truy vấn bằng JPA `Specification` (`cb.like`, `cb.equal`, có escape), giá trị là tham số bind. Không có `createNativeQuery`, `JdbcTemplate` hay ghép chuỗi SQL.
 - `page`, `size`, `limit` khai báo kiểu `int`; giá trị như `22-2` bị Spring từ chối (400).
 
-**Kiểm tra tay (22:31, `zap-40018-manual.txt`):**
+**Kiểm tra tay (22:31, `zap-40018-manual.txt`, giữ ngoài repo):**
 
 | Nhóm | Gốc | `' AND '1'='1 -- ` | `' AND '1'='2 -- ` | Chuỗi ngẫu nhiên |
 |---|---|---|---|---|
