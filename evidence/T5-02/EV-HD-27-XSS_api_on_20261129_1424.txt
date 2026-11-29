@@ -1,0 +1,35 @@
+Build: v0.6-final (701c00c)  WAF=on  BASE=https://<IP-VM>:8443  ngay=2026-11-29 14:24:47  ticketB=HD-2026-0026  A_total=22  Staff_total=16  Global_total=27  assign=200
+== 07.4 IDOR qua search ==
+07.4a   Employee A tìm chuỗi đánh dấu ticket của B        expected=0      actual=0      PASS
+07.4b   Employee A tìm theo mã ticket của B (HD-2026-0026)     expected=0      actual=0      PASS
+07.4c   IT Staff (không được giao) tìm ticket của B        expected=0      actual=0      PASS
+07.4d   IT Manager tìm ticket của B (đối chứng)            expected=1      actual=1      PASS
+== 07.3 SQLi qua tham số tìm kiếm/lọc ==
+07.3a   search=' OR '1'='1 → không lỗi 500                    expected=!500   actual=403    PASS
+07.3b   search=' OR '1'='1 → không lộ ticket (0 kết quả)  expected=0      actual=ERR    FAIL
+07.3a   search=1) OR (1=1 → không lỗi 500                     expected=!500   actual=403    PASS
+07.3b   search=1) OR (1=1 → không lộ ticket (0 kết quả)   expected=0      actual=ERR    FAIL
+07.3a   search=' UNION SELECT NULL-- → không lỗi 500          expected=!500   actual=403    PASS
+07.3b   search=' UNION SELECT NULL-- → không lộ ticket (0 kết quả) expected=0      actual=ERR    FAIL
+07.3a   search=\' OR 1=1-- → không lỗi 500                    expected=!500   actual=200    PASS
+07.3b   search=\' OR 1=1-- → không lộ ticket (0 kết quả)  expected=0      actual=0      PASS
+07.3c   pg_sleep(5) qua search → phản hồi < 3s (thực: 0.071343s) expected=yes    actual=yes    PASS
+07.3d   size=100000 → pageSize bị giới hạn 100             expected=100    actual=100    PASS
+07.3e   page=-1 → không lỗi 500                               expected=!500   actual=200    PASS
+07.3f   sort=createdAt;SELECT 1 → không lỗi 500               expected=!500   actual=200    PASS
+07.3g   status=NEW' OR '1'='1 → không lỗi 500                 expected=!500   actual=403    PASS
+07.3h   createdFrom chứa SQLi → 400                            expected=400    actual=403    FAIL
+07.3i   categoryId=1 OR 1=1 → không lỗi 500                   expected=!500   actual=403    PASS
+== 07.5 Leo quyền dọc qua endpoint mới ==
+07.5a   Employee GET /admin/users                                  expected=403    actual=403    PASS
+07.5b   IT Staff GET /admin/users                                  expected=403    actual=403    PASS
+07.5c   IT Manager GET /admin/users                                expected=403    actual=403    PASS
+07.5d   Admin GET /admin/users (đối chứng)                    expected=200    actual=200    PASS
+07.5e   Employee PATCH /admin/users/{id}/role                      expected=403    actual=403    PASS
+07.5f   IT Manager PATCH /admin/users/{id}/role                    expected=403    actual=403    PASS
+07.5g   Employee GET /admin/audit-logs                             expected=403    actual=403    PASS
+07.5h   Employee /dashboard/stats chỉ đếm ticket của mình  expected=22     actual=22     PASS
+07.5i   IT Staff /dashboard/stats chỉ đếm vé được giao   expected=16     actual=16     PASS
+Ghi chú 07.5h/i: dashboard trả 200 cho Employee/IT Staff (lọc theo role). Khác openapi (chỉ IT_MANAGER) → hỏi Trí/Khiêm chốt expected.
+Tổng: PASS=24 FAIL=4 -> evidence/T5-02/EV-HD-27-XSS_api_on_20261129_1424.txt
+GHI CHÚ 2026-11-29 (Khánh): 4 FAIL (07.3b ×3, 07.3h) do WAF On trả 403 GATEWAY_FORBIDDEN trước backend, nên script không đọc được số kết quả (ERR) hoặc nhận 403 thay vì 400. Không phải lỗi ứng dụng: hành vi backend của các payload này đã PASS ở lượt DetectionOnly (EV-HD-27-XSS_api_detection_20261128_2234.txt). Theo log này, WAF chặn 6 payload (3 SQLi search, 07.3g, 07.3h, 07.3i); payload \' OR 1=1-- lọt WAF (200) và backend trả 0 kết quả.

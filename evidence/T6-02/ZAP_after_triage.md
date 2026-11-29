@@ -1,6 +1,6 @@
 # T6-02 – ZAP after (VA retest)
 
-27/11/2026, 22:10–22:31 (UTC+7) · Khánh (SE193903) · **Draft – chờ Khiêm review**
+27/11/2026, 22:10–22:31 (UTC+7) · Khánh (SE193903) · **Draft – chờ Khiêm review** · Lượt 2: 28/11/2026 trên v0.6-final (xem mục "Lượt 2")
 
 | Mục | Giá trị |
 |---|---|
@@ -28,8 +28,8 @@ Mỗi lượt API chạy khoảng 2 phút, ngắn hơn thời hạn JWT 15 phút
 | Rule | Tên | Before | After | Phân loại | BUG / ghi chú |
 |---|---|---|---|---|---|
 | 10055 | CSP: style-src unsafe-inline | có | có | True configuration weakness | BUG-HD-009 – Open |
-| 90003 | Sub Resource Integrity Attribute Missing | có | có | True hardening gap | BUG-HD-010 – Open |
-| 10035 | Strict-Transport-Security Multiple Header Entries | có | có (4 role) | True configuration weakness | BUG-HD-011 – Open |
+| 90003 | Sub Resource Integrity Attribute Missing | có | có | True hardening gap | BUG-HD-010 – Open trên rc1 → đã sửa ở lượt 2 (final) |
+| 10035 | Strict-Transport-Security Multiple Header Entries | có | có (4 role) | True configuration weakness | BUG-HD-011 – Open trên rc1 → đã sửa ở lượt 2 (final) |
 | 40018 | SQL Injection | không | có (4 role) | **False positive (đã xác minh)** | Xem mục dưới |
 | 100001 | Unexpected Content-Type was returned | không | có | False positive | ZAP thử đường dẫn metadata cloud (`/opc/v2/instance/`, `/openstack/latest/meta_data.json`); gateway trả `index.html` (SPA fallback). Không có endpoint metadata |
 | 10096 | Timestamp Disclosure – Unix | không | có | False positive / Informational | Giá trị epoch trong JSON của `/dashboard/sla-monitor`, `/notifications` (thời gian nghiệp vụ) |
@@ -50,7 +50,7 @@ ZAP báo kiểu boolean-based trên các tham số `result`, `search` (`/admin/a
 - `/tickets`: `TicketService` dựng truy vấn bằng JPA `Specification` (`cb.like`, `cb.equal`, có escape), giá trị là tham số bind. Không có `createNativeQuery`, `JdbcTemplate` hay ghép chuỗi SQL.
 - `page`, `size`, `limit` khai báo kiểu `int`; giá trị như `22-2` bị Spring từ chối (400).
 
-**Kiểm tra tay (22:31, `zap-40018-manual.txt`):**
+**Kiểm tra tay (22:31, `zap-40018-manual.txt`, giữ ngoài repo):**
 
 | Nhóm | Gốc | `' AND '1'='1 -- ` | `' AND '1'='2 -- ` | Chuỗi ngẫu nhiên |
 |---|---|---|---|---|
@@ -61,6 +61,32 @@ ZAP báo kiểu boolean-based trên các tham số `result`, `search` (`/admin/a
 Payload đúng và payload sai cho kết quả giống hệt nhau và giống chuỗi ngẫu nhiên, nên điều kiện SQL không ảnh hưởng truy vấn. ZAP báo vì kết quả khác giá trị gốc (giá trị lạ bị bỏ qua hoặc không khớp). **Kết luận: false positive.**
 
 **Đề xuất (Informational):** `/admin/audit-logs` bỏ qua bộ lọc khi `result` không hợp lệ (trả toàn bộ 737 bản ghi). Nên trả 400 cho giá trị ngoài `ok|fail`.
+
+## Lượt 2 – v0.6-final (701c00c), WAF DetectionOnly
+
+28/11/2026, 23:02–23:10 (UTC+7) · Khánh (SE193903) · cùng VM lab, cùng công cụ và cấu hình quét như lượt 1 (`zap-baseline.py` + `zap-api-scan.py` với `openapi-readonly.yaml`, `-T 12` mỗi role).
+
+| Lượt | FAIL-NEW | WARN-NEW lượt 1 → lượt 2 | PASS lượt 1 → lượt 2 |
+|---|---|---|---|
+| baseline (anon) | 0 | 8 → **7** | 60 → **61** |
+| api-employee | 0 | 5 → **4** | 115 → **116** |
+| api-staff | 0 | 5 → **4** | 115 → **116** |
+| api-manager | 0 | 5 → **4** | 115 → **116** |
+| api-admin | 0 | 5 → **4** | 115 → **116** |
+
+| Rule | Lượt 1 (rc1) | Lượt 2 (final) | Kết luận |
+|---|---|---|---|
+| 90003 Sub Resource Integrity Attribute Missing | có (baseline) | **không còn** | **BUG-HD-010 đã sửa** (#64 tự host font) |
+| 10035 Strict-Transport-Security Multiple Header Entries | có (4 role) | **không còn** | **BUG-HD-011 đã sửa** (#66 tắt HSTS ở backend); khớp kiểm tra header: HSTS 1 dòng ở 200/401/404 |
+| 10055 CSP: style-src unsafe-inline | có | còn (baseline) | BUG-HD-009 – Accepted risk riêng lab v0.6-final (02 §8.2) |
+| 40018, 100001, 10096 | có | còn | False positive như lượt 1 |
+| 90004, 10063 | có | còn | Hardening gap (Low) – chờ duyệt |
+| 10049, 10015, 10109, 10027 | có | còn | Informational / false positive như lượt 1 |
+
+- Lượt quét 22:57 không hợp lệ (Docker Desktop chưa chạy, container ZAP không khởi động) – đã ghi chú trong `zap-summary.txt`.
+- Đếm rule còn lại chỉ tính dòng `WARN-NEW`/`FAIL-NEW` (dòng `PASS` trong log cũng ghi ID rule).
+- Đề xuất bổ sung: CSP vẫn cho phép `fonts.googleapis.com` và `fonts.gstatic.com` dù font đã tự host → bỏ 2 domain khỏi `nginx/nginx.conf` và `nginx/nginx-waf.conf`.
+- Evidence: `final_20261128/zap-summary.txt`, `screenshots/EV-HD-27_ZAP_after_final_20261128.png`. Report thô giữ ngoài repo.
 
 ## Evidence
 - `screenshots/EV-HD-27_ZAP_after_rc1_20261127.png` (tổng hợp lượt quét + kiểm tra tay 40018).

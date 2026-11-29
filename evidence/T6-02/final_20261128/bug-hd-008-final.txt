@@ -1,0 +1,27 @@
+== BUG-HD-008 final
+2026-11-28 22:26:55+0700 | v0.6-final (701c00c) | WAF=detection | 008a đổi mật khẩu → token cũ | expected=401 actual=401 | PASS
+2026-11-28 22:27:05+0700 | v0.6-final (701c00c) | WAF=detection | 008b đổi role cách ≥2s → token cũ (admin 200) | expected=401 actual=401 | PASS
+2026-11-28 22:27:06+0700 | v0.6-final (701c00c) | WAF=detection | 008d phiên Admin còn | expected=200 actual=200 | PASS
+2026-11-28 22:27:14+0700 | v0.6-final (701c00c) | WAF=detection | 008c khóa → token cũ (admin 200) | expected=401 actual=401 | PASS
+2026-11-28 22:27:23+0700 | v0.6-final (701c00c) | WAF=detection | 008g Admin reset → token cũ (admin 200) | expected=401 actual=401 | PASS
+2026-11-28 22:27:40+0700 | v0.6-final (701c00c) | WAF=detection | 008e1 #1 token cũ, đổi role ngay sau login (cùng-giây, iatMs=1795879659091, admin 200) | expected=401 actual=401 | PASS
+2026-11-28 22:27:49+0700 | v0.6-final (701c00c) | WAF=detection | 008e1 #2 token cũ, đổi role ngay sau login (cùng-giây, iatMs=1795879668088, admin 200) | expected=401 actual=401 | PASS
+2026-11-28 22:27:57+0700 | v0.6-final (701c00c) | WAF=detection | 008e1 #3 token cũ, đổi role ngay sau login (cùng-giây, iatMs=1795879676787, admin 200) | expected=401 actual=401 | PASS
+2026-11-28 22:28:07+0700 | v0.6-final (701c00c) | WAF=detection | 008e1 #4 token cũ, đổi role ngay sau login (cùng-giây, iatMs=1795879685754, admin 200) | expected=401 actual=401 | PASS
+2026-11-28 22:28:15+0700 | v0.6-final (701c00c) | WAF=detection | 008e1 #5 token cũ, đổi role ngay sau login (cùng-giây, iatMs=1795879694808, admin 200) | expected=401 actual=401 | PASS
+2026-11-28 22:28:24+0700 | v0.6-final (701c00c) | WAF=detection | 008e1 #6 token cũ, đổi role ngay sau login (cùng-giây, iatMs=1795879703588, admin 200) | expected=401 actual=401 | PASS
+2026-11-28 22:28:33+0700 | v0.6-final (701c00c) | WAF=detection | 008e1 #7 token cũ, đổi role ngay sau login (cùng-giây, iatMs=1795879712601, admin 200) | expected=401 actual=401 | PASS
+2026-11-28 22:28:42+0700 | v0.6-final (701c00c) | WAF=detection | 008e1 #8 token cũ, đổi role ngay sau login (cùng-giây, iatMs=1795879721422, admin 200) | expected=401 actual=401 | PASS
+2026-11-28 22:28:50+0700 | v0.6-final (701c00c) | WAF=detection | 008e1 #9 token cũ, đổi role ngay sau login (cùng-giây, iatMs=1795879730189, admin 200) | expected=401 actual=401 | PASS
+2026-11-28 22:28:59+0700 | v0.6-final (701c00c) | WAF=detection | 008e1 #10 token cũ, đổi role ngay sau login (cùng-giây, iatMs=1795879738755, admin 200) | expected=401 actual=401 | PASS
+2026-11-28 22:29:16+0700 | v0.6-final (701c00c) | WAF=detection | 008e2 #1 token mới, login ngay sau đổi role (cùng-giây, admin 200) | expected=200 actual=200 | PASS
+2026-11-28 22:29:24+0700 | v0.6-final (701c00c) | WAF=detection | 008e2 #2 token mới, login ngay sau đổi role (khác-giây, admin 200) | expected=200 actual=200 | PASS
+2026-11-28 22:29:33+0700 | v0.6-final (701c00c) | WAF=detection | 008e2 #3 token mới, login ngay sau đổi role (cùng-giây, admin 200) | expected=200 actual=200 | PASS
+2026-11-28 22:29:41+0700 | v0.6-final (701c00c) | WAF=detection | 008e2 #4 token mới, login ngay sau đổi role (khác-giây, admin 200) | expected=200 actual=200 | PASS
+2026-11-28 22:29:50+0700 | v0.6-final (701c00c) | WAF=detection | 008e2 #5 token mới, login ngay sau đổi role (cùng-giây, admin 200) | expected=200 actual=200 | PASS
+2026-11-28 22:29:59+0700 | v0.6-final (701c00c) | WAF=detection | 008e2 #6 token mới, login ngay sau đổi role (khác-giây, admin 200) | expected=200 actual=200 | PASS
+2026-11-28 22:30:08+0700 | v0.6-final (701c00c) | WAF=detection | 008e2 #7 token mới, login ngay sau đổi role (cùng-giây, admin 200) | expected=200 actual=200 | PASS
+2026-11-28 22:30:16+0700 | v0.6-final (701c00c) | WAF=detection | 008e2 #8 token mới, login ngay sau đổi role (cùng-giây, admin 200) | expected=200 actual=200 | PASS
+2026-11-28 22:30:25+0700 | v0.6-final (701c00c) | WAF=detection | 008e2 #9 token mới, login ngay sau đổi role (khác-giây, admin 200) | expected=200 actual=200 | PASS
+2026-11-28 22:30:33+0700 | v0.6-final (701c00c) | WAF=detection | 008e2 #10 token mới, login ngay sau đổi role (khác-giây, admin 200) | expected=200 actual=200 | PASS
+Tổng hợp: e1 có 10/10 lượt cùng giây; e2 có 5/10 lượt cùng giây (giờ máy test có thể lệch giờ VM vài trăm ms).

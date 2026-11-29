@@ -1,0 +1,27 @@
+baseline       FAIL-NEW: 0 FAIL-INPROG: 0 WARN-NEW: 7 WARN-INPROG: 0 INFO: 0 IGNORE: 0 PASS: 61
+api-employee   FAIL-NEW: 0 FAIL-INPROG: 0 WARN-NEW: 4 WARN-INPROG: 0 INFO: 0 IGNORE: 0 PASS: 116
+api-staff      FAIL-NEW: 0 FAIL-INPROG: 0 WARN-NEW: 4 WARN-INPROG: 0 INFO: 0 IGNORE: 0 PASS: 116
+api-manager    FAIL-NEW: 0 FAIL-INPROG: 0 WARN-NEW: 4 WARN-INPROG: 0 INFO: 0 IGNORE: 0 PASS: 116
+api-admin      FAIL-NEW: 0 FAIL-INPROG: 0 WARN-NEW: 4 WARN-INPROG: 0 INFO: 0 IGNORE: 0 PASS: 116
+--- Rule cần kiểm (phải KHÔNG còn): 90003 (BUG-010), 10035 (BUG-011)
+90003: 5 lượt còn báo
+10035: 5 lượt còn báo
+10055: 5 lượt còn báo
+↑ GHI CHÚ: 3 dòng "5 lượt còn báo" phía trên SAI – script đếm cả dòng PASS (log ZAP ghi ID rule cả ở dòng PASS). Kết quả đúng (chỉ tính WARN-NEW/FAIL-NEW) là 3 dòng ngay dưới.
+90003: 0 lượt còn cảnh báo
+10035: 0 lượt còn cảnh báo
+10055: 1 lượt còn cảnh báo
+      4 WARN-NEW: Unexpected Content-Type was returned [100001]
+      4 WARN-NEW: Timestamp Disclosure - Unix [10096]
+      4 WARN-NEW: SQL Injection [40018]
+      4 WARN-NEW: Cross-Origin-Resource-Policy Header Missing or Invalid [90004]
+      4 FAIL-NEW: 0	FAIL-INPROG: 0	WARN-NEW: 4	WARN-INPROG: 0	INFO: 0	IGNORE: 0	PASS: 116
+      1 WARN-NEW: Storable and Cacheable Content [10049]
+      1 WARN-NEW: Re-examine Cache-control Directives [10015]
+      1 WARN-NEW: Permissions Policy Header Not Set [10063]
+      1 WARN-NEW: Modern Web Application [10109]
+      1 WARN-NEW: Information Disclosure - Suspicious Comments [10027]
+      1 WARN-NEW: Cross-Origin-Embedder-Policy Header Missing or Invalid [90004]
+      1 WARN-NEW: CSP: style-src unsafe-inline [10055]
+      1 FAIL-NEW: 0	FAIL-INPROG: 0	WARN-NEW: 7	WARN-INPROG: 0	INFO: 0	IGNORE: 0	PASS: 61
+GHI CHÚ: lượt zap_run lúc 22:57 KHÔNG hợp lệ (Docker Desktop chưa chạy, container ZAP không khởi động); kết quả trên là lượt 23:02–23:10.

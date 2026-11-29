@@ -1,0 +1,28 @@
+== WAF DetectionOnly – request hợp lệ (Nhi đối chiếu audit theo X-Request-Id)
+14:23:49 | WAF-04 tạo | POST /tickets -> 201 | X-Request-Id: adf571ff4868b60064f9729708a7239f
+14:23:50 | WAF-04 phân công | PUT /tickets/1058/assign -> 200 | X-Request-Id: 131da35582e6e9bc33125aa4a6290bfa
+14:23:50 | WAF-04 IN_PROGRESS | PATCH /tickets/1058/status -> 200 | X-Request-Id: 65a28680a2bd10ebd282b7829ca84c28
+14:23:50 | WAF-04 RESOLVED | PATCH /tickets/1058/status -> 200 | X-Request-Id: 325e06853a4f2e6e69ee0168e8af1435
+14:23:51 | WAF-04 Employee đóng | POST /tickets/1058/close -> 403 | X-Request-Id: dab1723cf50bbccea23020d466c34067
+14:23:51 | WAF-05 tạo | POST /tickets -> 201 | X-Request-Id: 6a141daf8350ff3b5a1081c97afcc77c
+14:23:52 | WAF-05 phân công | PUT /tickets/1059/assign -> 200 | X-Request-Id: a1bf54438850d65760c605ef1d2ca66b
+14:23:52 | WAF-05 IN_PROGRESS | PATCH /tickets/1059/status -> 200 | X-Request-Id: a236bbea5866cbbf75f74551736fcf6c
+14:23:52 | WAF-05 RESOLVED | PATCH /tickets/1059/status -> 200 | X-Request-Id: 6a9f5a3a7c133a34957643e842a58df3
+14:23:53 | WAF-05 Employee mở lại | POST /tickets/1059/reopen -> 201 | X-Request-Id: a9cf8dd6a718b35be50b9bb6926822b6
+14:23:54 | WAF-05 Manager duyệt | POST /reopen-requests/9/approve -> 200 | X-Request-Id: 9b1249062ea10d62f2c23b4395f3422b
+14:23:54 | WAF-06 tạo | POST /tickets -> 201 | X-Request-Id: 13fd18ea794ac0adfa3df4d4de3f5fbd
+14:23:55 | WAF-06 phân công | PUT /tickets/1060/assign -> 200 | X-Request-Id: 685e7f1c7a2fc96a637fcff9434bb375
+14:23:55 | WAF-06 IN_PROGRESS | PATCH /tickets/1060/status -> 200 | X-Request-Id: 5cb1741b5d362f495979699a94aaed27
+14:23:56 | WAF-06 RESOLVED | PATCH /tickets/1060/status -> 200 | X-Request-Id: f9a6550369fe1c2ee4e6a9a2f6cee820
+14:23:56 | WAF-06 Employee mở lại | POST /tickets/1060/reopen -> 201 | X-Request-Id: 1a1b499bda5ae56e0e01d72770d1116a
+14:23:57 | WAF-06 Manager từ chối | POST /reopen-requests/10/reject -> 200 | X-Request-Id: d438e75140e59bc8956fdb4700470734
+14:24:01 | WAF-07 upload 9.5MB (ticket CLOSED → 422 là đúng nghiệp vụ) | -> 403 | X-Request-Id: 4741a422aa96c9e65bf9bff0252f1d3a
+14:24:06 | WAF-07 upload 9.5MB vào ticket đang mở | -> 403 | X-Request-Id: e0a6d0e4ae07aebdf778f96c0bc679fe
+14:24:06 | WAF-07 bình luận ký tự đặc biệt | POST /tickets/1059/comments -> 403 | X-Request-Id: 03ffffec8567c238996fb76f389f8aac
+14:24:06 | WAF-11 Employee GET /admin/users (403 từ backend) | GET /admin/users -> 403 | X-Request-Id: 643fc251c7b04e02166fd420955a6a2a
+WAF-11 code trong body: {
+  "code": "FORBIDDEN",
+  "message": "Bạn không có quyền thực hiện hành động này"
+} (mong đợi KHÁC GATEWAY_FORBIDDEN)
+GHI CHÚ 2026-11-29 (Khánh): bản sao log gốc từ thư mục ngoài repo ~/p01-private/T6-02-final-20261129-1419 (script t6_final_retest.sh, phiên 14:19). Đã che IP VM và email tài khoản test X; không sửa dòng nào khác.
+GHI CHÚ 2026-11-29 (Khánh): dòng tiêu đề 'WAF DetectionOnly' do hàm waf_flows trong script in cứng; thực tế lượt này chạy ở WAF On (14:23:49–14:24:06, gọi từ waf_on), dòng đánh dấu 'LƯỢT WAF ON' bị ghi đè. Các nhãn WAF-04..07 ở đây tương ứng ca WAF-12 (On), WAF-11 giữ nguyên. Ba ca 403 (đóng 1058 không body, upload 9.5 MB, bình luận ký tự đặc biệt) giải thích ở retest_list.md lượt 3: hai ca đầu do cách curl gửi request, ca bình luận là FP-2.
