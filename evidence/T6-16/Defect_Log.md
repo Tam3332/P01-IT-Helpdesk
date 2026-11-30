@@ -1,4 +1,6 @@
-# Finding Before và trạng thái final ngày 29 tháng 11 năm 2026
+# Finding Before và trạng thái final ngày 30 tháng 11 năm 2026
+
+**Nguồn cập nhật 30/11:** PR #76 đã merge e2af90f, đủ 6 ZIP đã mở và đối chiếu manifest. Gitleaks finding được triage false positive canary, giữ scan exit 1/CI chưa xác nhận; Trivy 270 HIGH/16 CRITICAL còn tồn tại, TLS PARTIAL. Remote Kali đã có kết quả theo từng ca; BUG012 High/Open, SEC02/04 PARTIAL, R01 OPEN. Xem [review Nhi PR76](../T6-01/REVIEW_NHI_PR76.md).
 
 Nguyễn Trọng Khiêm · IA Lead. **Bản cập nhật theo review PR #70 ngày 29/11**; nguồn final PR70 `d42c186f20304745ebbb72adf313e0ed027dd751`. Giữ nguyên CSV/log VA Before26/11 của T6-16; không có lượt test VM mới trong cập nhật này.
 
@@ -17,8 +19,8 @@ Nguyễn Trọng Khiêm · IA Lead. **Bản cập nhật theo review PR #70 ngà
 | FP-1 upload | curl Expect920450 cộng5, IP Host920350 cộng3, tổng8 dẫn949110 | Khánh retest bỏ Expect201×3, phân loại do công cụ test; không còn chờ retest upload, chưa sửa rule |
 | FP-2 commentText | On chặn bình luận hợp lệ `< > && { }` trả403, chữ thường201 | Open limitation theo review PR #70; hạn v0.6.1 hoặc 06/12/2026; Nhi/Chính đề xuất sửa hẹp và Khánh retest; chưa cấp BUG-ID mới |
 | OBS-1 | Numeric IP Host thêm3 điểm, không tự chặn mọi request | Open limitation theo review #70; Nhi/Chính rà hostname, Khánh retest; hạn v0.6.1 hoặc 06/12/2026, không hạ threshold |
-| TLS-PARTIAL | Nhi báo còn CBC/static RSA, self-signed; TLS1.2/1.3 enabled | PARTIAL PASS; chờ report và triage cipher, chưa tự Accepted |
-| SCAN-PENDING | Nhi báo Trivy270 HIGH/16 CRITICAL,1 Gitleaks chưa triage | Chờ report/ref/image/digest/ngày quét; không đếm thành286 BUG độc lập hoặc ghi Gitleaks PASS |
+| TLS-PARTIAL | Raw sslscan local/remote PR76 xác nhận CBC/static RSA, self-signed; TLS1.2/1.3 enabled | PARTIAL; nguồn đã đối chiếu, chờ xử lý cipher/trust, chưa Accepted |
+| SCAN-TRIAGED | PR76: Trivy270 HIGH/16 CRITICAL package findings, 15 distinct critical CVE; Gitleaks1 canary | Gitleaks manual false positive, raw exit1/CI chưa xác nhận; Trivy vẫn Open, có FixedVersion không phải đã fix |
 
 AuditAZ không có phầnH, `rules=[]` không chứng minh không có false positive. Privacy/R3/tài nguyên/rollback/UI403 và smoke On chưa đủ bộ nghiệm thu. Không coi HTTP403 đơn lẻ là WAF_BLOCKED. Theo PR70, Nhi đã trả AHZ tạm thời về AZ; gói này không thay audit parts.
 
@@ -50,3 +52,21 @@ Nguồn Nhi mới trên Drive Doc05: `.env` 0664 chưa đạt 0600, `X-Content-T
 PR #74 đã được Khiêm review và merge c1d210a; evidence kiểm chứng trên v0.6-final 701c00c ngày 28–29/11. Đã đọc 27 ảnh, 23 audit records và 2 alert records trong gói trích mẫu đã che dữ liệu. Correlation có 15/15 request ID khớp 16 audit records: R1/R2 8/9, recovery 3/3, nghiệp vụ 4/4. Chín bản ghi nghiệp vụ final gồm SLA_BREACHED, COMMENT_ADDED, FILE_UPLOAD_REJECTED, REOPEN_APPROVED và FILE_UPLOADED. R1/R2 detection và phục hồi tài khoản test id 9 PASS trong phạm vi gói; SEC-TC-HD-02/04 vẫn PARTIAL, R-01 OPEN. Mẫu có 22 alias, REQ-018 dùng chung cho LOGIN_FAILED và ACCOUNT_LOCKED; alert không có request ID, đối chiếu qua timestamp/event/rule. Không coi mẫu đã che là raw log đầy đủ. Retention 30 ngày, daily rotation, non-root (monitor UID 0), R3, phê duyệt ngưỡng R2, persistence/JWT lifecycle/lockout expiry và forced password change còn thiếu. Recovery id 9 không thay audit-test của BUG-HD-012, vẫn High/Open. Checkout SHA và backend image ID được chứng minh riêng, chưa xác minh image-to-source manifest. Nguồn: evidence/T6-10/final/README.md và PR #74; log/ảnh gốc được giữ nguyên. Các ghi chú trước đây chờ nguồn Hoà cần đọc cùng bản bổ sung này; chưa chốt security sign-off toàn bộ.
 
 [Nguồn PR #74](https://github.com/Tam3332/P01-IT-Helpdesk/pull/74), [gói evidence đã review](https://github.com/Tam3332/P01-IT-Helpdesk/blob/72691d79cc7867884d0dfe319f93901b5e244f15/evidence/T6-10/final/README.md).
+
+## Bổ sung nguồn Nhi sau review PR 76 — 30/11/2026
+
+PR #76 đã review và merge e2af90f; nguồn runtime vẫn v0.6-final 701c00c. Người tổng hợp đã mở đủ 6 ZIP, kiểm CRC và manifest của các file kèm theo; giữ nguyên byte ZIP nguồn. Bổ sung này thay trạng thái chờ ZIP/TLS/scan/remote Nhi ở các snapshot cũ, không thay kết quả của Hoà hoặc Khánh và không phải lượt chạy VM mới.
+
+§3 / SEC08: nginx -t PASS, 857 rules; gateway digest c95914e1855c41791e6745c2a63864a218f99e04948b64d8b31cb7b29b1ba5b3. TLS 1.2/1.3 enabled, SSL2/3 và TLS1.0/1.1 disabled; TLS PARTIAL vì CBC/static RSA và chứng chỉ self-signed. WAF On, PL1, inbound/outbound 5/4, audit AZ. .env 0664, X-Content-Type-Options lặp và non-root 3/5 còn hạn chế. Remote thấy SSH22 và HTTPS8443 qua Tailscale; không chứng minh SSH chỉ truy cập từ VirtualBox host, cũng không chứng minh mở Internet công cộng. curl -k không xác minh trust chứng chỉ.
+
+Scan final: đối chiếu 4 JSON/image ID, Trivy có 270 HIGH/16 CRITICAL package findings (15 CVE CRITICAL khác nhau); 15 finding CRITICAL có FixedVersion nghĩa là có bản sửa upstream, chưa phải đã sửa trên lab. rc1 cùng snapshot DB có 204 HIGH/18 CRITICAL; gateway tăng 66 HIGH/giảm 2 CRITICAL. DB 27/11 đã quá NextUpdate khi scan final, nên đây là so sánh có kiểm soát, không phải scan với DB mới nhất. Baseline v0.5 external chưa mở độc lập. Không ghi hardening PASS toàn bộ.
+
+Gitleaks v8.30.1: scan 189 commits, exit 1, một generic-api-key tại scripts/waf/tests/test_tools.py:127, commit 2ca3143a8134ff5e370ea898432c87322eb9e5fc. Đã đối chiếu source đúng commit: canary giả lập của PrivacyTests.test_markers_are_reported_without_values, kiểm tra marker không lọt ra báo cáo; test sẵn có chạy lại PASS 1/1. Reviewer triage false positive thủ công. Giữ nguyên scan exit 1/report nguồn; chưa có scan mới hoặc CI xác nhận allowlist. Phân loại này không đóng BUG-HD-012 High/Open còn thiếu audit-test.
+
+§5: R-07 backup/restore dữ liệu PASS trong phạm vi video đã xem và ZIP mới đối chiếu: 12 bảng, 8 users, 22 tickets, 7 attachments; integrity uploads 12/12 và audit 2/2 entries. Manifest evidence kèm theo 6/6 khớp. Ba raw backup database.dump/uploads.tar.gz/audit.tar.gz không nằm trong ZIP công khai; checksum 3/3 là kết quả log/video, chưa tự băm raw backup. Chưa đo RPO/RTO, full application DR, toàn bộ row equality hoặc owner/ACL.
+
+§8 / SEC03: đã có local và Remote Kali cho các ca upload/download được ghi trong gói; valid PNG201, các ca invalid/oversize/limit bị từ chối, owner200/hash khớp, truy cập chéo404. SEC03 PASS WITH LIMITATIONS: chưa bao phủ TTL/revocation/concurrency/malware; traversal bị WAF403 không xác minh backend normalization. Remote audit chính 12 records, oversized riêng 1 record, tổng 13; không cộng lặp. GET/upload401 của token được nguồn mô tả hết hạn chỉ xác minh HTTP401; chưa chứng minh độc lập nguyên nhân expiry hoặc toàn bộ JWT lifecycle.
+
+FP-1: Expect920450 cộng5, numeric Host920350 cộng3, tổng8 dẫn949110; bỏ Expect có 201×3 và correlation tương ứng. FP-2 commentText và OBS-1 vẫn Open limitation; Nhi phân tích exclusion hẹp theo endpoint/field và hostname hợp TLS, Chính triển khai sau review, Khánh retest bình luận hợp lệ cùng XSS/SQLi. Giữ hạn v0.6.1 hoặc 06/12/2026, mốc nào trước; không tự gia hạn do chỉ có tag mới. Không tắt rule toàn cục hoặc nới threshold. SEC02/04 PARTIAL, R-01 OPEN và các thiếu sót retention/rotation/non-root/R3/JWT/lockout của Hoà giữ nguyên; chưa security sign-off.
+
+[PR #76](https://github.com/Tam3332/P01-IT-Helpdesk/pull/76), head đã review `ce356c9b3bfa0a345b098cb87ded0be5cf645d57`, merge `e2af90feee78207be3ceb0cad8878d543b10b801`. Các câu chờ nguồn Nhi ở phần lịch sử được cập nhật bởi mục này; không đổi raw evidence/test status lịch sử.
