@@ -52,3 +52,7 @@
 
 Comparison completed.
 Vulnerability remediation and final acceptance remain open.
+
+## PR #76 review clarification - 2026-11-30
+
+The reviewer recounted the supplied rc1/final JSON: final 270 HIGH and 16 CRITICAL package findings, rc1 204 HIGH and 18 CRITICAL. Four final image IDs agree with the recorded runtime manifest. The final critical set contains 15 distinct CVE IDs; 15 package findings list upstream fixed versions, one does not. A scanner row marked `fixed` describes fix availability in the reused DB; it does not mean the running image is fixed. The database was deliberately held constant and is past its scheduled update. Historical v0.5 source is still a hash-referenced candidate baseline, not independently verified here. No remediation or fresh scan was performed during this review.

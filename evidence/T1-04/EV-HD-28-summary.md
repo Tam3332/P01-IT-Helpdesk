@@ -61,7 +61,7 @@ above for the local VM retest scope.
 | Swagger and Actuator | No unauthenticated exposure | Direct paths 404; tested API-prefixed paths 401 | PASS - UNAUTHENTICATED |
 | UFW | Active with restricted inbound access | Active; default deny incoming; HTTPS allowed | PASS - LOCAL |
 | Secret permissions | Restricted access | TLS directory 700, key 400; .env remains 664 | PARTIAL PASS |
-| Gitleaks | Zero findings | One generic-api-key finding; exit code 1 | FAIL |
+| Gitleaks | Findings reviewed and CI verified | One generic-api-key finding; manual review identifies the privacy-test canary; historical exit code 1 unchanged | REVIEWED FALSE POSITIVE; CI NOT VERIFIED |
 | Trivy | No unresolved critical findings | 270 HIGH and 16 CRITICAL findings | FAIL |
 | WAF runtime | Blocking mode enabled | On; nginx configuration test successful | PASS |
 | Valid file upload | Files within application limit accepted | Controlled 3 and 9.5 MiB uploads accepted; UI accepted 10 MiB | PASS - TESTED CASES |
@@ -129,7 +129,7 @@ cross-component point-in-time consistency were not verified.
 - TLS cipher hardening remains incomplete.
 - Strict non-root execution remains incomplete.
 - .env permissions require remediation.
-- Gitleaks finding classification and remediation remain open.
+- The single Gitleaks finding was classified as a privacy-test fixture false positive during PR #76 review; the historical scanner exit code remains 1 and CI is not verified.
 - Gitleaks CI has not been verified for the evidence PR.
 - Trivy vulnerability database freshness is limited.
 - Critical vulnerability remediation remains open.
@@ -165,7 +165,7 @@ Outstanding security findings and final acceptance remain open.
 | Certificate trust | Lab certificate, curl -k used | NOT VERIFIED |
 | Security headers | Duplicate API nosniff header | PARTIAL PASS |
 | Swagger/Actuator | HTTP 404/401 on tested unauthenticated paths | PASS |
-| Expired JWT | HTTP 401 | PASS |
+| Token reported expired | HTTP 401; expiry claims and cause of rejection not independently established by shared logs | PARTIAL - response observed |
 | Attachment authorization | Cross-ticket and other Employee access denied | PASS |
 | Backend audit | 13 extracted events, including 7 upload rejections and AUTHZ_DENIED | PASS |
 | Post-test runtime | Four core containers healthy, nginx test successful | PASS |
@@ -192,3 +192,17 @@ ZIP SHA256:
 27481b32e1cadad185585971878009835f1747687b29d8177022c16fd3043362
 
 This supplement preserves the previous local hardening assessment.
+
+## IA review of PR #76 - 2026-11-30
+
+The reviewer opened all six ZIP packages and checked the included evidence manifests: attachment 73/73; final hardening 52/52 plus nested Trivy 22/22; rc1 29/29 plus nested Trivy 5/5; remote 32/32; WAF upload 11/11; R07 evidence 6/6. ZIP CRC checks passed. These checks apply to the shared sanitized files, not to excluded raw data. R07's separate `SHA256SUMS` lists three original backup artifacts, which are intentionally absent from the public ZIP; their runtime verification is documented in the included log and the separately reviewed R07 video.
+
+The Gitleaks finding matches rule `generic-api-key`, `scripts/waf/tests/test_tools.py:127`, commit `2ca3143a8134ff5e370ea898432c87322eb9e5fc`. That exact historical line is a hard-coded disposable canary inside `PrivacyTests.test_markers_are_reported_without_values`; it tests detection and ensures marker values are absent from the emitted report. Manual triage: **false positive / synthetic privacy-test fixture**. The corresponding existing unit test passed during review. No broad allowlist, scanner rerun or source change was made. This does not establish zero raw scanner findings, verified Gitleaks CI, or complete absence of real secrets elsewhere.
+
+Trivy JSON was independently counted: 270 HIGH and 16 CRITICAL package-level findings across four image IDs. The critical set has 15 distinct CVE IDs; 15 package findings list a fixed version and one does not. `fixed` in the exported scanner status means an upstream fix is listed, not that the deployed package was remediated. The vulnerability DB was reused from 27 November and is past its NextUpdate timestamp; these are controlled comparison results, not a fresh scan with the latest DB. The older historical archive is referenced by hash only and has not been independently opened by this reviewer.
+
+Remote Kali evidence is now available for the explicitly listed cases; it does not make every remote or WAF case PASS. HTTP 401 is observed in the files named expired-token tests, but a generic 401 and the log labels alone do not independently establish token expiration as the cause. SSH 22 was reachable over the tested private Tailscale path; this does not establish public Internet exposure or prove the intended SSH/UFW policy is effective. Certificate trust remains unverified with curl -k. The HTTP 413 source remains unverified for the remote case.
+
+Tailscale addresses and personal client paths were redacted. Loopback, VirtualBox host and Docker network addresses remain as lab topology evidence; the package does not claim that every IP literal was removed. No bearer/JWT, private key or GitHub token pattern was found in the shared archive text during review.
+
+SEC-TC-HD-03 remains PASS WITH LIMITATIONS and SEC-TC-HD-08 remains PARTIAL PASS. TLS ciphers, duplicate nosniff, .env permissions, non-root, vulnerability remediation, FP-2/OBS-1, retention/rotation, DB least privilege and full DR/RPO/RTO remain open as applicable. No new VM tests, configuration changes or global risk acceptance were performed in this review.

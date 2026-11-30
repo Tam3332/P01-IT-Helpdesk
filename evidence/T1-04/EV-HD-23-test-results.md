@@ -138,3 +138,9 @@ Limitations:
 - Results apply to the tested private Tailscale environment.
 
 This supplement preserves the previous local test results.
+
+## IA review note - PR #76, 2026-11-30
+
+Local and remote ZIP manifests were checked against their sanitized entries. Local rejection evidence has 8 FILE_UPLOAD_REJECTED records and 8 gateway correlations. Remote primary audit export has 12 records, and the separate oversized-rejection export has one more: 13 combined records, including 7 upload rejections. Do not read the 12-record primary file alone as all 13 records or count the separate record twice.
+
+The remote files labelled expired-token tests show HTTP 401. The shared logs do not include sufficient token claim/provenance evidence to independently prove expiry as the specific rejection cause; full JWT lifecycle acceptance remains open. Observed HTTP responses, backend validation and gateway blocking are assessed separately. PASS WITH LIMITATIONS is retained; WAF-blocked traversal does not establish backend filename normalization.
