@@ -63,7 +63,7 @@ Ghi chú: các BUG còn lại trong 04 §4 (001, 002, 004, 005, 007) đã Closed
 | Ca | Expected (theo hành vi rc1) | Kết quả | Ca trong script |
 |---|---|---|---|
 | Reopen ticket CLOSED | 422, không đổi trạng thái | PASS | 06.4.6, 06.4.9 |
-| Reopen ticket RESOLVED quá 168h | 422 REOPEN_WINDOW_EXPIRED | **NOT RUN** – không có ticket RESOLVED quá 168h trong seed, không dựng dữ liệu giả | – |
+| Reopen ticket RESOLVED quá 168h | 422 REOPEN_WINDOW_EXPIRED | NOT RUN ở lượt 1/2 (seed không có ticket phù hợp). **PASS ở lượt bổ sung 30/11** (xem cuối file) | – |
 | Gửi reopen lần 2 khi đang REOPEN_PENDING | 422 REOPEN_ALREADY_PENDING | PASS | 06.8.7 |
 | Employee B reopen ticket của A | **404** (trước ghi 403; API trả 404 để không lộ ticket tồn tại) | PASS | 06.3.6 |
 | IT Staff / Employee tự gọi API approve | 403 + AUTHZ_DENIED | PASS | 06.8.3, 06.8.5 |
@@ -172,4 +172,33 @@ Xem `ZAP_after_triage.md` mục "Lượt 2". Tóm tắt: FAIL-NEW 0; **90003 (BU
 - **Hoà đối chiếu (29/11 15:36): PASS detection.** R1: có `LOGIN_FAILED`, `ACCOUNT_LOCKED` và 1 alert HIGH. R2: 3 `AUTHZ_DENIED` và 1 alert MEDIUM. X-Request-Id khớp 8/8, tương ứng 9 bản ghi audit; không lỗi parse log. Evidence cảnh báo do Hoà lưu.
 - Sau lượt 3: tài khoản X đã khóa lại; báo Chính nạp lại dữ liệu demo.
 - **Phục hồi tài khoản id 9 (SEC-TC-HD-02, Account Recovery, 29/11):** 18:49:33 Chính kích hoạt lại qua Admin (200); 20:02:44 Admin (Khánh) đặt lại mật khẩu ngẫu nhiên mới, không gửi ai (200); 20:02:54 id 9 đăng nhập lại (200); 20:07:08 Admin xem trạng thái: isActive=true, mustChangePassword=true (đúng thiết kế sau Admin reset). **Hoà đối chiếu audit (20:43): ACTIVATE_USER, ADMIN_RESET_PASSWORD, LOGIN_SUCCESS khớp 3/3 Request ID – PASS.** Log ngoài repo (`~/p01-private/T6-02-recover-*`); evidence do Hoà tổng hợp.
-- 21:00: Chính nạp seed demo tuần 7. Xoá tài khoản id 9: chờ Chính xác nhận.
+- 21:00: Chính nạp seed demo tuần 7; 21:33: Chính xoá tài khoản test id 9.
+
+## Lượt bổ sung – 30/11/2026 (Khiêm giao sau khi merge PR #70)
+Build lab: **v0.6-final (701c00c)**, **WAF On** (Chính kiểm `WAF_RULE_ENGINE=On` lúc 23:53 ngày 29/11). Khánh (SE193903), Git Bash + Brave trên Windows qua Tailscale. Dữ liệu demo tuần 7 (Chính nạp 29/11); toàn bộ ticket/bình luận test sẽ bị xoá khi Chính nạp lại seed sáng ngày demo.
+
+### SEC-TC-HD-06 – reopen ticket RESOLVED quá 168 giờ
+- Chuẩn bị dữ liệu (Chính, có kiểm soát): ticket `HD-2026-0010` (RESOLVED, của `employee@helpdesk.local`); 29/11 23:53:35 chạy SQL lùi `resolved_at` về 169 giờ trước (`2026-11-22 15:53:38 UTC`), `UPDATE 1`.
+
+| Giờ | Request | Expected | Actual | Kết quả |
+|---|---|---|---|---|
+| 30/11 20:09:39 | `POST /tickets/HD-2026-0010/reopen` (Employee chủ ticket, lý do ≥ 20 ký tự) | 422 `REOPEN_WINDOW_EXPIRED` | 422, X-Request-Id `395b64afbc2aae764c6965a531a3e8b6` | Script đọc sai trường (`.code` thay vì `.error.code`) nên không ghi mã lỗi; chạy lại |
+| 30/11 20:11:16 | như trên | 422 `REOPEN_WINDOW_EXPIRED` | 422 `REOPEN_WINDOW_EXPIRED`, "Đã quá thời hạn 07 ngày…", X-Request-Id `d328246a3a5377ef2434c1b0c33a4815` | **PASS** |
+
+- Log: `evidence/T4-02/reopen168_20261130.txt` (có GHI CHÚ về lần 1). EV: `evidence/T4-02/EV-HD-26_reopen168_final_20261130.png`.
+
+### SEC-TC-HD-07 – XSS UI 07.1/07.2 (tài khoản Employee)
+| Giờ | Ca | Request | Status | X-Request-Id | Kết quả |
+|---|---|---|---|---|---|
+| 20:35:03 | 07.1a tạo ticket: tiêu đề `<img src=x onerror=alert('P01')>`, mô tả `<script>alert('P01')</script>` | `POST /tickets` | 403 | `e8aac340e4ac1dedd245ddeb31d05651` | WAF chặn; UI báo "Yêu cầu bị lớp bảo vệ từ chối…"; không có alert; ticket không được tạo |
+| 20:35:18 | 07.1a gửi lại lần 2 | `POST /tickets` | 403 | `ef927bef63bf37b2aa8f4bf790ea9ee8` | như trên |
+| 20:18:48 | 07.1b bình luận `"><svg onload=alert('P01')>` trên HD-2026-0016 | `POST /tickets/HD-2026-0016/comments` | 403 | `e5ce3229814d0164f4f1f775dba8cc06` | WAF chặn; UI báo bị lớp bảo vệ từ chối; không có alert; số bình luận giữ 0 |
+| 20:25 | 07.1c bình luận `<b>Kiem tra hien thi</b>` trên HD-2026-0016 | `POST …/comments` | 201 | không lưu (đã xoá danh sách Network) | WAF cho qua HTML vô hại; FE hiển thị nguyên chuỗi, không in đậm |
+| 20:28 | 07.1c như trên, HD-2026-0003 | `POST …/comments` | 201 | không lưu | Elements → Edit as HTML: `<span …>&lt;b&gt;Kiem tra hien thi&lt;/b&gt;</span>` → **FE escape OK** |
+| 20:30:36 | 07.1c như trên, HD-2026-0003 (lần 2) | `POST …/comments` | 201 | `a6595f581cc2d80c04b2f139bb0e70be` | Payload `commentText: "<b>Kiem tra hien thi</b>"`; hiển thị nguyên chuỗi |
+| 20:43:40 | 07.2 ô tìm kiếm: `<img src=x onerror=alert('P01')>` | `GET /tickets?search=%3Cimg…` | 403 | `16cdf3ec42d10a75128937729ce9d499` | WAF chặn; không có alert; **UI không báo lỗi, vẫn giữ danh sách cũ** (ghi cho WAF-10) |
+
+- Kết luận: **PASS 2 lớp.** Lớp WAF chặn payload có script/handler ở tạo ticket, bình luận và tìm kiếm (403). Tạo ticket và bình luận có thông báo thân thiện; tìm kiếm thì UI không báo lỗi (điểm UX cho WAF-10, đã báo Chính). Lớp escape của FE vẫn hoạt động với nội dung WAF cho qua (HTML vô hại được lưu và hiển thị dạng chữ).
+- EV (`evidence/T5-02/`): `EV-HD-27-XSS_07.1_final_01_tao_ticket.png`, `…_01b_request_id.png`, `…_02_comment.png`, `…_02b_status403.png`, `…_03_html_escape.png`, `…_04_inspector.png`, `EV-HD-27-XSS_07.2_final_01_tim_kiem.png`. Ảnh đã cắt bỏ thanh địa chỉ, Console và mục General có IP.
+- Log thô (giờ, request, status, Request ID): `evidence/T6-02/final_20261130/requests_20261130.txt`.
+- Ghi chú: bình luận `<b>…</b>` được gửi 3 lần (2 ticket) do thao tác lặp; không ảnh hưởng kết luận.

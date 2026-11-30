@@ -1,0 +1,3 @@
+2026-11-30 20:09:39+0700 | v0.6-final 701c00c | WAF=On | SEC-TC-06 reopen quá 168h (HD-2026-0010, resolved_at lùi 169h lúc 23:53:35 29/11) | expected=422 REOPEN_WINDOW_EXPIRED | -> 422 | X-Request-Id: 395b64afbc2aae764c6965a531a3e8b6 | code=
+2026-11-30 20:11:16+0700 | v0.6-final 701c00c | WAF=On | SEC-TC-06 reopen quá 168h (HD-2026-0010) lần 2, đọc error.code | expected=422 REOPEN_WINDOW_EXPIRED | -> 422 | X-Request-Id: d328246a3a5377ef2434c1b0c33a4815 | code=REOPEN_WINDOW_EXPIRED | msg=Đã quá thời hạn 07 ngày kể từ khi giải quyết sự cố, vui lòng tạo phiếu yêu cầu mới
+GHI CHÚ 2026-11-30 20:11:16 (Khánh): lần 1 (20:09:39) đã ra 422 nhưng script đọc sai trường (.code thay vì .error.code) nên code trống; lần 2 đọc đúng trường.
