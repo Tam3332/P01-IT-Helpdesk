@@ -50,7 +50,7 @@ Sau khi khởi động lại máy cần bật lại PostgreSQL trước khi ch�
 | `SPRING_DATASOURCE_USERNAME` / `_PASSWORD` | giá trị dev | Lab lấy từ `.env` (`POSTGRES_*`) |
 | `JWT_SECRET` | khóa dev cố định | **Chỉ dùng trên máy dev.** Compose bắt buộc đặt trong `.env` (`openssl rand -hex 32`), thiếu thì không khởi động. Khóa phải ≥ 32 byte |
 | `JWT_EXPIRATION_MS` | `900000` (15 phút) | ADR-02 |
-| `SPRING_PROFILES_ACTIVE` | `dev` | Image Docker dùng `prod` |
+| `SPRING_PROFILES_ACTIVE` | `dev` | Image Docker đặt `prod`, nhưng repo chưa có `application-prod.yml` nên cấu hình vẫn lấy từ `application.yml` (profile chỉ là nhãn) |
 | `SPRING_JPA_HIBERNATE_DDL_AUTO` | `validate` | |
 | `AUDIT_LOG_FILE` | `logs/audit_events.jsonl` | Trong Docker trỏ vào volume log |
 
@@ -59,7 +59,7 @@ Giới hạn upload: 10 MB mỗi tệp, 11 MB mỗi request (khớp `client_max_
 ## 4. Tài liệu API
 
 - **Hợp đồng API chính thức:** [`openapi.yaml`](../../openapi.yaml) ở gốc repo, đối chiếu với code ngày 01/12/2026 (main `0996a92`): đủ 45/45 endpoint.
-- **Swagger UI** khi chạy dev: `http://localhost:8080/swagger-ui.html`, spec sinh tự động: `http://localhost:8080/v3/api-docs`. Trên lab, Nginx chặn hai đường dẫn này (trả 404) để không lộ cấu trúc API.
+- **Swagger UI**: `http://localhost:8080/swagger-ui.html`, spec sinh tự động: `http://localhost:8080/v3/api-docs`. Backend mở hai đường dẫn này ở mọi profile (`SecurityConfig` để `permitAll`, chưa có cấu hình tắt springdoc); trên lab chỉ có Nginx chặn (trả 404) để không lộ cấu trúc API.
 - Mọi endpoint (trừ đăng nhập) cần header `Authorization: Bearer <accessToken>`. Lỗi trả theo dạng `{ "success": false, "message", "error": { "code", "message", "details" }, "timestamp" }` (`common/ApiResponse.java`), mã `error.code` lấy từ `exception/ErrorCode.java`.
 
 ### Danh sách endpoint và quyền (theo `SecurityConfig`)
