@@ -1,0 +1,16 @@
+Lượt bổ sung 30/11/2026 (UTC+7) · build v0.6-final 701c00c · WAF On · Khánh (SE193903) · tài khoản employee@helpdesk.local
+Công cụ: Git Bash/curl (SEC-TC-06) và Brave DevTools tab Network (SEC-TC-07). Request ID lấy từ response header X-Request-Id.
+Không ghi IP, token hay mật khẩu trong file này.
+
+giờ      | ca                     | request                                                          | status | x-request-id                     | ghi chú
+20:09:39 | SEC-TC-06 reopen >168h | POST /tickets/HD-2026-0010/reopen                                | 422    | 395b64afbc2aae764c6965a531a3e8b6 | lần 1; script đọc sai trường (.code thay vì .error.code) nên không ghi được mã lỗi
+20:11:16 | SEC-TC-06 reopen >168h | POST /tickets/HD-2026-0010/reopen                                | 422    | d328246a3a5377ef2434c1b0c33a4815 | error.code=REOPEN_WINDOW_EXPIRED → PASS
+20:18:48 | 07.1b                  | POST /tickets/HD-2026-0016/comments ("><svg onload=alert('P01')>) | 403    | e5ce3229814d0164f4f1f775dba8cc06 | WAF chặn; không alert; UI báo "Yêu cầu bị lớp bảo vệ từ chối…"
+20:25    | 07.1c                  | POST /tickets/HD-2026-0016/comments (<b>Kiem tra hien thi</b>)   | 201    | không lưu                        | danh sách Network đã bị xoá; FE hiển thị nguyên chuỗi, không in đậm (ảnh _03)
+20:28    | 07.1c                  | POST /tickets/HD-2026-0003/comments (<b>Kiem tra hien thi</b>)   | 201    | không lưu                        | Elements → Edit as HTML: &lt;b&gt;Kiem tra hien thi&lt;/b&gt; → FE escape OK (ảnh _04)
+20:30:36 | 07.1c                  | POST /tickets/HD-2026-0003/comments (<b>Kiem tra hien thi</b>)   | 201    | a6595f581cc2d80c04b2f139bb0e70be | Payload commentText đúng; hiển thị nguyên chuỗi
+20:35:03 | 07.1a                  | POST /tickets (tiêu đề <img src=x onerror=…>, mô tả <script>…)   | 403    | e8aac340e4ac1dedd245ddeb31d05651 | WAF chặn; không alert; UI báo bị chặn; ticket không được tạo
+20:35:18 | 07.1a                  | POST /tickets (gửi lại lần 2)                                    | 403    | ef927bef63bf37b2aa8f4bf790ea9ee8 | như trên
+20:43:40 | 07.2                   | GET /tickets?search=<img src=x onerror=alert('P01')>             | 403    | 16cdf3ec42d10a75128937729ce9d499 | WAF chặn; không alert; UI KHÔNG báo lỗi, vẫn giữ danh sách cũ (ghi cho WAF-10)
+
+Kết luận: SEC-TC-06 reopen quá 168 giờ PASS. SEC-TC-07 XSS UI PASS 2 lớp: WAF chặn payload có script/handler (07.1a, 07.1b, 07.2); FE escape đúng với HTML vô hại WAF cho qua (07.1c).
