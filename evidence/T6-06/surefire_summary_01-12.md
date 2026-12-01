@@ -2,7 +2,7 @@
 
 - Thời điểm: 01/12/2026 23:01 (UTC+7) · Máy dev (Windows 11, Java 21.0.13 Eclipse Adoptium), PostgreSQL 18 Docker
 - Mã nguồn: main `0996a92` (sau tag v0.6.1 `f71e3a3`; nhánh `cuong/t6-06-t7-06-docs`, không đổi code)
-- Lệnh: `src\backend\.\mvnw.cmd clean test` · Nguồn: `src/backend/target/surefire-reports/TEST-*.xml` (26 file; 24 lớp có ca kiểm thử, 2 lớp cha chỉ chứa lớp con @Nested)
+- Lệnh: `src\backend\.\mvnw.cmd clean test` · Nguồn: `src/backend/target/surefire-reports/TEST-*.xml` (26 file; 24 lớp có ca kiểm thử, 2 lớp cha chỉ chứa lớp con `@Nested`)
 - **Tổng: 165 ca · 0 failure · 0 error · 0 skipped · BUILD SUCCESS** (thời gian chạy test 35,5 s; tổng lệnh 59,8 s)
 - Ảnh màn hình: `mvn_test_165_01-12.png`. Báo cáo XML gốc không đưa vào repo (sinh lại bằng lệnh trên).
 - So với lần chạy 27/11 (157 ca, `mvn_test_157_27-11.png`): thêm 8 ca do PR sau đó trên main – `ApiSecurityWebTest` +2, `JwtAuthenticationFilterTest` +5, `AuditLogServiceTest` +1 (lớp mới).
