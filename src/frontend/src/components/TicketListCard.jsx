@@ -11,6 +11,7 @@ import { LIMITS, PRIORITY_KEYS, STATUS_KEYS, PRIORITY, STATUS } from '@/config/d
 import { listTickets } from '@/services/ticketService'
 import { listCategories } from '@/services/referenceService'
 import { useAuth } from '@/context/AuthContext'
+import { useToast } from '@/context/ToastContext'
 import { ROLES } from '@/config/constants'
 import { t } from '@/i18n'
 
@@ -38,6 +39,7 @@ const write = (store, key, v) => {
 // fixed: tham số lọc cố định (ví dụ chỉ ticket đang mở). title: tiêu đề thẻ.
 export default function TicketListCard({ title, fixed = {}, statuses }) {
   const { user } = useAuth()
+  const toast = useToast()
   const { pathname, search: query } = useLocation()
   // Bộ lọc/tìm kiếm/trang được nhớ theo vai trò và trang (sessionStorage); ?priority=… / ?status=… trên URL ưu tiên hơn.
   const fKey = `hd_filters_${user.role}_${pathname}`
@@ -86,6 +88,10 @@ export default function TicketListCard({ title, fixed = {}, statuses }) {
     () => listTickets({ ...fixed, search: search.trim(), status, priority, categoryId, page, size: LIMITS.pageSize }),
     [search, status, priority, categoryId, page, fixedKey],
   )
+  // Tải lại lỗi (vd. WAF chặn 403) khi vẫn còn danh sách cũ: Async không hiện gì, nên báo bằng toast (WAF-10).
+  useEffect(() => {
+    if (data.error && data.data) toast(data.error, 'err')
+  }, [data.error]) // eslint-disable-line react-hooks/exhaustive-deps
   const statusOptions = statuses || STATUS_KEYS
   const clear = () => { setQ(''); setStatus(''); setPriority(''); setCategoryId('') }
 
