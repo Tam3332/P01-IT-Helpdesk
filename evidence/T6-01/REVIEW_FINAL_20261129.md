@@ -98,3 +98,10 @@ Gitleaks v8.30.1: scan 189 commits, exit 1, một generic-api-key tại scripts/
 FP-1: Expect920450 cộng5, numeric Host920350 cộng3, tổng8 dẫn949110; bỏ Expect có 201×3 và correlation tương ứng. FP-2 commentText và OBS-1 vẫn Open limitation; Nhi phân tích exclusion hẹp theo endpoint/field và hostname hợp TLS, Chính triển khai sau review, Khánh retest bình luận hợp lệ cùng XSS/SQLi. Giữ hạn v0.6.1 hoặc 06/12/2026, mốc nào trước; không tự gia hạn do chỉ có tag mới. Không tắt rule toàn cục hoặc nới threshold. SEC02/04 PARTIAL, R-01 OPEN và các thiếu sót retention/rotation/non-root/R3/JWT/lockout của Hoà giữ nguyên; chưa security sign-off.
 
 [PR #76](https://github.com/Tam3332/P01-IT-Helpdesk/pull/76), head đã review `ce356c9b3bfa0a345b098cb87ded0be5cf645d57`, merge `e2af90feee78207be3ceb0cad8878d543b10b801`. Các câu chờ nguồn Nhi ở phần lịch sử được cập nhật bởi mục này; không đổi raw evidence/test status lịch sử.
+
+
+## Cập nhật Khánh vàT7-01 ngày01/12/2026
+
+01/12: PR78 đã review/merge c0b8b7e, reopen>168h và XSS UI có kết quả30/11. WAF-10 PARTIAL; PR79 merge c07972f, chưa deploy/retestlab. Báo cáo/Acceptance/điều kiện ký tại evidence/T7-01/README.md. Không đổi BUG012High/Open,SEC02/04PARTIAL,R01OPEN,TLS/Trivy/FP2/OBS1.
+
+Nguồn: [PR78](https://github.com/Tam3332/P01-IT-Helpdesk/pull/78), [PR79](https://github.com/Tam3332/P01-IT-Helpdesk/pull/79). Các câu XSS UI/reopen168h chưa chạy ở snapshot cũ được cập nhật bởi mục này. Giữ log/assertion lịch sử.
