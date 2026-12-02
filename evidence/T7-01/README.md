@@ -70,3 +70,12 @@ Nội dung slide6/11/12 nằm09_Final_Presentation_Outline.docx, theo mẫu09: n
 3. Khiêm/Trí rà hiệu lực mốcv0.6.1 trước ký ngoại lệ, hoàn thiện biên bản/phạm viGVHD và xác nhận bên nhận. Không tự gia hạn đến06/12.
 4. Trí/nhóm gộp các phần SE,06 và deck Final, kiểm tra chéo trước nộp. Không ký hoặc ghi tên người khác vào ô đã phê duyệt.
 
+
+
+## Cập nhật02/12/2026
+
+02/12: main vẫn0996a92 sauPR80. PR79 đã merge c07972f, chưa thấy evidence mới xác nhận deploy/retestlab nên WAF-10 còn PARTIAL. PR81 của Cường Open, headb5a2bdc: tác giả báo dev165/165 trênmain0996a92 ngày01/12, chưa merge và chưa phải kết quả chạy trênlab; không dùng để thay bộassertions hoặc sign-off đang có. Không merge PR81 trong lượt review procedure này.
+
+T7-03 In progress: đã có nội dung06§4,07§5 và09slide7, procedure được review có điều kiện. Live demo tuần7 NOT RUN/chưa có evidence mới xác nhận. Giữ SEC-TC-HD-02/04 PARTIAL, R-01 OPEN, BUG-HD-012 High/Open; procedure và Account Recovery không thay audit-test BUG012. T7-01 vẫn In progress, chưa security sign-off.
+
+Chi tiết: [reviewprocedureT7-03](../T7-03/PROCEDURE_REVIEW_20261202.md), [cậpnhậthômnay](../T7-03/DAILY_20261202.md). Phiênbản06v0.2/07v0.3/08v2.7/09v0.3Draft,02/12. Chỉ nội dung đãsoạn, chưa cólive/sign-offmới.
