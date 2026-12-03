@@ -1,0 +1,37 @@
+Đối chiếu Audit correlation + Alert R2 cho tập dượt SEC-DEMO-01 ngày 03/12/2026
+Nguồn: Chính trích Audit JSONL/Alert từ runtime lab lúc 13:06:51 UTC (20:06:51 giờ VN) ngày 03/12, chỉ đọc, không chạy lại test.
+Hoà (SE193707) đối chiếu và gửi bản tóm tắt cho Khánh lúc khoảng 20:30 ngày 03/12.
+Runtime SHA: 0996a9247062f3677b5410cfa08fa921efc52c25
+File này là bản tóm tắt do Hoà gửi, KHÔNG phải nguyên dòng JSONL gốc. Đã bỏ email, IP, token và user id.
+
+== 1. Audit correlation (request ID do Khánh cung cấp)
+Request Khánh ghi: 12:57:55 | GET /api/v1/tickets/HD-2026-0008 (Employee A → ticket của B) | 404 | X-Request-Id b9dd0a8b9fb3e3683b91e3f86268fd46
+
+Dòng audit tương ứng:
+  timestamp       : 2026-12-03T05:57:55.73Z (12:57:55.73 giờ VN)
+  event           : AUTHZ_DENIED
+  action          : VIEW_TICKET
+  role            : EMPLOYEE
+  http_status     : 404
+  outcome         : DENIED
+  correlation_id  : b9dd0a8b9fb3e3683b91e3f86268fd46
+
+Kết quả: MATCH 1/1. correlation_id trùng X-Request-Id; giờ, action, status khớp request của Khánh.
+Lần mở lại lúc khoảng 12:59 không lưu request ID nên không đối chiếu được correlation.
+
+== 2. Alert R2
+  rule         : R2_UNAUTHORIZED_TICKET_ACCESS
+  severity     : MEDIUM
+  detected_at  : 2026-12-03T05:59:23Z (12:59:23 giờ VN)
+  event_count  : 3
+  status       : DETECTED
+
+Alert không mang request ID, nên chỉ đối chiếu theo rule, thời điểm và các sự kiện AUTHZ_DENIED liên quan
+(3 dòng VIEW_TICKET ticket HD-2026-0008 lúc 12:57, 12:57, 12:59 trên UI Nhật ký hệ thống).
+
+Kết quả: R2 phát hiện (DETECTED) trong phạm vi lượt tập dượt SEC-DEMO-01.
+Đây là hoạt động test có kiểm soát của Khánh thuộc T7-02, không phải sự cố bảo mật thực tế.
+
+== Kết luận
+Audit correlation PASS 1/1 và R2 detection PASS, chỉ trong phạm vi lượt tập dượt SEC-DEMO-01 ngày 03/12.
+Không mở rộng thành nghiệm thu IA-HD04/05: SEC-TC-HD-02/04 vẫn PARTIAL, R-01 vẫn OPEN, BUG-HD-012 vẫn High/Open (theo Hoà/Khiêm).
