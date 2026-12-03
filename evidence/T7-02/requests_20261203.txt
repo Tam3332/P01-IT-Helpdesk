@@ -1,0 +1,18 @@
+Tập dượt T7-02 ngày 03/12/2026 (UTC+7) · lab nhóm, build main 0996a92 (Chính deploy khoảng 17:15 ngày 02/12; image backend 4772056addcc, frontend f9b54b16c1ef) · WAF On · Khánh (SE193903)
+Công cụ: Brave DevTools tab Network (Keep log, Fetch/XHR). Request ID lấy từ response header X-Request-Id. Tài khoản: Employee A = employee@helpdesk.local (Nguyễn Văn An), Employee B = employee2@helpdesk.local (Lê Thị Cúc), Admin (xem Nhật ký hệ thống).
+Không ghi IP, token hay mật khẩu trong file này.
+
+giờ      | ca                         | request                                               | status | x-request-id                     | ghi chú
+12:46:11 | WAF-10 tìm kiếm bị chặn    | GET /tickets?search=<script>alert(1)</script>         | 403    | 2b4a80ea4fe5f1894284892a56f8bab5 | toast "Yêu cầu bị lớp bảo vệ từ chối…" hiện; không alert; danh sách cũ vẫn giữ
+12:53:05 | WAF-10 tìm kiếm thường     | GET /tickets?search=VPN                               | 200    | 8a6aff52053596caf0b18dbb514db73b | lọc đúng HD-2026-0001
+12:57:55 | SEC-DEMO-01 IDOR (lần 1)   | GET /tickets/HD-2026-0008 (A mở ticket của B)         | 404    | b9dd0a8b9fb3e3683b91e3f86268fd46 | UI "Không tìm thấy ticket hoặc bạn không có quyền xem ticket này"; không lộ dữ liệu B
+12:59    | SEC-DEMO-01 IDOR (lần 2)   | GET /tickets/HD-2026-0008 (mở lại để chụp status 404) | 404    | không lưu                        | như lần 1
+13:00:38 | SEC-DEMO-01 đối chứng      | GET /tickets/HD-2026-0001 (ticket của A)              | 200    | 17bb35512a6ac8c3a939a7520ab73b56 | chủ ticket xem bình thường; comments/attachments/history 200
+13:05    | SEC-DEMO-01 audit          | Admin xem Nhật ký hệ thống                            | –      | –                                | 3 dòng "Từ chối quyền truy cập (VIEW_TICKET)" Ticket HD-2026-0008, actor Nguyễn Văn An, lúc 12:57, 12:57, 12:59
+
+Ghi chú:
+- Audit ghi 3 lần từ chối trong khoảng 2 phút (lần mở đầu sinh 2 sự kiện, cộng lần mở lại), đủ ngưỡng R2 (3 AUTHZ_DENIED/5 phút) của Monitoring. Đây là tập dượt có kiểm soát, không phải sự cố; đã báo Hoà kiểm tra và ghi chú alert (nếu có).
+- 12:55: 1 lần đăng nhập thất bại của employee2 do gõ sai mật khẩu khi chuẩn bị, không thuộc ca test.
+- Chỉ đọc/tìm kiếm, không tạo hay sửa dữ liệu demo.
+
+Kết luận: WAF-10 PASS trên lab (tìm kiếm bị WAF chặn hiện thông báo; tìm kiếm thường 200). SEC-DEMO-01 tập dượt PASS: A mở ticket của B → 404 + AUTHZ_DENIED trong audit, ticket của A vẫn 200.
