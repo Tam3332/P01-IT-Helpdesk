@@ -43,7 +43,7 @@ R07 data restore PASS có giới hạn:12bảng,8users,22tickets,7attachments; u
 | WAF regression FP2/OBS1 | PR70/76; evidence/T6-15/checklist.csv | Open limitation, hạn cũ cần rà với tagv0.6.1 | Nhi đề xuất; Chính deploy; Khánh retest |
 | WAF-10 search error feedback | PR78/79; REVIEW_78_79.md | PARTIAL; mã merge c07972f, chờ lab deploy/retest | Chính triển khai; Khánh retest |
 | R07 backup/restore | PR76; EV-Backup-Restore-v06-final-R07.zip | Data restore PASS có giới hạn, RPO/RTO/fullDR chưa kiểm | Chính chạy; Nhi kiểm độc lập; Khiêm đối chiếu |
-| BUG009 ngoại lệ CSP | Quyết định28/11 trong PR65/70; SecRS§9.2 | Accepted lịch sử chỉ final701c00c; hiệu lực cần rà trước ký | Khiêm/Trí xác nhận mốc/phạm vi |
+| BUG009 ngoại lệ CSP | 07§8 hiện hành03/12; REVIEW_BUILD_B_20261203.md | Accepted risk riêng lab B0996a92 từ03/12 đến23:59 06/12/2026 giờ Việt Nam; chưa Fixed; hết hiệu lực khi đổiSHA/CSP/phạm vi hoặc mở ngoài lab | Chính xử lý; Nhi review; Khánh retest |
 | FR/demo SE và nộp06/07/09 | 01/04; phần07§2/3/4/6; deliverables nhóm | Chưa tổng hợp/nghiệm thu trong T7-01 | Trí chủ trì SE; nhóm/GVHD/bên nhận xác nhận |
 | Biên bản Review1/2, phạm vi GVHD, bàn giao | 08§5; T6-08 transfer register | Chưa đủ xác nhận, chưa có chữ ký nghiệm thu | Khiêm/Trí và GVHD/bên nhận |
 
@@ -79,3 +79,15 @@ Nội dung slide6/11/12 nằm09_Final_Presentation_Outline.docx, theo mẫu09: n
 T7-03 In progress: đã có nội dung06§4,07§5 và09slide7, procedure được review có điều kiện. Live demo tuần7 NOT RUN/chưa có evidence mới xác nhận. Giữ SEC-TC-HD-02/04 PARTIAL, R-01 OPEN, BUG-HD-012 High/Open; procedure và Account Recovery không thay audit-test BUG012. T7-01 vẫn In progress, chưa security sign-off.
 
 Chi tiết: [reviewprocedureT7-03](../T7-03/PROCEDURE_REVIEW_20261202.md), [cậpnhậthômnay](../T7-03/DAILY_20261202.md). Phiênbản06v0.2/07v0.3/08v2.7/09v0.3Draft,02/12. Chỉ nội dung đãsoạn, chưa cólive/sign-offmới.
+
+## Phần Khiêm đã hoàn thành và thông tin bản B ngày 03/12/2026
+
+03/12: Khiêm đã hoàn tất tổng hợp các nguồn PR70/74/76/78, review mã PR79, bộ hồ sơ PR80/82 và review procedure T7-03. Đã đối chiếu CSP bản B do Chính gửi với source 0996a92 và 701c00c: policy giống nhau, BUG009 chưa Fixed. Đây là phần review/tổng hợp đã xong; không đồng nghĩa toàn bộ task đã nghiệm thu.
+
+Nguồn runtime là tin Chính ngày 03/12 sau reboot khoảng 11:49: source 0996a92; db/backend/frontend/gateway healthy; header GET / trả 200, HSTS max-age=31536000, X-Content-Type-Options nosniff một dòng, X-Frame-Options DENY, Referrer-Policy strict-origin-when-cross-origin. CSP còn style-src 'unsafe-inline' và allowlist Google Fonts, khớp cấu hình source. Chưa tự chạy VM hoặc đối chiếu raw header file trong lượt review này.
+
+Smoke B-ON-0212 được Chính báo chạy 17:16 giờ Việt Nam ngày 02/12: 11 probe GET, 0 lỗi, không xác minh TLS. Tách riêng với kiểm header sau reboot ngày 03/12; chưa nhận smoke-on.json trong dữ liệu cung cấp. Chưa thay kết quả WAF-10 hoặc nghiệm thu TLS bằng smoke này.
+
+BUG-HD-009 Medium: dòng 07 §8 của nhóm được đọc ngày 03/12 đã ghi Accepted risk riêng lab SHA 0996a92, từ 03/12 đến 23:59 ngày 06/12/2026 giờ Việt Nam; chưa Fixed. Đây là phạm vi mới trong hồ sơ hiện hành, không kế thừa ngoại lệ 28/11 của 701c00c. Hết hiệu lực sớm khi đổi SHA/CSP/phạm vi hoặc đưa ngoài lab. Chính xử lý, Nhi review, Khánh retest trước hạn. Nguồn quyết định là dòng 07 §8 hiện hành; không tạo chữ ký hay coi đây là security sign-off. Không bao gồm FP-2/OBS-1, TLS/Trivy hoặc các finding khác.
+
+Xem [phần đã hoàn thành và điều kiện còn chờ](HOAN_THANH_KHIEM_20261203.md). Các câu chờ deploy PR79 ở mục lịch sử được cập nhật bởi tin Chính báo bản B đã deploy; WAF-10 vẫn chờ retest UI, không thay bằng smoke GET. Không tự ghi Done/PASS toàn bộ hoặc phê duyệt thay người dùng.

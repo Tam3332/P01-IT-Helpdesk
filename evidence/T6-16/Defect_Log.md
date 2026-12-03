@@ -7,7 +7,7 @@ Nguyễn Trọng Khiêm · IA Lead. **Bản cập nhật theo review PR #70 ngà
 | BUG | Severity | Owner | Trạng thái đề xuất | AFTER và điều kiện còn lại |
 |---|---|---|---|---|
 | BUG-HD-008 | Low lịch sử | Trí/Cường; Khánh retest | Closed ngày 29/11 trong phạm vi evidence đã kiểm | Final701c00c,#66; a/b/c/g401,d200; e1 cũ10/10→401,e2 mới10/10→200; f chỉ unit, legacy có giới hạn |
-| BUG-HD-009 | Medium | Chính; Nhi; Khánh | Giữ Accepted risk28/11, riêng lab final; chưa Fixed | CSP unsafe-inline/ZAP10055 còn; hết hiệu lực khi đổi SHA/CSP/phạm vi, mở ngoài lab hoặc v0.6.1 |
+| BUG-HD-009 | Medium | Chính; Nhi; Khánh | Theo07§8: Accepted risk riêng lab B0996a92 từ03/12 đến23:59 06/12/2026 giờ Việt Nam; chưa Fixed | Hết hiệu lực khi đổiSHA/CSP/phạm vi hoặc mở ngoài lab; Chính xử lý, Nhi review, Khánh retest; không kéo dài ngoại lệ28/11 |
 | BUG-HD-010 | Medium | Cường/Chính; Nhi; Khánh | Closed ngày 29/11 trong phạm vi evidence đã kiểm | #64 self-host; ZAP90003 không còn cảnh báo trong5 lượt; Google CSP allowlist là backlog |
 | BUG-HD-011 | Low | Trí/Chính/Nhi; Khánh | Closed ngày 29/11 trong phạm vi evidence đã kiểm | #66; HSTS1 dòng ở200/401/404; ZAP10035 hết; chưa có403 trong bộ đối chiếu |
 | BUG-HD-012 | High | Cường/Chính; Nhi/Hoà; Khánh | Open, không Accepted | #57/#60/#67; Chính báo rotation7; Khánh AFTER15/15 PASS, audit-test NOT RUN; kiểm kê tài khoản từng reset trống nếu ngoài danh sách |
@@ -77,3 +77,13 @@ FP-1: Expect920450 cộng5, numeric Host920350 cộng3, tổng8 dẫn949110; b�
 01/12: PR78 đã review/merge c0b8b7e, reopen>168h và XSS UI có kết quả30/11. WAF-10 PARTIAL; PR79 merge c07972f, chưa deploy/retestlab. Báo cáo/Acceptance/điều kiện ký tại evidence/T7-01/README.md. Không đổi BUG012High/Open,SEC02/04PARTIAL,R01OPEN,TLS/Trivy/FP2/OBS1.
 
 Nguồn: [PR78](https://github.com/Tam3332/P01-IT-Helpdesk/pull/78), [PR79](https://github.com/Tam3332/P01-IT-Helpdesk/pull/79). Các câu XSS UI/reopen168h chưa chạy ở snapshot cũ được cập nhật bởi mục này. Giữ log/assertion lịch sử.
+
+## Cập nhật BUG-HD-009 trên bản B ngày 03/12/2026
+
+BUG-HD-009 Medium: dòng 07 §8 của nhóm được đọc ngày 03/12 đã ghi Accepted risk riêng lab SHA 0996a92, từ 03/12 đến 23:59 ngày 06/12/2026 giờ Việt Nam; chưa Fixed. Đây là phạm vi mới trong hồ sơ hiện hành, không kế thừa ngoại lệ 28/11 của 701c00c. Hết hiệu lực sớm khi đổi SHA/CSP/phạm vi hoặc đưa ngoài lab. Chính xử lý, Nhi review, Khánh retest trước hạn. Nguồn quyết định là dòng 07 §8 hiện hành; không tạo chữ ký hay coi đây là security sign-off. Không bao gồm FP-2/OBS-1, TLS/Trivy hoặc các finding khác.
+
+Nguồn runtime là tin Chính ngày 03/12 sau reboot khoảng 11:49: source 0996a92; db/backend/frontend/gateway healthy; header GET / trả 200, HSTS max-age=31536000, X-Content-Type-Options nosniff một dòng, X-Frame-Options DENY, Referrer-Policy strict-origin-when-cross-origin. CSP còn style-src 'unsafe-inline' và allowlist Google Fonts, khớp cấu hình source. Chưa tự chạy VM hoặc đối chiếu raw header file trong lượt review này.
+
+Smoke B-ON-0212 được Chính báo chạy 17:16 giờ Việt Nam ngày 02/12: 11 probe GET, 0 lỗi, không xác minh TLS. Tách riêng với kiểm header sau reboot ngày 03/12; chưa nhận smoke-on.json trong dữ liệu cung cấp. Chưa thay kết quả WAF-10 hoặc nghiệm thu TLS bằng smoke này.
+
+Đã hoàn tất đối chiếu cấu hình, xem [review bản B](../T6-01/REVIEW_BUILD_B_20261203.md). T6-16 Before giữ Done; phạm vi Accepted risk bản B đối chiếu dòng 07 §8 hiện hành, không coi finding đã Fixed.
