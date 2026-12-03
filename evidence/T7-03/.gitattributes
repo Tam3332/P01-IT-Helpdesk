@@ -1,0 +1,5 @@
+README.md -text
+SELECTED_EVIDENCE_PROVENANCE.csv -text
+SHA256SUMS_SELECTED.txt -text
+T7-03_HANDOVER_REVIEW_20261203.md -text
+selected/** -text
