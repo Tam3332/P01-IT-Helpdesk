@@ -1,10 +1,11 @@
 # T7-03 — SEC-DEMO-02 evidence review (03/12/2026)
 
-**Review draft — NO-GO; Week 7 live demo NOT RUN.** This is a selected evidence package for reviewer Khiêm, not an acceptance decision. Repository baseline `dc92fda` (PR92); lab checkout `0996a9247062f3677b5410cfa08fa921efc52c25`. The lab handover is retained separately.
+**Selected handover reviewed — NO-GO; Week 7 live demo NOT RUN.** Review accepts this selected handover for its documented scope; it does not approve Go, a successful live demo or security sign-off. See `REVIEW_KHIEM_PR93_20261203.md`. Repository baseline `dc92fda` (PR92); lab checkout `0996a9247062f3677b5410cfa08fa921efc52c25`. The lab handover is retained separately.
 
 ## Evidence index
 
-- `T7-03_HANDOVER_REVIEW_20261203.md`: existing review draft (already saved locally; not duplicated here).
+- `T7-03_HANDOVER_REVIEW_20261203.md`: Hoà's offline handover review; original-archive checks are attributed to its author.
+- `REVIEW_KHIEM_PR93_20261203.md`: selected-package review, verified scope and remaining limits.
 - `selected/docker/`: verbatim runtime snapshots and health status from the redacted handover.
 - `selected/report/audit-alert-baseline.txt`: final log metadata collected after interruption, not an approved live-demo baseline.
 - `selected/runtime/REBOOT_AND_READINESS.md`: restart and readiness limitations.
@@ -13,7 +14,9 @@
 - `selected/waf/WAF_SUMMARY.md`: supporting WAF aggregate only.
 - `selected/INTEGRITY_REVIEW.md`: source archive integrity findings.
 - `SELECTED_EVIDENCE_PROVENANCE.csv`: source paths, original and derivative hashes.
-- `SHA256SUMS_SELECTED.txt`: hashes of all files delivered here except this checksum list itself.
+- `SHA256SUMS_SELECTED.txt`: 12 explicit entries: README, provenance CSV and ten selected files. It does not cover this checksum list, `.gitattributes`, the offline handover-review draft or Khiêm's review note; it is not a manifest of every file in the PR.
+
+Khiêm independently recomputed the 12 selected checksums and compared the original 15 PR files with GitHub blob IDs. The original ZIP/TAR is not included in this PR; its 48/48 root check and the secondary-list result (34 match, 6 mismatch, 1 missing) are Hoà's reported findings, not an independent recheck by Khiêm. Checksums establish byte consistency within their scope, not source authenticity or successful testing.
 
 ## Decision and limitations
 
@@ -34,4 +37,4 @@ Keep T7-03 In progress, SEC-TC-HD-02/04 PARTIAL, R-01 OPEN and BUG-HD-012 High/O
 
 ## Handling
 
-Keep original handover in controlled storage outside Git. No screenshots of chat are used as technical evidence. Reviewer-derived summaries are not raw records. No runtime actions, test reruns or shared repository edits were made for this review. Await owner review before acceptance or publication.
+Keep original handover in controlled storage outside Git. No screenshots of chat are used as technical evidence. Reviewer-derived summaries are not raw records. This evidence-only change does not modify application code, runtime configuration or DOCX, and no VM/test run was performed by Khiêm. Evidence review and publication do not upgrade the No-Go or acceptance status above.
