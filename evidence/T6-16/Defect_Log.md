@@ -1,5 +1,8 @@
 # Finding Before và trạng thái final ngày 30 tháng 11 năm 2026
 
+**Cập nhật hiện hành03/12:** FP-2/OBS-1 vẫnOpen; ngoại lệ cũ đã hết hiệu lực khi chạm tagv0.6.1 ngày29/11, chưa gia hạn/chấp nhận mới cho bảnB0996a92. Các đoạn ngày29/11 bên dưới là lịch sử, không phải thời hạn còn hiệu lực. Xem [biên nhận thời hạn](../T6-16/FP2_OBS1_DEADLINE_20261203.md).
+
+
 **Nguồn cập nhật 30/11:** PR #76 đã merge e2af90f, đủ 6 ZIP đã mở và đối chiếu manifest. Gitleaks finding được triage false positive canary, giữ scan exit 1/CI chưa xác nhận; Trivy 270 HIGH/16 CRITICAL còn tồn tại, TLS PARTIAL. Remote Kali đã có kết quả theo từng ca; BUG012 High/Open, SEC02/04 PARTIAL, R01 OPEN. Xem [review Nhi PR76](../T6-01/REVIEW_NHI_PR76.md).
 
 Nguyễn Trọng Khiêm · IA Lead. **Bản cập nhật theo review PR #70 ngày 29/11**; nguồn final PR70 `d42c186f20304745ebbb72adf313e0ed027dd751`. Giữ nguyên CSV/log VA Before26/11 của T6-16; không có lượt test VM mới trong cập nhật này.
@@ -17,8 +20,8 @@ Nguyễn Trọng Khiêm · IA Lead. **Bản cập nhật theo review PR #70 ngà
 | Mã theo dõi | Phát hiện | Trạng thái và việc tiếp theo |
 |---|---|---|
 | FP-1 upload | curl Expect920450 cộng5, IP Host920350 cộng3, tổng8 dẫn949110 | Khánh retest bỏ Expect201×3, phân loại do công cụ test; không còn chờ retest upload, chưa sửa rule |
-| FP-2 commentText | On chặn bình luận hợp lệ `< > && { }` trả403, chữ thường201 | Open limitation theo review PR #70; hạn v0.6.1 hoặc 06/12/2026; Nhi/Chính đề xuất sửa hẹp và Khánh retest; chưa cấp BUG-ID mới |
-| OBS-1 | Numeric IP Host thêm3 điểm, không tự chặn mọi request | Open limitation theo review #70; Nhi/Chính rà hostname, Khánh retest; hạn v0.6.1 hoặc 06/12/2026, không hạ threshold |
+| FP-2 commentText | On chặn bình luận hợp lệ `< > && { }` trả403, chữ thường201 | Open limitation; ngoại lệ cũ đã hết hiệu lực ở mốc tag29/11; chưa gia hạn/chấp nhận mới choB0996a92. PR89 chỉ duyệt điều tra độc lập; Nhi/Chính đề xuất sửa hẹp, Khánh retest sau triển khai được duyệt. |
+| OBS-1 | Numeric IP Host thêm3 điểm, không tự chặn mọi request | Open limitation; ngoại lệ cũ hết hiệu lực ở tag29/11, chưa gia hạn. Giữ920350/ngưỡng5/4; Nhi/Chính đề xuất hostname/TLS, Khánh retest; không dùng ngoại lệBUG009. |
 | TLS-PARTIAL | Raw sslscan local/remote PR76 xác nhận CBC/static RSA, self-signed; TLS1.2/1.3 enabled | PARTIAL; nguồn đã đối chiếu, chờ xử lý cipher/trust, chưa Accepted |
 | SCAN-TRIAGED | PR76: Trivy270 HIGH/16 CRITICAL package findings, 15 distinct critical CVE; Gitleaks1 canary | Gitleaks manual false positive, raw exit1/CI chưa xác nhận; Trivy vẫn Open, có FixedVersion không phải đã fix |
 
@@ -87,3 +90,7 @@ Nguồn runtime là tin Chính ngày 03/12 sau reboot khoảng 11:49: source 099
 Smoke B-ON-0212 được Chính báo chạy 17:16 giờ Việt Nam ngày 02/12: 11 probe GET, 0 lỗi, không xác minh TLS. Tách riêng với kiểm header sau reboot ngày 03/12; chưa nhận smoke-on.json trong dữ liệu cung cấp. Chưa thay kết quả WAF-10 hoặc nghiệm thu TLS bằng smoke này.
 
 Đã hoàn tất đối chiếu cấu hình, xem [review bản B](../T6-01/REVIEW_BUILD_B_20261203.md). T6-16 Before giữ Done; phạm vi Accepted risk bản B đối chiếu dòng 07 §8 hiện hành, không coi finding đã Fixed.
+
+## Tình trạng hạn FP-2/OBS-1 ngày03/12/2026
+
+Ngoại lệ cũ đã hết hiệu lực; hai finding vẫnOpen, chưa chấp nhận hoặc gia hạn mới cho bảnB0996a92. PR89 chỉ duyệt kế hoạch điều tra độc lập; cả19caseNOTRUN. Theo [biên nhận thời hạn](../T6-16/FP2_OBS1_DEADLINE_20261203.md), giữREG-R03 trong bộ retest, không đóng finding hoặc ghi securitysign-off từ việc duyệt kế hoạch. 07§8/Acceptance đã cập nhật, phiên bản07v0.8Draft03/12.
