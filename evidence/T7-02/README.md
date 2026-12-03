@@ -26,13 +26,29 @@ Employee A (`employee@helpdesk.local`) mở trực tiếp URL ticket `HD-2026-00
 | 13:00:38 | `GET /tickets/HD-2026-0001` (ticket của A, đối chứng) | 200 | `17bb35512a6ac8c3a939a7520ab73b56` | Chủ ticket xem bình thường |
 | 13:05 | Admin → Nhật ký hệ thống | – | – | 3 dòng "Từ chối quyền truy cập (VIEW_TICKET) – Ticket HD-2026-0008 – Nguyễn Văn An – Thất bại" lúc 12:57, 12:57, 12:59 |
 
-**PASS (tập dượt trong phạm vi UI/API đã ghi).** Object-level authorization trả 404 (không lộ ticket tồn tại); UI Nhật ký hệ thống hiển thị 3 dòng từ chối VIEW_TICKET đúng actor/đối tượng, phù hợp đường ghi AUTHZ_DENIED trong TicketService. Chủ ticket có đối chứng200. Chưa có raw Security Audit JSONL để đối chiếu correlation_id từng dòng với HTTP request; không coi đây là nghiệm thu correlation hoặc R2.
-EV: `EV-HD-21_SEC-DEMO-01_idor_404_20261203.png`, `V-HD-21_SEC-DEMO-01_idor_request_id_20261203.png`, `EV-HD-21_SEC-DEMO-01_control_200_20261203.png`, `EV-HD-21_SEC-DEMO-01_audit_authz_denied_20261203.png`.
+**PASS (tập dượt trong phạm vi UI/API đã ghi).** Object-level authorization trả 404 (không lộ ticket tồn tại); UI Nhật ký hệ thống hiển thị 3 dòng từ chối VIEW_TICKET đúng actor/đối tượng, phù hợp đường ghi AUTHZ_DENIED trong TicketService. Chủ ticket có đối chứng200. Chưa có raw Security Audit JSONL để đối chiếu correlation_id từng dòng với HTTP request; không coi đây là nghiệm thu correlation hoặc R2. **Cập nhật tối 03/12: đã đối chiếu raw audit và alert, xem §3.**
+EV: `EV-HD-21_SEC-DEMO-01_idor_404_20261203.png`, `EV-HD-21_SEC-DEMO-01_idor_request_id_20261203.png`, `EV-HD-21_SEC-DEMO-01_control_200_20261203.png`, `EV-HD-21_SEC-DEMO-01_audit_authz_denied_20261203.png`.
 
 Lưu ý:
-- Ảnh UI có3 dòng từ chối trong khoảng2 phút; không suy ra3 HTTP requests riêng biệt. Source monitor có ngưỡng R2 mặc định3 sự kiện ticket-denial/5 phút theo actor, nhưng tham số runtime, baseline/dedup và input Security Audit stream chưa được đối chiếu trong gói này. Chưa xác nhận có alert R2; Hoà kiểm tra log/alert và ghi rõ hoạt động test nếu có.
+- Ảnh UI có3 dòng từ chối trong khoảng2 phút; không suy ra3 HTTP requests riêng biệt. Source monitor có ngưỡng R2 mặc định3 sự kiện ticket-denial/5 phút theo actor, nhưng tham số runtime, baseline/dedup và input Security Audit stream chưa được đối chiếu trong gói này. Chưa xác nhận có alert R2; Hoà kiểm tra log/alert và ghi rõ hoạt động test nếu có. (Đã xác nhận ở §3: có R2 DETECTED, do test.)
 - Trước buổi demo, xác nhận build, tài khoản/dữ liệu thử và baseline với Chính/Hoà. Chỉ thực hiện1 lượt truy cập chéo đã thống nhất và1 đối chứng chủ sở hữu; không cố lặp yêu cầu để tạo cảnh báo. Hoà xác nhận trạng thái R2 theo log thực tế.
 - Log chi tiết: `requests_20261203.txt`. Ảnh đã cắt bỏ thanh địa chỉ, Console và mục General có IP.
+
+## 3. Audit correlation và Alert R2 (Hoà/Chính, tối 03/12)
+Nguồn: Chính trích Audit JSONL/Alert từ runtime lab lúc 13:06:51 UTC ngày 03/12 (chỉ đọc, không chạy lại test); Hoà đối chiếu. Runtime SHA `0996a9247062f3677b5410cfa08fa921efc52c25`. Chi tiết: `audit_r2_20261203.txt` (bản tóm tắt Hoà gửi, không phải nguyên dòng JSONL; đã bỏ email/IP/token/user id).
+
+| Kiểm tra | Dữ liệu | Kết quả |
+|---|---|---|
+| Audit correlation | X-Request-Id `b9dd0a8b9fb3e3683b91e3f86268fd46` (12:57:55) ↔ audit `2026-12-03T05:57:55.73Z`, AUTHZ_DENIED, VIEW_TICKET, role EMPLOYEE, HTTP 404, outcome DENIED, `correlation_id` trùng | **MATCH 1/1** |
+| Alert R2 | `R2_UNAUTHORIZED_TICKET_ACCESS`, MEDIUM, `detected_at` `2026-12-03T05:59:23Z` (12:59:23 giờ VN), `event_count` 3, status DETECTED | **DETECTED** |
+
+**Kết luận:** audit correlation PASS 1/1 và R2 detection PASS, trong phạm vi lượt tập dượt SEC-DEMO-01. Chuỗi IDOR bị chặn (404) → ghi audit AUTHZ_DENIED đúng request → Monitoring phát hiện R2 đã có bằng chứng cho lượt này.
+
+Giới hạn:
+- Correlation chỉ xác minh 1 request (12:57:55). Lần mở lại khoảng 12:59 không lưu request ID nên không đối chiếu được.
+- Alert không mang request ID; R2 chỉ đối chiếu theo rule, thời điểm và 3 sự kiện AUTHZ_DENIED liên quan.
+- Đây là controlled test của Khánh thuộc T7-02, không phải sự cố bảo mật thực tế.
+- Không mở rộng thành nghiệm thu IA-HD04/05: SEC-TC-HD-02/04 vẫn PARTIAL, R-01 vẫn OPEN, BUG-HD-012 vẫn High/Open.
 
 ## Giới hạn review ngày03/12
 
