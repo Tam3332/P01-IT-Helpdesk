@@ -1,6 +1,6 @@
 # Controlled FP-2 Debug Plan
 
-Status: PROPOSED - NOT RUN
+Status: REVIEWED FOR ISOLATED INVESTIGATION ONLY - NOT RUN
 
 ## Historical evidence
 Date: 2026-11-29
@@ -38,6 +38,40 @@ does not describe the actual runtime mode.
   where known; record any reproduction differences.
 - Confirm the full API URI before testing.
 
+Use POST /api/v1/tickets/{ticketId}/comments and JSON field
+commentText (NotBlank, maximum 2000 characters). Confirm the
+effective request-body processor and Content-Type, not only
+the URI. Recover the original legitimate fixture from the
+runner when available; otherwise use a sanitized synthetic
+equivalent and record that exact reproduction is still pending.
+Keep a payload/fixture hash in the run manifest.
+
+Run the same comment fixtures with a numeric Host and with
+a DNS Host, holding other request characteristics constant.
+Record rule 920350 separately from comment-field rules and
+total anomaly score; a 403 alone does not identify the cause.
+Use a newly generated isolated certificate/key if TLS is needed.
+Do not copy the lab private key or connect to the lab backend.
+
+Bound one isolated debug session to 15 minutes and at most
+24 requests: six fixtures, two Host variants, at most two
+attempts per fixture/Host pair. Stop on unexpected routing,
+sensitive data, or shared-lab connectivity. This is not a
+load test and does not grant a shared-lab debug window.
+
+### Successful-request logging
+Changing audit parts to AHZ does not itself guarantee an
+audit entry for the plain-text 201 control under RelevantOnly.
+In the isolated synthetic instance only, temporarily use
+SecAuditEngine On if needed to retain each control transaction;
+record the effective value, collect the bounded session, then
+restore RelevantOnly/AZ and record restoration before shutdown.
+No change to SecRuleEngine On, PL1 or thresholds is allowed.
+Do not infer zero rule matches or score zero from a missing
+audit transaction. Record unavailable values as unknown.
+The shared-lab fallback below permits only the separately
+approved AZ-to-AHZ change, not an audit-engine policy change.
+
 A mock upstream result is not application acceptance.
 
 ## Evidence collection
@@ -48,6 +82,8 @@ For each test record:
 - Matched rule IDs and verified anomaly scores.
 - Upstream status and response classification.
 - Differences from the historical environment.
+- Effective audit engine/parts, Host variant, JSON processor,
+  payload hash and whether a complete transaction was captured.
 
 Keep raw debug logs private.
 Publish only reviewed, sanitized evidence.
@@ -64,6 +100,10 @@ Only if isolated reproduction is insufficient:
 - Recreate only the gateway if required.
 - Collect evidence during a bounded test window.
 - Restore AZ and verify the gateway immediately.
+- The shared-lab request must first specify exact SHA/image,
+  config hashes, participants, start/end time, request budget,
+  stop conditions, restoration steps and private-log handling.
+  This plan's review does not approve that fallback window.
 
 ## Rollback verification
 - Audit parts AZ.
@@ -74,3 +114,7 @@ Only if isolated reproduction is insufficient:
 - No database or application volume changes.
 
 Never use docker compose down -v.
+
+Reference: [ModSecurity v3 configuration directives](https://modsecurity.org/docs/3-reference-manual/3-2-configuration-directives/)
+(SecAuditEngine and SecAuditLogParts). Verify actual output
+against the pinned image; a generic manual is not runtime evidence.

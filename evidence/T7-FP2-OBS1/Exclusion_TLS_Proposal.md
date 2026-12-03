@@ -20,6 +20,11 @@ Confirm its actual include path and execution order.
 Do not disable an entire rule globally.
 Do not lower paranoia level or relax anomaly thresholds.
 Do not suppress unrelated fields or routes.
+Do not bypass the anomaly blocking/evaluation rule (for example
+949110) instead of fixing the proven false-positive target.
+Before approval, provide the literal rule/target, anchored
+method/path scope, include order, config diff/hash and negative
+controls outside the route, method and commentText field.
 
 Update evidence/T6-15/exclusions.csv only when a concrete
 reviewable exclusion and supporting evidence exist.
@@ -34,6 +39,11 @@ Keep private keys outside the repository.
 
 Certificate issuance, permissions, deployment and rollback
 must be reviewed before changing the shared lab.
+Confirm the gateway process UID/GID and readability of the
+private key through the intended WAF_TLS_DIR mount; do not
+make the key world-readable. Keep the previous certificate
+and configuration available for rollback until hostname/trust,
+nginx -t, health and independent client tests are confirmed.
 
 ## Deployment
 Chinh deploys only after Khiem approval.

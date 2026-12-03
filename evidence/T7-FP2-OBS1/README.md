@@ -1,7 +1,7 @@
 # T7 - FP-2 / OBS-1 Remediation Plan
 
 Date: 2026-12-03
-Status: DRAFT - REVIEW REQUIRED
+Status: REVIEWED FOR ISOLATED INVESTIGATION ONLY - NOT RUN
 
 ## Ownership
 - Nhi: rule analysis, controlled debug, exclusion/TLS proposal.
@@ -14,6 +14,7 @@ Status: DRAFT - REVIEW REQUIRED
 - Historical runtime: 701c00c, 2026-11-29.
 - Current lab checkout: 0996a92.
 - Proposal base: 5b7ea9c.
+- Review baseline: c445a89 (main after PR #87); this is not a new lab deployment.
 - Running image source commit: not independently verified.
 - WAF: On, PL1, inbound 5, outbound 4.
 - Audit: RelevantOnly, Serial, JSON, AZ.
@@ -27,8 +28,12 @@ Status: DRAFT - REVIEW REQUIRED
 - Retest: NOT RUN.
 
 ## Deadline
-FP-2: v0.6.1 or 2026-12-06, whichever comes first.
-OBS-1: v0.6.1 or 2026-12-06, whichever comes first.
+Historical deadline for each finding: v0.6.1 or 2026-12-06,
+whichever comes first. Tag v0.6.1 already points to f71e3a3
+(29/11/2026); the milestone has occurred. Do not present
+06/12 as a newly granted future deadline or silently reset
+the earlier milestone. Deadline disposition needs a separate
+recorded decision by Khiem; no extension is granted here.
 
 Track each finding independently.
 BUG-009 exception does not extend either deadline.
@@ -36,9 +41,12 @@ BUG-009 exception does not extend either deadline.
 ## Approval boundary
 This PR proposes a controlled investigation.
 It does not authorize changes to the shared lab.
-Prefer an isolated gateway with synthetic data.
+The reviewed scope is isolated synthetic investigation under
+Debug_Plan.md only. No debug or retest has been performed.
 Shared lab changes require Khiem approval and
 coordination with Chinh, Khanh and Hoa.
+An exact exclusion or hostname/certificate deployment needs
+a separate reviewable diff and approval before deployment.
 
 ## References
 - docs/ADR-05_WAF.md
