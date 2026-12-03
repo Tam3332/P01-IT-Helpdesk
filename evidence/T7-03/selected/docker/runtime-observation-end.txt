@@ -1,0 +1,7 @@
+OBSERVATION_END:
+2026-12-03T14:08:04+00:00
+/p01-backend|2026-12-03T13:07:08.163799323Z|running|0|false
+/p01-db|2026-12-03T13:07:08.166465532Z|running|0|false
+/p01-frontend|2026-12-03T13:07:08.16139937Z|running|0|false
+/p01-gateway|2026-12-03T13:07:08.154025725Z|running|0|false
+/p01-lab-v06-monitoring-1|2026-12-03T13:07:08.142131653Z|running|0|false
