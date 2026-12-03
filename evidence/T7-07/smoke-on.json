@@ -1,0 +1,107 @@
+{
+  "run_id": "B-ON-0212",
+  "source_sha_declared": "0996a9247062f3677b5410cfa08fa921efc52c25",
+  "waf_mode_declared": "On",
+  "observed_at": "2026-12-02T10:16:31.004096+00:00",
+  "tls_verification": false,
+  "scope": "11 GET-only probes; mode/SHA must be verified separately in container manifest",
+  "cases": [
+    {
+      "case": "VALID-HOME",
+      "expected_http": 200,
+      "actual_http": 200,
+      "request_id": "9fa1f34a22b8cf3fdb5ce5170db469cf",
+      "json_code": null,
+      "status": "PASS"
+    },
+    {
+      "case": "VALID-TEXT",
+      "expected_http": 200,
+      "actual_http": 200,
+      "request_id": "ec008e4e1a5785b757b7421293de83ae",
+      "json_code": null,
+      "status": "PASS"
+    },
+    {
+      "case": "XSS",
+      "expected_http": 403,
+      "actual_http": 403,
+      "request_id": "2f0db81e72ff72e57f9fa2375cc65f4c",
+      "json_code": "GATEWAY_FORBIDDEN",
+      "status": "PASS"
+    },
+    {
+      "case": "SQLI",
+      "expected_http": 403,
+      "actual_http": 403,
+      "request_id": "056eea7dff8c2f6918e6960310b9e5a1",
+      "json_code": "GATEWAY_FORBIDDEN",
+      "status": "PASS"
+    },
+    {
+      "case": "TRAVERSAL",
+      "expected_http": 403,
+      "actual_http": 403,
+      "request_id": "a263780838fe77f0a6b732156c790135",
+      "json_code": "GATEWAY_FORBIDDEN",
+      "status": "PASS"
+    },
+    {
+      "case": "COMMAND",
+      "expected_http": 403,
+      "actual_http": 403,
+      "request_id": "807efd35652711678e20669b02790e6e",
+      "json_code": "GATEWAY_FORBIDDEN",
+      "status": "PASS"
+    },
+    {
+      "case": "SCANNER-UA",
+      "expected_http": 403,
+      "actual_http": 403,
+      "request_id": "8780e921eecb807e83159d564e3ce878",
+      "json_code": "GATEWAY_FORBIDDEN",
+      "status": "PASS"
+    },
+    {
+      "case": "DOCS",
+      "expected_http": 404,
+      "actual_http": 404,
+      "request_id": "005147d7998ee5d1be6d82b15a181873",
+      "json_code": null,
+      "status": "PASS"
+    },
+    {
+      "case": "SWAGGER",
+      "expected_http": 404,
+      "actual_http": 404,
+      "request_id": "f101086c4d3463be9816233456656c90",
+      "json_code": null,
+      "status": "PASS"
+    },
+    {
+      "case": "ACTUATOR",
+      "expected_http": 404,
+      "actual_http": 404,
+      "request_id": "19ccb62a3ce65e9eed525ab83a83a874",
+      "json_code": null,
+      "status": "PASS"
+    },
+    {
+      "case": "AUTH-REQUIRED",
+      "expected_http": 401,
+      "actual_http": 401,
+      "request_id": "b85dd4d6a2daca4c5b9d176e72535ceb",
+      "json_code": null,
+      "status": "PASS"
+    }
+  ],
+  "acceptance_not_run": [
+    "authenticated P1/P3",
+    "upload near 10 MB",
+    "UI",
+    "audit privacy",
+    "R3",
+    "CPU/RAM",
+    "rollback"
+  ]
+}
