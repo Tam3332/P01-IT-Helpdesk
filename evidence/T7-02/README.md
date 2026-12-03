@@ -26,10 +26,16 @@ Employee A (`employee@helpdesk.local`) mở trực tiếp URL ticket `HD-2026-00
 | 13:00:38 | `GET /tickets/HD-2026-0001` (ticket của A, đối chứng) | 200 | `17bb35512a6ac8c3a939a7520ab73b56` | Chủ ticket xem bình thường |
 | 13:05 | Admin → Nhật ký hệ thống | – | – | 3 dòng "Từ chối quyền truy cập (VIEW_TICKET) – Ticket HD-2026-0008 – Nguyễn Văn An – Thất bại" lúc 12:57, 12:57, 12:59 |
 
-**PASS (tập dượt).** Object-level authorization trả 404 (không lộ ticket tồn tại), audit ghi AUTHZ_DENIED/VIEW_TICKET đúng actor và đối tượng, chủ ticket không bị chặn nhầm.
-EV: `EV-HD-21_SEC-DEMO-01_idor_404_20261203.png`, `EV-HD-21_SEC-DEMO-01_idor_request_id_20261203.png`, `EV-HD-21_SEC-DEMO-01_control_200_20261203.png`, `EV-HD-21_SEC-DEMO-01_audit_authz_denied_20261203.png`.
+**PASS (tập dượt trong phạm vi UI/API đã ghi).** Object-level authorization trả 404 (không lộ ticket tồn tại); UI Nhật ký hệ thống hiển thị 3 dòng từ chối VIEW_TICKET đúng actor/đối tượng, phù hợp đường ghi AUTHZ_DENIED trong TicketService. Chủ ticket có đối chứng200. Chưa có raw Security Audit JSONL để đối chiếu correlation_id từng dòng với HTTP request; không coi đây là nghiệm thu correlation hoặc R2.
+EV: `EV-HD-21_SEC-DEMO-01_idor_404_20261203.png`, `V-HD-21_SEC-DEMO-01_idor_request_id_20261203.png`, `EV-HD-21_SEC-DEMO-01_control_200_20261203.png`, `EV-HD-21_SEC-DEMO-01_audit_authz_denied_20261203.png`.
 
 Lưu ý:
-- 3 lần từ chối trong khoảng 2 phút đủ ngưỡng R2 (3 AUTHZ_DENIED/5 phút). Đây là tập dượt có kiểm soát; đã báo Hoà để ghi chú alert (nếu có) là do test, không phải sự cố.
-- Trong buổi demo chính thức chỉ thử 1 lần, hoặc báo trước sẽ có cảnh báo R2.
+- Ảnh UI có3 dòng từ chối trong khoảng2 phút; không suy ra3 HTTP requests riêng biệt. Source monitor có ngưỡng R2 mặc định3 sự kiện ticket-denial/5 phút theo actor, nhưng tham số runtime, baseline/dedup và input Security Audit stream chưa được đối chiếu trong gói này. Chưa xác nhận có alert R2; Hoà kiểm tra log/alert và ghi rõ hoạt động test nếu có.
+- Trước buổi demo, xác nhận build, tài khoản/dữ liệu thử và baseline với Chính/Hoà. Chỉ thực hiện1 lượt truy cập chéo đã thống nhất và1 đối chứng chủ sở hữu; không cố lặp yêu cầu để tạo cảnh báo. Hoà xác nhận trạng thái R2 theo log thực tế.
 - Log chi tiết: `requests_20261203.txt`. Ảnh đã cắt bỏ thanh địa chỉ, Console và mục General có IP.
+
+## Giới hạn review ngày03/12
+
+Request path trong bảng được rút gọn sau API prefix `/api/v1`; URL trang chi tiết là route frontend `/tickets/...`. Request ID403/200 search và404 IDOR có ảnh response header tương ứng; request ID của đối chứng chủ sở hữu200 theo log Khánh ghi, ảnh Network xác nhận status200. Build/image do người triển khai/người chạy ghi nhận, không phải build attestation độc lập. Không có lượt VM hoặc demo mới do reviewer chạy.
+
+Ảnh header API search200 và IDOR404 vẫn cho thấy2 dòng X-Content-Type-Options:nosniff; header403 search chỉ1 dòng. Giữ finding header lặp Open theo route/status; kết quả1 dòng ởGET `/` Chính đã báo không đại diện mọi endpoint. Finding này không phủ nhận retest UX WAF-10, không tự đổi BUG-HD-011 HSTS hoặc các trạng thái TLS/SEC02/04/R01/BUG012.

@@ -11,7 +11,7 @@ giờ      | ca                         | request                               
 13:05    | SEC-DEMO-01 audit          | Admin xem Nhật ký hệ thống                            | –      | –                                | 3 dòng "Từ chối quyền truy cập (VIEW_TICKET)" Ticket HD-2026-0008, actor Nguyễn Văn An, lúc 12:57, 12:57, 12:59
 
 Ghi chú:
-- Audit ghi 3 lần từ chối trong khoảng 2 phút (lần mở đầu sinh 2 sự kiện, cộng lần mở lại), đủ ngưỡng R2 (3 AUTHZ_DENIED/5 phút) của Monitoring. Đây là tập dượt có kiểm soát, không phải sự cố; đã báo Hoà kiểm tra và ghi chú alert (nếu có).
+- Ảnh UI có3 dòng từ chối trong khoảng2 phút, trong đó2 dòng12:57 và1 dòng12:59. Chưa có raw Security Audit/correlation để xác định hai dòng12:57 tương ứng những HTTP request nào; không coi đó là3 request riêng biệt. Source R2 mặc định3 sự kiện/5 phút theo actor; runtime/baseline/dedup/inputstream và alert thực tế chờ Hoà đối chiếu. Nếu có alert từ lượt này, ghi rõ hoạt động tập dượt, không phải sự cố.
 - 12:55: 1 lần đăng nhập thất bại của employee2 do gõ sai mật khẩu khi chuẩn bị, không thuộc ca test.
 - Chỉ đọc/tìm kiếm, không tạo hay sửa dữ liệu demo.
 
