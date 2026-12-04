@@ -62,3 +62,5 @@ a separate reviewable diff and approval before deployment.
 ## Snapshot rev2 và execution STOP đã review
 
 Lượt 04/12 tại PR103, commit df6560d, được lưu nguyên byte trong [reviewed-rev2-stop-20261204](reviewed-rev2-stop-20261204/REVIEWED_20261205.md). Manifest 50/50, execution 12/12, script 3/3, fixture 6/6 khớp. Syntax 4/4 có log hỗ trợ; execution STOP 0/70, behavioral regression NOT RUN. PR103 vẫn Draft/REQUEST_CHANGES; FP-2/OBS-1 OPEN, chưa duyệt deploy hoặc chấp nhận residual risk; xem ghi chú review và lỗi harness trước rerun. Snapshot và candidate/script lưu trữ không phải bản được duyệt triển khai.
+
+- [Script execution v6 đã chốt và kiểm giả lập (05/12)](execution-v6-20261205/README.md): v6 chưa chạy Docker thật, 0/70 request, regression NOT RUN; simulation không phải PASS execution. PR103 Draft, FP-2/OBS-1 Open; chưa duyệt deploy hoặc residual risk.
