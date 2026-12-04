@@ -19,7 +19,7 @@ Nguyễn Trọng Khiêm · IA Lead. **Bản cập nhật theo review PR #70 ngà
 | BUG-HD-009 | Medium | Chính; Nhi; Khánh | Theo07§8: Accepted risk riêng lab B0996a92 từ03/12 đến23:59 06/12/2026 giờ Việt Nam; chưa Fixed | Hết hiệu lực khi đổiSHA/CSP/phạm vi hoặc mở ngoài lab; Chính xử lý, Nhi review, Khánh retest; không kéo dài ngoại lệ28/11 |
 | BUG-HD-010 | Medium | Cường/Chính; Nhi; Khánh | Closed ngày 29/11 trong phạm vi evidence đã kiểm | #64 self-host; ZAP90003 không còn cảnh báo trong5 lượt; Google CSP allowlist là backlog |
 | BUG-HD-011 | Low | Trí/Chính/Nhi; Khánh | Closed ngày 29/11 trong phạm vi evidence đã kiểm | #66; HSTS1 dòng ở200/401/404; ZAP10035 hết; chưa có403 trong bộ đối chiếu |
-| BUG-HD-012 | High | Cường/Chính; Nhi/Hoà; Khánh | Open, không Accepted | #57/#60/#67; Chính báo rotation7; Khánh AFTER15/15 PASS, audit-test NOT RUN; kiểm kê tài khoản từng reset trống nếu ngoài danh sách |
+| BUG-HD-012 | High (lịch sử) | Cường/Chính; Hoà; Khánh; Khiêm chốt | Closed scoped lab, 04/12/2026 | PR109: AFTER15/15 + audit-test401×3; WAF↔app MATCH3/3 theo Hoà/Chính; kiểm kê id1–7/id8–9/id10 có giới hạn nguồn. Không security sign-off. |
 
 ## WAF và hardening cần theo dõi
 
@@ -124,3 +124,15 @@ BUG-HD-009 **Fixed trong phạm vi lab**, theo PR102 và evidence PR104 đã rev
 BUG-HD-012 giữ **High/Open**. HTTP audit-test ngày 04/12 **đã chạy**, Console có 401 ×3 theo Khánh; không còn ghi toàn bộ ca NOT RUN. Chờ Hoà đối chiếu LOGIN_FAILED và không có LOGIN_SUCCESS theo tài khoản, khung 08:44–08:48 UTC và phạm vi ảnh hưởng. Không lưu ID client; ảnh không tự xác minh payload/tài khoản, nên audit correlation chưa đạt.
 
 FP-2: PR103 Draft đã bổ sung fixture 6/6, package 14/14 và 12/12 ID giữa trích transaction đã che với CSV. Reviewer chưa mở raw JSONL riêng; historical effective config/access log còn thiếu. Chưa có cấu hình candidate, kiểm cú pháp/thực thi hoặc regression. FP-2/OBS-1 **Open**, 13 ca nghiệm thu NOT RUN, giữ On/PL1/5/4. PR105 giữ retention 30 ngày/rotation chưa xác minh; không suy log 03/12 đã mất từ mốc 29/11. SEC02/04 PARTIAL, R-01 OPEN, SEC-DEMO-02 NOT RUN/No-Go, chưa security sign-off. Xem [biên nhận tổng hợp](../T7-01/REVIEW_FINAL_AFTERNOON_20261204.md).
+
+## Quyết định sau review PR109 ngày 04/12/2026
+
+**BUG-HD-012: Closed trong phạm vi evidence lab; mức độ lịch sử High.** Closed trong phạm vi evidence lab ngày 04/12 theo review PR109. Khánh kiểm mật khẩu cố định cũ: HTTP 401 ×3; Hoà/Chính báo bản trích có 3 LOGIN_FAILED, không LOGIN_SUCCESS và WAF unique_id khớp application correlation_id 3/3 trong 08:44–08:48 UTC. Không có X-Request-Id trình duyệt; reviewer chưa nhận/mở gói tar.gz hoặc JSONL gốc độc lập. Theo kiểm kê Hoà/Chính: id 1–7 đã rotation dựa trên DB, chưa có Audit Event rotation tương ứng; id 8/9 đã xoá, id 10 tạo sau final. Audit lịch sử chỉ từ 26/11; baseline 08:54:23Z là snapshot sau test. Không mở rộng thành security sign-off, persistence hoặc toàn bộ lịch sử tài khoản.
+
+PR109; evidence/T7-02/bug012_audit_test_20261204/README.md và requests_20261204.txt; evidence/T6-02/retest_list.md. Hoà báo đã kiểm SHA256 gói và checksum 3/3 file; Khiêm review bản tóm tắt, không tự nhận đã kiểm checksum gói gốc.
+
+Giữ SEC02/04 PARTIAL, R-01 OPEN, retention 30 ngày/rotation NOT VERIFIED, FP-2/OBS-1 Open và SEC-DEMO-02 NOT RUN/No-Go; chưa security sign-off toàn bộ.
+
+Quyết định này thay trạng thái High/Open trước đó của đúng BUG012 trong phạm vi đã nêu. Không biến 3 giao dịch audit thành 3 ca chức năng hoặc thêm vào 106 assertions lịch sử. Kết quả IDOR AUTHZ_DENIED/R2 của SEC-DEMO-01 vẫn là nguồn riêng, không nhập với LOGIN_FAILED của ca này. Không đổi số liệu chức năng 43/17/20/31 hoặc trạng thái Done của task.
+
+Nguồn quyết định: [PR109](https://github.com/Tam3332/P01-IT-Helpdesk/pull/109), [evidence audit-test](../T7-02/bug012_audit_test_20261204/README.md). Các đoạn High/Open/NOT RUN có ngày trước đây là lịch sử, đọc cùng quyết định mới này.

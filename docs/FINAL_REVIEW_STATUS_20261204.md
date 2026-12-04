@@ -8,12 +8,12 @@ Reviewed xác nhận đã rà nội dung của đúng tài liệu/phiên bản t
 |---|---|---|---|---|
 | 00 | v0.2 / 04-12-2026 | Reviewed hướng dẫn/danh mục | Khiêm | Đã sửa GVHD, vai trò, danh mục/PPT và hướng dẫn chốt bản nộp; không thay phê duyệt hệ thống. |
 | 01 | v1.7 Draft / 04-12-2026 | Draft / §9 đã đối chiếu bản sửa PR106 | Trí; Khiêm review/gộp | 111 TC-ID: 43 lab HTTP, 17 chỉ HTTP lab còn audit/DB/FE giữ dev, 20 dev, 31 baseline. Chưa full regression, P2 E2E hoặc sign-off. |
-| 02 | v1.21 Draft / 04-12-2026 | Draft / cập nhật quyết định CSP có phạm vi | Khiêm + IA/SE | BUG009 Fixed trên lab theo PR102/104. BUG012 đã chạy HTTP, còn chờ audit; giữ High/Open và các giới hạn khác. |
+| 02 | v1.22 Draft / 04-12-2026 | Draft / cập nhật quyết định CSP có phạm vi | Khiêm + IA/SE | BUG012 Closed scoped lab sau PR109; ghi rõ nguồn chủ sở hữu và giới hạn. Giữ các kết quả/limitation khác, chưa security sign-off. |
 | 03 | v2.7 Draft / 04-12-2026 | Draft / bản Trí gửi đã review | Trí + SE/IA; Khiêm gộp | Đã bỏ hai dòng mẫu §1/§2, cập nhật footer; giữ toàn bộ nội dung IA và giới hạn kiểm chứng hiện hành. |
-| 04 | v2.17 Draft / 04-12-2026 | Draft / gộp Trí và ảnh Cường | Khánh + Trí/Cường; Khiêm gộp | Đã đối chiếu 5 ảnh dev PR100 và bản sửa PR106 4944e6e. Nhãn 43/17/20/31 khớp 111 TC-ID. Sáu ca cần đối chiếu giữ dev. CSP Fixed có phạm vi; audit BUG012 còn chờ. |
+| 04 | v2.18 Draft / 04-12-2026 | Draft / gộp Trí và ảnh Cường | Khánh + Trí/Cường; Khiêm gộp | BUG012 Closed scoped lab sau PR109; ghi rõ nguồn chủ sở hữu và giới hạn. Giữ các kết quả/limitation khác, chưa security sign-off. |
 | 05 | v0.9 Draft / 04-12-2026 | Draft / §6 Hoà và §7 Cường đã gộp | Hoà §6; Cường §7; các mục khác theo owner | Giữ §6 từ PR99. §7 thêm phạm vi bản B, reset-password, WAF-10, Access Matrix v1.5. Không thực hiện fallback DetectionOnly; các mục khác tiếp tục đối chiếu theo owner. |
 | 06 | v0.6 Draft / 04-12-2026 | Draft / gộp và review qua PR94 | Trí/Khánh/Hoà; Khiêm gộp | SEC-DEMO-01 tập dượt có kết quả scoped; SEC-DEMO-02 NOT RUN/No-Go. Chốt review bản nộp và trạng thái theo nguồn mới nếu có. |
-| 07 | v0.11 Draft / 04-12-2026 | Draft / số liệu và quyết định 04/12 đã cập nhật | Trí + Khiêm; nhóm cung cấp nguồn | Chức năng 43/17/20/31. BUG009 Fixed trên lab; 11 bug đã đóng/triển khai theo phạm vi, BUG012 High/Open. ZAP chưa chạy lại; chưa security sign-off. |
+| 07 | v0.12 Draft / 04-12-2026 | Draft / số liệu và quyết định 04/12 đã cập nhật | Trí + Khiêm; nhóm cung cấp nguồn | BUG012 Closed scoped lab sau PR109; ghi rõ nguồn chủ sở hữu và giới hạn. Giữ các kết quả/limitation khác, chưa security sign-off. |
 | 08 | v2.11 Draft / 04-12-2026 | Draft / gộp và review qua PR94 | Khiêm + các thành viên | Giữ tiến độ theo Sheet:74/88Done tại PR94; owner cập nhật task/evidence mới trước chốt nộp. |
 | 09 | v0.3 Draft / 02-12-2026 | Tham khảo, không yêu cầu PPT | Nhóm | Giữ outline/lịch sử; không coi thiếu PPT là điều kiện chặn. |
 
@@ -50,3 +50,10 @@ CSP BUG009 Fixed trong phạm vi lab sau PR102/104. Lab vẫn HEAD/app 0996a92, 
 PR105 ghi giới hạn retention; mốc 29/11 09:50 không chứng minh mất log 03/12. PR103 đã review package 14/14, fixture 6/6 và 12/12 ID giữa trích transaction/CSV; vẫn Draft. Chưa có cấu hình candidate, kiểm cú pháp, thực thi hoặc regression. FP-2/OBS-1 Open; SEC02/04 PARTIAL, R-01 OPEN; SEC-DEMO-02 No-Go/NOT RUN. Không đổi trạng thái Done của task từ việc gộp hồ sơ.
 
 Chi tiết: [biên nhận review chiều 04/12](../evidence/T7-01/REVIEW_FINAL_AFTERNOON_20261204.md).
+
+
+## Cập nhật sau PR109 ngày 04/12
+
+Closed trong phạm vi evidence lab ngày 04/12 theo review PR109. Khánh kiểm mật khẩu cố định cũ: HTTP 401 ×3; Hoà/Chính báo bản trích có 3 LOGIN_FAILED, không LOGIN_SUCCESS và WAF unique_id khớp application correlation_id 3/3 trong 08:44–08:48 UTC. Không có X-Request-Id trình duyệt; reviewer chưa nhận/mở gói tar.gz hoặc JSONL gốc độc lập. Theo kiểm kê Hoà/Chính: id 1–7 đã rotation dựa trên DB, chưa có Audit Event rotation tương ứng; id 8/9 đã xoá, id 10 tạo sau final. Audit lịch sử chỉ từ 26/11; baseline 08:54:23Z là snapshot sau test. Không mở rộng thành security sign-off, persistence hoặc toàn bộ lịch sử tài khoản.
+
+Giữ SEC02/04 PARTIAL, R-01 OPEN, retention 30 ngày/rotation NOT VERIFIED, FP-2/OBS-1 Open và SEC-DEMO-02 NOT RUN/No-Go; chưa security sign-off toàn bộ. Hồ sơ: 02 v1.22, 04 v2.18, 07 v0.12 Draft. 12 BUG-HD đã Closed/Fixed theo từng phạm vi; các finding scan và limitation vận hành vẫn mở. Các mục yêu cầu bổ sung audit-test ở ghi chú trước đây được thay bằng quyết định này; không xoá lịch sử.
