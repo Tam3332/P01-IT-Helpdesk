@@ -86,3 +86,21 @@ No security sign-off or risk acceptance is granted.
 - FP-2 and OBS-1 remain OPEN.
 - Preserve WAF On, PL1 and thresholds 5/4.
 - No shared lab deployment authorized.
+
+## Rev2 review package - 2026-12-04
+
+- Revised candidate configuration and patch supplied.
+- Original candidate retained under candidate-rev1/.
+- Offline regex validation: PASS 16/16.
+- Rev2 isolated syntax validation: PASS 4/4.
+- Execution v3: STOP at baseline nginx -t.
+- HTTP execution: 0/70.
+- Behavioral regression: NOT RUN.
+- Original private evidence checksum: PASS 12/12.
+- Script package checksum: PASS 3/3.
+- Cleanup: PASS.
+- Readiness and network isolation corrections pending.
+- All 13 post-change acceptance cases remain NOT RUN.
+- PR103 remains Draft.
+- FP-2 and OBS-1 remain OPEN.
+- No deployment approval or security sign-off.

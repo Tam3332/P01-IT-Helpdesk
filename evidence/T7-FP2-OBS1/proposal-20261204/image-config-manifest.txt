@@ -175,3 +175,27 @@ Original attempt 2 output checksums: 10/10 OK
 Evidence: syntax-validation/RESULT.md
 Security regression: NOT RUN
 Shared lab deployment: NOT PERFORMED
+
+=== Candidate rev2 update - 2026-12-04 ===
+
+Previous candidate hashes refer to rev1.
+Original files retained under candidate-rev1/.
+
+Current candidate rev2 SHA256:
+dc63c6855d6240365714a91e9c1223604ef20a7d085e14e82019166748cf2b6f  modsecurity-override.conf.template.example
+008922a7a1aa0da087e6889180db35d613aa72c22812d2737d63773f57511d37  candidate-config.patch
+
+Offline regex validation: PASS 16/16.
+Isolated syntax validation: PASS 4/4.
+Evidence: syntax-validation/rev2/RESULT.md.
+
+Execution script v3: STOP.
+Run: 20261204T155437Z.
+Baseline nginx -t exit: 1.
+Actual HTTP requests: 0/70.
+Candidate behavioral regression: NOT RUN.
+Cleanup: PASS.
+Evidence: execution-validation/rev2-attempt1/RESULT.md.
+
+FP-2 and OBS-1 remain OPEN.
+No shared lab deployment authorized.

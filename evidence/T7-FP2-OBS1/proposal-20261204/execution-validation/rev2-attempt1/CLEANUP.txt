@@ -1,0 +1,6 @@
+cleanup_utc=2026-12-04T15:54:41Z exit_code_truoc_cleanup=1
+container 987b0d1d5406e263390a5e6429343fdb7cb05390824953bb709982d4a4cfb7d4: da xoa – OK
+container 7f1b5532f9773fc1953e3f4addadd8fbf8297c2c32e09daa86a4e34cc6cceff6: da xoa – OK
+network 9f3d10b2814aca8d5f38e767bd7a2c4f237e4fd06e011277f84d45f6a5d38a8f: da xoa – OK
+con_sot_theo_ten_luot_nay: 0 container, 0 network
+CLEANUP_RESULT=PASS

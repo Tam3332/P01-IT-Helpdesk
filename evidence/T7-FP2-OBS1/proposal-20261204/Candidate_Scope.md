@@ -34,3 +34,13 @@ Status: PROPOSED - NOT APPROVED - NOT IMPLEMENTED
 
 No runtime configuration has been changed.
 FP-2 and OBS-1 remain OPEN.
+
+## Rev2 scope update - 2026-12-04
+
+- Numeric ticket ID: 1-19 digits.
+- HD ticket suffix: 4-13 digits.
+- Covers normal sequence and current epoch fallback forms.
+- Regex length does not enforce the Java Long value range.
+- Offline regex validation: PASS 16/16.
+- Method, rule ID and JSON target remain unchanged.
+- URI normalization and behavioral scope remain unverified.

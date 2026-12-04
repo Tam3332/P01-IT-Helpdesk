@@ -58,3 +58,19 @@ FP-2 and OBS-1 remain OPEN.
 - Evidence: syntax-validation/RESULT.md.
 - Transaction-level behavior: NOT VERIFIED.
 - All behavioral regression cases remain NOT RUN.
+
+## Rev2 validation update - 2026-12-04
+
+This update supersedes earlier pending validation status
+for rev2 only. Previous syntax results belong to rev1.
+
+- Offline regex validation: PASS 16/16.
+- Isolated syntax validation: PASS 4/4.
+- Evidence: syntax-validation/rev2/RESULT.md.
+- Execution script v3: STOP at baseline nginx -t.
+- Actual HTTP requests: 0/70.
+- All behavioral controls above remain NOT RUN.
+- Cleanup: PASS.
+- Evidence: execution-validation/rev2-attempt1/RESULT.md.
+
+No shared lab deployment authorized.

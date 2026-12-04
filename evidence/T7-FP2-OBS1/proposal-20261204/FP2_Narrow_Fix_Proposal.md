@@ -152,3 +152,26 @@ No active Compose or gateway configuration is modified
 by this evidence-only proposal.
 
 Candidate implementation and execution require review.
+
+## 9. Rev2 and execution update - 2026-12-04
+
+Rev2 extends the supported HD ticket suffix and bounds
+the numeric identifier length.
+
+Isolated syntax validation confirmed candidate loading
+and override inclusion before CRS rules.
+
+Transaction-level execution remains unverified.
+
+Execution script v3 stopped at baseline nginx -t
+with unresolved resolver RESOLVERS.
+
+Actual HTTP execution: 0/70.
+Behavioral regression: NOT RUN.
+Cleanup: PASS.
+
+See syntax-validation/rev2/RESULT.md and
+execution-validation/rev2-attempt1/RESULT.md.
+
+FP-2 and OBS-1 remain OPEN.
+No shared lab deployment or risk acceptance.
