@@ -1,6 +1,6 @@
 # Tài liệu dự án P01
 
-Bản tổng hợp hiện hành: 04 v2.15, 06 v0.6, 07 v0.10, 08 v2.10 Draft ngày 04/12/2026 và tiến độ Excel 74/88 Done. Xem [phạm vi báo cáo Final](../evidence/T7-01/README.md). SEC-DEMO-02 tuần 7 NOT RUN/No-Go; chưa security sign-off. Không yêu cầu PPT; các deck Review 1 bên dưới giữ làm lịch sử.
+Bản tổng hợp hiện hành: 04 v2.15, 06 v0.6, 07 v0.10, 08 v2.11 Draft ngày 04/12/2026 và tiến độ Excel 74/88 Done. Xem [phạm vi báo cáo Final](../evidence/T7-01/README.md). SEC-DEMO-02 tuần 7 NOT RUN/No-Go; chưa security sign-off. Không yêu cầu PPT; các deck Review 1 bên dưới giữ làm lịch sử.
 
 ## Hồ sơ Review1 lịch sử
 
@@ -10,3 +10,6 @@ Bộ Review 1 hiện tại: **v1.2 Draft, 30/10/2026** cho 01–02–03–08, 12
 ## Chốt nộp Final Review04/12
 
 00v0.2 Reviewed trong phạm vi hướng dẫn/danh mục, đã ghi GVHD Ngô Đăng Hà An. Xem[bảng chốt00–09](FINAL_REVIEW_STATUS_20261204.md) để biết tài liệu đang chờ chủ sở hữu. Bản01/03/05 chưa chốt Reviewed bản nộp; không đổi kết quả kiểm thử hoặc chữ ký nghiệm thu từ việc chuyển trạng thái tài liệu.
+
+
+Access Matrix v1.5 đã review/merge qua PR95 (9ced5e9), không đổi quyền. Ghi nhận trong02 v1.20 §5 và08 v2.11 §5 Draft ngày04/12. Các trạng thái kiểm thử/nghiệm thu giữ theo nguồn.
