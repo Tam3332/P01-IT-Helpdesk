@@ -206,3 +206,22 @@ Remote Kali evidence is now available for the explicitly listed cases; it does n
 Tailscale addresses and personal client paths were redacted. Loopback, VirtualBox host and Docker network addresses remain as lab topology evidence; the package does not claim that every IP literal was removed. No bearer/JWT, private key or GitHub token pattern was found in the shared archive text during review.
 
 SEC-TC-HD-03 remains PASS WITH LIMITATIONS and SEC-TC-HD-08 remains PARTIAL PASS. TLS ciphers, duplicate nosniff, .env permissions, non-root, vulnerability remediation, FP-2/OBS-1, retention/rotation, DB least privilege and full DR/RPO/RTO remain open as applicable. No new VM tests, configuration changes or global risk acceptance were performed in this review.
+
+## Gateway access log retention limitation - 2026-12-04
+
+- According to Chinh's VM inspection, relayed by Khanh
+  and Khiem, the earliest available Nginx access log
+  data was reported as 2026-11-29 at 09:50.
+- This observation is team-reported and has not yet
+  been independently verified by the evidence owner.
+- Full 30-day gateway access log retention is NOT VERIFIED.
+- Log rotation, archived log coverage and the reason
+  earlier records were unavailable remain unverified.
+- SEC-TC-HD-04 remains PARTIAL.
+- R01 remains OPEN.
+- No retention or rotation configuration changes were
+  performed as part of this documentation update.
+
+Follow-up: verify gateway log storage, rotation policy,
+archived log coverage and actual retention duration
+before claiming compliance with the 30-day requirement.
