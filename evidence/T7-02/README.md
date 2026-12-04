@@ -45,11 +45,29 @@ Nguồn: Chính trích Audit JSONL/Alert từ runtime lab lúc 13:06:51 UTC ngà
 **Kết luận theo đối chiếu Hoà/Chính:** audit correlation MATCH/PASS 1/1 và R2 DETECTED trong phạm vi lượt tập dượt SEC-DEMO-01. Người review đối chiếu được request ID/thời gian/status với ảnh và log HTTP gốc đã review ởPR86; các trường audit/alert dựa trên bản tóm tắt chủ kỹ thuật cung cấp, chưa phải một lượt review độc lập JSONL gốc.
 
 Giới hạn:
-- Correlation chỉ xác minh 1 request (12:57:55). Lần mở lại khoảng 12:59 không lưu request ID nên không đối chiếu được.
+- Correlation phía client chỉ xác minh 1 request (12:57:55). Lần mở lại khoảng 12:59 không lưu request ID nên không đối chiếu được với log trình duyệt. Bổ sung 04/12 ở §3.1.
 - Alert không mang request ID; R2 chỉ đối chiếu theo rule, thời điểm và 3 sự kiện AUTHZ_DENIED liên quan.
 - Đây là controlled test của Khánh thuộc T7-02, không phải sự cố bảo mật thực tế.
 - Không mở rộng thành nghiệm thu IA-HD04/05: SEC-TC-HD-02/04 vẫn PARTIAL, R-01 vẫn OPEN, BUG-HD-012 vẫn High/Open.
 - Dữ liệu này mô tả lượt lúc12:57–12:59; mốc trích20:06:51 do Chính ghi nhận. Không dùng làm bằng chứng runtime ổn định sau sự kiện restart20:07 hoặc cấp Go cho SEC-DEMO-02/T7-03. Lượt chính SEC-DEMO-02 vẫn No-Go/NOT RUN theo thông báo của Hoà, chờ baseline mới và xác nhận preflight riêng.
+
+### 3.1. Bổ sung 04/12 – đủ 3 sự kiện audit
+Nguồn: Chính tra audit trên lab ngày 04/12 cho ticket HD-2026-0008 (chỉ đọc, đã che IP); Hoà đối chiếu khi có log nguồn. Chi tiết: `audit_r2_20261203.txt` mục 3.
+
+| Giờ VN (UTC) | Event | correlation_id | Đối chiếu phía Khánh |
+|---|---|---|---|
+| 12:57:41 (05:57:41Z) | AUTHZ_DENIED, VIEW_TICKET, HTTP 404, actor 1 (Employee) | `3e5ebecf62b0fab1a16fe46917042394` | Lần mở đầu; Network chưa lưu ID |
+| 12:57:55 (05:57:55Z) | như trên | `b9dd0a8b9fb3e3683b91e3f86268fd46` | **Khớp** X-Request-Id đã chụp (MATCH 1/1 ở §3) |
+| 12:59:23 (05:59:23Z) | như trên | `724bdd1deed0e91c621c883925308cd5` | Lần mở lại để chụp status 404; Network không lưu ID |
+
+Nhận xét:
+- Tóm tắt phía server báo 3 sự kiện với 3 `correlation_id` khác nhau, phù hợp 3 giao dịch. Hai dòng lúc12:57 cách nhau14 giây, phù hợp lời thuật thao tác mở rồi tải lại. Reviewer chưa mở JSONL gốc; chỉ1/3 có ID trình duyệt đối chứng, không nâng thành3/3 HTTP/audit correlation đã kiểm độc lập.
+- Theo code main (`TicketService.getTicketDetail`, chỉ được gọi từ `GET /api/v1/tickets/{id}`), mỗi request ghi đúng 1 dòng VIEW_TICKET. Lab chạy bản build production nên không có hiện tượng React StrictMode gọi API 2 lần như trên dev.
+- Sự kiện thứ 3 lúc 05:59:23Z trùng `detected_at` của alert R2 (§3): R2 bật đúng khi đạt sự kiện thứ 3 trong cửa sổ 5 phút.
+
+Giới hạn bổ sung:
+- Correlation với request ID phía trình duyệt vẫn chỉ 1/3 (12:57:55). Hai `correlation_id` còn lại lấy từ audit, chưa có log trình duyệt đối chứng.
+- Chưa có access log gateway03/12 trong gói đối chiếu. Chính báo mốc log29/11 lúc09:50; mốc này không chứng minh ngày03/12 đã mất log hoặc log chỉ kết thúc ở29/11. Retention30 ngày, rotation và archive coverage chưa xác minh (PR105); giữ SEC-TC-HD-04 PARTIAL/R-01 OPEN.
 
 ## Giới hạn review ngày03/12
 

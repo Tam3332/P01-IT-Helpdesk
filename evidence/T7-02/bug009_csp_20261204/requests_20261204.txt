@@ -1,0 +1,21 @@
+Retest BUG-HD-009 (CSP) ngày 04/12/2026 (UTC+7) · lab nhóm, WAF On · Khánh (SE193903)
+Build: gateway cập nhật CSP theo PR #102 (merge 820cdb2), Chính deploy và kiểm lúc 14:52; gateway image sha256:c95914e1855c41791e6745c2a63864a218f99e04948b64d8b31cb7b29b1ba5b3. Backend/frontend giữ bản B 0996a92 (Last-Modified file HTML 02/12/2026 10:10:22 GMT).
+Công cụ: Brave, cửa sổ ẩn danh, DevTools (Network: Keep log + Disable cache; Console: lọc "Content Security Policy").
+Không ghi IP, token hay mật khẩu trong file này.
+
+giờ      | ca                      | kiểm tra                                                          | kết quả
+15:12:12 | header API              | GET /api/v1/tickets?page=0&size=20 → Content-Security-Policy      | có, giống trang
+15:13:25 | header trang            | GET /employee (document) → Content-Security-Policy                | default-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' (1 dòng; không 'unsafe-inline', không Google Fonts)
+~15:19   | Console Employee        | Tổng quan                                                         | 0 lỗi CSP
+~15:20   | font                    | Network lọc Font                                                  | 18 file font tải từ assets/ của lab, 200; không có fonts.googleapis.com / fonts.gstatic.com
+~15:26   | Console Employee        | chi tiết HD-2026-0001 (bình luận, tệp đính kèm)                   | 0 lỗi CSP
+15:27:53 | toast WAF-10            | GET /tickets?search=<script>alert(1)</script> → 403 WAF           | toast hiển thị đúng style; response 403 cũng có CSP mới, HSTS và X-Content-Type-Options mỗi header 1 dòng
+~15:31   | Console IT Manager      | Tổng quan, Quản lý ticket, hộp thoại Phân công (huỷ), Giám sát SLA| 0 lỗi CSP; không đổi dữ liệu
+~15:33   | Console Admin           | Người dùng, Nhật ký hệ thống, Cấu hình SLA                        | 0 lỗi CSP; chỉ xem
+~15:34   | DevTools Issues         | toàn phiên                                                        | 2 lỗi "Incorrect use of <label for=FORM_ELEMENT>" + 4 cảnh báo "A form field element should have an id or name attribute" (accessibility form, không liên quan CSP)
+
+Ghi chú:
+- Trong lúc test, có người khác chạy test bằng tài khoản Employee A trên lab (xuất hiện ticket HD-2026-0022/0023 "[Edge] Mass assignment test", số ticket 12 → 16). Không ảnh hưởng kết quả CSP.
+- Giờ có dấu ~ là ước lượng theo thứ tự thao tác; giờ chính xác lấy từ header Date trong ảnh.
+
+Kết luận: CSP mới đúng trên trang, API và response 403 của WAF; giao diện Employee, IT Manager, Admin hiển thị bình thường, không có lỗi CSP trong Console, font tự host tải được. BUG-HD-009 retest PASS trên lab (đề xuất Khiêm chuyển Accepted risk → Fixed).

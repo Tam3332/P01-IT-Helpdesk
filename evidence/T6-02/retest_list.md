@@ -43,6 +43,7 @@ Ghi chú: các BUG còn lại trong 04 §4 (001, 002, 004, 005, 007) đã Closed
 | 012.3b | Chunk tĩnh trong `/assets/` (tải không cần đăng nhập) chứa chuỗi | 1 file (`UsersPage-m1T3_b_N.js`), no-auth GET 200, `Cache-Control: public, immutable, max-age=31536000` | Lộ cho người chưa đăng nhập |
 
 - Lượt 012.2 lúc 21:04:48 không hợp lệ (biến rỗng).
+- Định danh tài khoản test X của lượt BEFORE rc1: `khanh.t602.2102@helpdesk.local`, **id=8** (log gốc ngoài repo `~/p01-private/T6-02-20261127-2055/test-user.txt`, dòng 1; bổ sung 04/12). Đây là id 8 có 3 sự kiện ADMIN_RESET_PASSWORD trước khi deploy v0.6-final (backend final khởi động khoảng 20:12:30 ngày 28/11) theo đối chiếu của Hoà. Tài khoản đã không còn trong DB lab (Chính rà 04/12).
 - Không lưu mật khẩu hay file JS vào repo; chỉ ghi tên file, mã HTTP, SHA-256 (`ed19463963bf…aa2d186`), số lần xuất hiện.
 - **Điều kiện đóng bug (Khiêm, 28/11):** AFTER đạt trên v0.6-final có #57/#60 **và** đổi mật khẩu các tài khoản bị ảnh hưởng (tài khoản demo dùng chung mật khẩu đã lộ trong lịch sử Git và các tài khoản từng bị reset trống).
 - **AFTER trên v0.6-final cần đạt:** reset trống/7 ký tự/101 ký tự → 400; Admin tự reset → 403; đăng nhập bằng chuỗi cũ không được; quét bundle + chunk = 0; gọi lại `/assets/UsersPage-m1T3_b_N.js` → 404.
