@@ -15,9 +15,19 @@ Khoảng 15:45–15:47 (08:45–08:47 UTC), đăng nhập `audit-test@helpdesk.l
 |---|---|---|
 | Phản hồi đăng nhập | UI báo "Email hoặc mật khẩu không đúng"; không vào được hệ thống | (ảnh trang đăng nhập không dùng vì ô mật khẩu đang hiện chữ) |
 | Console trình duyệt | 3 dòng `POST /api/v1/auth/login` → **401**, cả 3 lần nhập đúng chuỗi cố định cũ | `EV-HD-28_BUG-012_audit_test_console_401_20261204.png` |
-| Audit LOGIN_FAILED | Chờ Hoà đối chiếu (số dòng, giờ, correlation_id; không có LOGIN_SUCCESS của audit-test trong khung giờ) | – |
+| Audit ứng dụng | 3 event LOGIN_FAILED của audit-test lúc 15:45:23.005, 15:45:52.602, 15:46:03.087 (giờ VN); cả 3 FAILURE / HTTP 401; correlation_id rút gọn `eacb295d`, `d6214c3e`, `60132607`; **không có LOGIN_SUCCESS** trong bản trích | `application-audit-evidence-20261204.tar.gz` (Chính trích, Hoà kiểm) |
+| Audit WAF | 31 records (28 HTTP 200, 3 HTTP 401); WAF `unique_id` ↔ application `correlation_id` **MATCH 3/3** | như trên |
 
-**Kết quả phía trình duyệt: PASS** – mật khẩu cố định cũ không còn đăng nhập được vào `audit-test`.
+**PASS.** Mật khẩu cố định cũ không còn đăng nhập được vào `audit-test`: trình duyệt nhận 3 × 401; audit ứng dụng ghi đúng 3 LOGIN_FAILED, không có LOGIN_SUCCESS; WAF ↔ application khớp 3/3.
+
+## Đối chiếu audit (Hoà, 04/12 ~17:00)
+Nguồn: gói `application-audit-evidence-20261204.tar.gz` do Chính trích từ lab (khung 08:44–08:48 UTC); Hoà kiểm trực tiếp: SHA256 gói khớp, checksum 3/3 file PASS.
+- Audit ứng dụng: 3 LOGIN_FAILED của audit-test – 15:45:23.005, 15:45:52.602, 15:46:03.087 (giờ VN) – đều FAILURE/HTTP 401; correlation_id rút gọn `eacb295d`, `d6214c3e`, `60132607`. Không có LOGIN_SUCCESS của audit-test trong bản trích.
+- Audit WAF: 31 records (28 HTTP 200, 3 HTTP 401); `unique_id` WAF khớp `correlation_id` ứng dụng 3/3.
+- Đây là MATCH giữa WAF và ứng dụng, **không phải** MATCH với request ID phía trình duyệt (trình duyệt không lưu X-Request-Id).
+- Hoà đồng ý đề xuất Khiêm xem xét đóng BUG-HD-012 trong phạm vi evidence hiện có.
+
+Giới hạn bổ sung: Khánh chưa kiểm tra độc lập JSONL gốc (dựa trên kết quả Hoà kiểm gói của Chính); gói evidence gốc giữ ngoài repo.
 
 ## Phạm vi tài khoản (Hoà/Chính đối chiếu 04/12)
 - DB lab có 8 tài khoản: id 1–7 đã rotation 28/11 (6 seed + audit-test), không có ADMIN_RESET_PASSWORD tương ứng; id 10 tạo 02/12, sau khi deploy v0.6-final.
@@ -26,9 +36,10 @@ Khoảng 15:45–15:47 (08:45–08:47 UTC), đăng nhập `audit-test@helpdesk.l
 
 ## Giới hạn
 - Có 3 lần đăng nhập sai (không phải 1); dừng ở 3 để không chạm ngưỡng khóa 5 lần/5 phút.
-- X-Request-Id phía trình duyệt không lưu được (đã tải lại trang); đối chiếu audit dựa theo giờ và tài khoản.
+- X-Request-Id phía trình duyệt không lưu được (đã tải lại trang); đối chiếu audit dựa theo tài khoản và thời gian, không ghi MATCH phía trình duyệt.
 - Audit lab chỉ có dữ liệu từ 26/11 (Hoà).
-- Quyết định đóng BUG-HD-012 thuộc Khiêm, sau khi có kết quả đối chiếu audit của Hoà.
+- Baseline lab là snapshot sau test (08:54:23Z).
+- Quyết định đóng BUG-HD-012 thuộc Khiêm.
 
 
 ## Baseline lab do Chính chụp (sau ca test)

@@ -9,4 +9,10 @@ Ghi chú:
 - Dừng sau 3 lần, không thử thêm (ngưỡng khóa 5 lần/5 phút).
 - Tải lại trang trước khi lấy X-Request-Id nên không lưu được; nhờ Hoà đối chiếu audit LOGIN_FAILED theo giờ 08:44–08:48 UTC.
 
-Kết luận phía trình duyệt: mật khẩu cố định cũ bị từ chối (401) → PASS. Chờ đối chiếu audit của Hoà.
+Đối chiếu audit (Hoà kiểm gói application-audit-evidence-20261204.tar.gz của Chính, SHA256 + checksum 3/3 PASS):
+  15:45:23.005 | LOGIN_FAILED | audit-test | FAILURE | 401 | correlation_id eacb295d…
+  15:45:52.602 | LOGIN_FAILED | audit-test | FAILURE | 401 | correlation_id d6214c3e…
+  15:46:03.087 | LOGIN_FAILED | audit-test | FAILURE | 401 | correlation_id 60132607…
+  Không có LOGIN_SUCCESS của audit-test. WAF 31 records (28×200, 3×401); WAF unique_id ↔ correlation_id MATCH 3/3 (không phải MATCH phía trình duyệt).
+
+Kết luận: mật khẩu cố định cũ bị từ chối (401 ×3), audit khớp → PASS. Đề xuất Khiêm xem xét đóng BUG-HD-012.
