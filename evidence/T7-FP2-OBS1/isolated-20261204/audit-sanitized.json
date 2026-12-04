@@ -1,0 +1,216 @@
+[
+  {
+    "case": "FP2-D01",
+    "host_type": "numeric",
+    "http_status": 403,
+    "request_id": "5fab90b33019895237a9f4cee38f827b",
+    "audit_records": 1,
+    "rules": [
+      {
+        "rule_id": "920350",
+        "targets": [
+          "REQUEST_HEADERS:Host"
+        ],
+        "severity": "4"
+      },
+      {
+        "rule_id": "942230",
+        "targets": [
+          "ARGS:json.commentText"
+        ],
+        "severity": "2"
+      },
+      {
+        "rule_id": "949110",
+        "targets": [
+          "TX:BLOCKING_INBOUND_ANOMALY_SCORE"
+        ],
+        "severity": "0"
+      }
+    ],
+    "reported_anomaly_score": 8
+  },
+  {
+    "case": "FP2-D01",
+    "host_type": "dns",
+    "http_status": 403,
+    "request_id": "3a6905b83f4819de1e9bd3f1dbf652ae",
+    "audit_records": 1,
+    "rules": [
+      {
+        "rule_id": "942230",
+        "targets": [
+          "ARGS:json.commentText"
+        ],
+        "severity": "2"
+      },
+      {
+        "rule_id": "949110",
+        "targets": [
+          "TX:BLOCKING_INBOUND_ANOMALY_SCORE"
+        ],
+        "severity": "0"
+      }
+    ],
+    "reported_anomaly_score": 5
+  },
+  {
+    "case": "FP2-D02",
+    "host_type": "numeric",
+    "http_status": 403,
+    "request_id": "03c3256e3644efe0edf49b6a99cb27e3",
+    "audit_records": 1,
+    "rules": [
+      {
+        "rule_id": "920350",
+        "targets": [
+          "REQUEST_HEADERS:Host"
+        ],
+        "severity": "4"
+      },
+      {
+        "rule_id": "942230",
+        "targets": [
+          "ARGS:json.commentText"
+        ],
+        "severity": "2"
+      },
+      {
+        "rule_id": "949110",
+        "targets": [
+          "TX:BLOCKING_INBOUND_ANOMALY_SCORE"
+        ],
+        "severity": "0"
+      }
+    ],
+    "reported_anomaly_score": 8
+  },
+  {
+    "case": "FP2-D02",
+    "host_type": "dns",
+    "http_status": 403,
+    "request_id": "ce81a6cf04fb7a49174556de4c95b881",
+    "audit_records": 1,
+    "rules": [
+      {
+        "rule_id": "942230",
+        "targets": [
+          "ARGS:json.commentText"
+        ],
+        "severity": "2"
+      },
+      {
+        "rule_id": "949110",
+        "targets": [
+          "TX:BLOCKING_INBOUND_ANOMALY_SCORE"
+        ],
+        "severity": "0"
+      }
+    ],
+    "reported_anomaly_score": 5
+  },
+  {
+    "case": "FP2-D03",
+    "host_type": "numeric",
+    "http_status": 201,
+    "request_id": "c1d2d82a1409df377f5ce8829eb76e02",
+    "audit_records": 1,
+    "rules": [
+      {
+        "rule_id": "920350",
+        "targets": [
+          "REQUEST_HEADERS:Host"
+        ],
+        "severity": "4"
+      }
+    ],
+    "reported_anomaly_score": null
+  },
+  {
+    "case": "FP2-D03",
+    "host_type": "dns",
+    "http_status": 201,
+    "request_id": "8d6d8fa272ddbc494fb665ee5eb122c0",
+    "audit_records": 1,
+    "rules": [],
+    "reported_anomaly_score": null
+  },
+  {
+    "case": "FP2-D04",
+    "host_type": "numeric",
+    "http_status": 201,
+    "request_id": "a0653ce80074055b8c6b110df814b40b",
+    "audit_records": 1,
+    "rules": [
+      {
+        "rule_id": "920350",
+        "targets": [
+          "REQUEST_HEADERS:Host"
+        ],
+        "severity": "4"
+      }
+    ],
+    "reported_anomaly_score": null
+  },
+  {
+    "case": "FP2-D04",
+    "host_type": "dns",
+    "http_status": 201,
+    "request_id": "ff08d5218371de23719d11db1a1b5052",
+    "audit_records": 1,
+    "rules": [],
+    "reported_anomaly_score": null
+  },
+  {
+    "case": "FP2-D05",
+    "host_type": "numeric",
+    "http_status": 201,
+    "request_id": "b207cef66247044daa275b749f61ef71",
+    "audit_records": 1,
+    "rules": [
+      {
+        "rule_id": "920350",
+        "targets": [
+          "REQUEST_HEADERS:Host"
+        ],
+        "severity": "4"
+      }
+    ],
+    "reported_anomaly_score": null
+  },
+  {
+    "case": "FP2-D05",
+    "host_type": "dns",
+    "http_status": 201,
+    "request_id": "50d15d77b8b7c9aa1db66934e210f3c1",
+    "audit_records": 1,
+    "rules": [],
+    "reported_anomaly_score": null
+  },
+  {
+    "case": "FP2-D06",
+    "host_type": "numeric",
+    "http_status": 201,
+    "request_id": "5dbb0e62956890238a5592cca5df9b93",
+    "audit_records": 1,
+    "rules": [
+      {
+        "rule_id": "920350",
+        "targets": [
+          "REQUEST_HEADERS:Host"
+        ],
+        "severity": "4"
+      }
+    ],
+    "reported_anomaly_score": null
+  },
+  {
+    "case": "FP2-D06",
+    "host_type": "dns",
+    "http_status": 201,
+    "request_id": "48337f9c41804d355a7d3892c82bf362",
+    "audit_records": 1,
+    "rules": [],
+    "reported_anomaly_score": null
+  }
+]

@@ -1,7 +1,7 @@
 # T7 - FP-2 / OBS-1 Remediation Plan
 
-Date: 2026-12-03
-Status: REVIEWED FOR ISOLATED INVESTIGATION ONLY - NOT RUN
+Date: 2026-12-04
+Status: ISOLATED OWNER SUMMARY REVIEWED - REMEDIATION OPEN - POST-CHANGE ACCEPTANCE NOT RUN
 
 ## Ownership
 - Nhi: rule analysis, controlled debug, exclusion/TLS proposal.
@@ -22,7 +22,7 @@ Status: REVIEWED FOR ISOLATED INVESTIGATION ONLY - NOT RUN
 ## Findings
 - FP-2: OPEN - legitimate comment rejected.
 - OBS-1: OPEN - numeric Host triggers rule 920350.
-- FP-2 rule ID: NOT YET IDENTIFIED.
+- FP-2 rule ID: 942230 targeting ARGS:json.commentText, reported by Nhi in the isolated 04/12 run; native transaction/fixture/config confirmation is pending.
 - Exclusion: NOT IMPLEMENTED.
 - Hostname/certificate change: NOT IMPLEMENTED.
 - Retest: NOT RUN.
@@ -42,7 +42,10 @@ BUG-009 exception does not extend either deadline.
 This PR proposes a controlled investigation.
 It does not authorize changes to the shared lab.
 The reviewed scope is isolated synthetic investigation under
-Debug_Plan.md only. No debug or retest has been performed.
+Debug_Plan.md only. Nhi reports an isolated debug run on 04/12;
+the supplied CSV/JSON summary is internally consistent (12/12).
+No fix or post-change acceptance is evidenced by that package.
+See [04/12 evidence review](REVIEW_ISOLATED_20261204.md) for source limits.
 Shared lab changes require Khiem approval and
 coordination with Chinh, Khanh and Hoa.
 An exact exclusion or hostname/certificate deployment needs
