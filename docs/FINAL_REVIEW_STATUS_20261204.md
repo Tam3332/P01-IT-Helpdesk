@@ -11,7 +11,7 @@ Reviewed xác nhận đã rà nội dung của đúng tài liệu/phiên bản t
 | 02 | v1.20 Draft / 04-12-2026 | Draft / đã có review nguồn IA | Khiêm + IA/SE | Chốt nguồn, người review và phiên bản bản nộp; các điều kiện nghiệm thu/ngoại lệ vẫn theo 07. |
 | 03 | v2.7 Draft / 04-12-2026 | Draft / bản Trí gửi đã review | Trí + SE/IA; Khiêm gộp | Đã bỏ hai dòng mẫu §1/§2, cập nhật footer; giữ toàn bộ nội dung IA và giới hạn kiểm chứng hiện hành. |
 | 04 | v2.16 Draft / 04-12-2026 | Draft / bản gộp đã review nguồn | Khánh + SE/IA; Khiêm gộp | Đã đối chiếu số ca với §5. Ba ca 05.04/05.06/13.03 mới cập nhật PASS dev, chờ đối chiếu ảnh retest; chưa có full regression lab mới. |
-| 05 | v0.7 Draft / 30-11-2026 | Draft / chờ bổ sung build B | Chính §1/2/4; Nhi §3/5/8; Hoà §6; Cường §7 | Gửi nội dung theo mục cho Khiêm gộp, kèm SHA/image/evidence và giới hạn; tránh nhiều người sửa cùng DOCX. |
+| 05 | v0.8 Draft / 04-12-2026 | Draft / §6 Hoà đã bổ sung và review | Hoà §6; các mục khác theo chủ sở hữu | §6 đã gộp lịch sử PR74 và bản B PR91/92/93; giữ No-Go/NOT RUN, PARTIAL/Open. Các mục triển khai/TLS/backup/troubleshooting khác vẫn cần đối chiếu bản B theo phần chủ sở hữu gửi. |
 | 06 | v0.6 Draft / 04-12-2026 | Draft / gộp và review qua PR94 | Trí/Khánh/Hoà; Khiêm gộp | SEC-DEMO-01 tập dượt có kết quả scoped; SEC-DEMO-02 NOT RUN/No-Go. Chốt review bản nộp và trạng thái theo nguồn mới nếu có. |
 | 07 | v0.10 Draft / 04-12-2026 | Draft / gộp và review qua PR94 | Trí + Khiêm; nhóm cung cấp nguồn | Nêu đủ hạn chế. BUG012 High/Open vẫn chặn security sign-off; chưa có chữ ký nghiệm thu/GVHD. |
 | 08 | v2.11 Draft / 04-12-2026 | Draft / gộp và review qua PR94 | Khiêm + các thành viên | Giữ tiến độ theo Sheet:74/88Done tại PR94; owner cập nhật task/evidence mới trước chốt nộp. |
@@ -24,7 +24,7 @@ Reviewed xác nhận đã rà nội dung của đúng tài liệu/phiên bản t
 - Chính dự kiến triển khai CSP khoảng16:00 theo Khánh, chưa phải kết quả đã thực hiện. Cần SHA/image, nginx-t và header thật để Khánh retest; cập nhật T6-07/T6-14/T7-07.
 - Nhi báo tiến độ FP-2/OBS-1 trước15:00 nếu không kịp. Hai mục hiệnOpen, ngoại lệ cũ hết hiệu lực; không tự kéo dài hạn hoặc đổi rule/threshold. Cập nhật T6-11/T7-04.
 - Hoà/Cường/Chính bổ sung audit-test BUG012 nếu chạy được và Khánh retest. Nếu chưa có kết quả,07 giữHigh/Open,NOTRUN và điều kiện chặn sign-off; cập nhật T6-03/T6-10/T7-03.
-- 05: gửi nội dung theo mục, đúng SHA/image/ngày chạy, tách Actual và NOTRUN. Khiêm gộp một bản; không ghi đè bản của người khác.
+- 05 §6: đã nhận phần Hoà cập nhật ngày 04/12 trên Drive, gộp và đối chiếu PR74/91/92/93. Các mục khác tiếp tục gửi theo chủ sở hữu, đúng SHA/image/ngày chạy, tách Actual và NOT RUN.
 
 Không có thay đổi runtime hoặc kết quả kiểm thử mới từ việc cập nhật bảng này. Các mốc15:00/16:00 là yêu cầu phối hợp04/12 theo tin Khánh, không phải thời gian đã deploy/test. Bộ hồ sơ hiện hành và giới hạn xem[evidence/T7-01/README](../evidence/T7-01/README.md).
 
