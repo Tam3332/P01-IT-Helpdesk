@@ -1,0 +1,15 @@
+utc_start=20261204T175323Z
+gateway_image=owasp/modsecurity-crs@sha256:c95914e1855c41791e6745c2a63864a218f99e04948b64d8b31cb7b29b1ba5b3
+gateway_image_id=sha256:30af2da6029c965306fd4e03ca5fb1539ecf40c38ed5c31d5a0405702dbc1c08
+python_image=python:3.12-alpine
+python_image_id=sha256:4076016aea5420e5c87eb52280edfc527ace1ce31dc1c9288b1cc4ef9a0e8905
+candidate_sha256=dc63c6855d6240365714a91e9c1223604ef20a7d085e14e82019166748cf2b6f
+script_sha256=ffd0a4ccffce49e2894ea6f2e5ef214f0d143cf980b4f7a41757d25aefc1f2de
+lib_sha256=770008f4903a1a4b81bca7f741148281c658964c71e65f1ae46719b7014a9624
+ready_timeout_s=60 kill_grace_s=1 docker_timeout_s=20 client_timeout_s=420
+cases=35 http_requests=70 (baseline 35 + candidate 35)
+verdicts: PASS=33, REVIEW=2
+note: 201/200 = mock upstream nhận request sau WAF; KHÔNG phải application acceptance
+  REVIEW U01-hd-pct2D: URL dạng khác vẫn được áp exclusion (normalize)
+  REVIEW U02-num-pct: URL dạng khác vẫn được áp exclusion (normalize)
+correlation X-Request-Id ↔ WAF audit (1 bản ghi, status khớp): 70/70

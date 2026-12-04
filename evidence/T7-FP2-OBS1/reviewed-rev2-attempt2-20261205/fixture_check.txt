@@ -1,0 +1,6 @@
+fixtures/FP2-D01.json: OK
+fixtures/FP2-D02.json: OK
+fixtures/FP2-D03.json: OK
+fixtures/FP2-D04.json: OK
+fixtures/FP2-D05.json: OK
+fixtures/FP2-D06.json: OK

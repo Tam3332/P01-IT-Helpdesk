@@ -1,0 +1,4 @@
+checksum_utc=2026-12-04T17:53:42Z
+CHECKSUM_RESULT=PASS
+final_exit=0
+# file này ghi sau SHA256SUMS.txt nên không nằm trong đó
