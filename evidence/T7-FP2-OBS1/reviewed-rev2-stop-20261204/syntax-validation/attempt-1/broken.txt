@@ -1,0 +1,63 @@
+== case=broken image=owasp/modsecurity-crs@sha256:c95914e1855c41791e6745c2a63864a218f99e04948b64d8b31cb7b29b1ba5b3 utc=2026-12-04T11:32:32Z
+== container state:
+running exit=0
+== nginx -t:
+2026/12/04 11:32:32 [warn] 596#596: "ssl_stapling" ignored, issuer certificate not found for certificate "/etc/nginx/conf/server.crt"
+nginx: [warn] "ssl_stapling" ignored, issuer certificate not found for certificate "/etc/nginx/conf/server.crt"
+2026/12/04 11:32:32 [notice] 596#596: ModSecurity-nginx v1.0.4 (rules loaded inline/local/remote: 0/857/0)
+2026/12/04 11:32:32 [notice] 596#596: libmodsecurity3 version 3.0.17
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+XXnginx: configuration file /etc/nginx/nginx.conf test is successful
+nginx_t_exit=0
+== rendered override:
+SecRule REQUEST_METHOD "@streqXX POST" "id:10099,phase:1,pass,nolog"
+== include order in setup.conf:
+3:# the issue that ModSecurity doesn't support optional includes on NGiNX.
+8:Include /etc/modsecurity.d/modsecurity.conf
+9:Include /etc/modsecurity.d/modsecurity-override.conf
+11:Include /etc/modsecurity.d/owasp-crs/crs-setup.conf
+13:Include /etc/modsecurity.d/owasp-crs/plugins/*-config.conf
+14:Include /etc/modsecurity.d/owasp-crs/plugins/*-before.conf
+16:Include /etc/modsecurity.d/owasp-crs/rules/*.conf
+18:Include /etc/modsecurity.d/owasp-crs/plugins/*-after.conf
+== container logs (tail):
+20-envsubst-on-templates.sh: Running envsubst on /etc/nginx/templates/conf.d/logging.conf.template to /etc/nginx/conf.d/logging.conf
+20-envsubst-on-templates.sh: Running envsubst on /etc/nginx/templates/nginx.conf.template to /etc/nginx/nginx.conf
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/90-copy-modsecurity-config.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/91-update-resolver.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/92-update-real_ip.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/93-update-proxy-ssl-config.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/94-activate-plugins.sh
+# # #
+Running CRS plugin activation
+- - -
+
+- - -
+Finished CRS plugin activation
+# # #
+
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/95-configure-rules.sh
+# # #
+Running CRS rule configuration
+- - -
+Detected CRS config file version: v4
+Configuring 900000 for PARANOIA with blocking_paranoia_level=1
+Configuring 900001 for PARANOIA with detection_paranoia_level=1
+Configuring 900000 for BLOCKING_PARANOIA with blocking_paranoia_level=1
+Configuring 900110 for ANOMALY_INBOUND with inbound_anomaly_score_threshold=5
+Configuring 900110 for ANOMALY_OUTBOUND with outbound_anomaly_score_threshold=4
+- - -
+Finished CRS rule configuration
+# # #
+
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/96-update-http3-config.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/97-update-ssl-client-verify-config.sh
+/docker-entrypoint.d/97-update-ssl-client-verify-config.sh: client certificate verification disabled
+/docker-entrypoint.sh: Ignoring /docker-entrypoint.d/configure-rules.v3.conf
+/docker-entrypoint.sh: Ignoring /docker-entrypoint.d/configure-rules.v4.conf
+/docker-entrypoint.sh: Configuration complete; ready for start up
+2026/12/04 11:32:28 [warn] 1#1: "ssl_stapling" ignored, issuer certificate not found for certificate "/etc/nginx/conf/server.crt"
+nginx: [warn] "ssl_stapling" ignored, issuer certificate not found for certificate "/etc/nginx/conf/server.crt"
+2026/12/04 11:32:28 [notice] 1#1: ModSecurity-nginx v1.0.4 (rules loaded inline/local/remote: 0/857/0)
+2026/12/04 11:32:28 [notice] 1#1: libmodsecurity3 version 3.0.17
