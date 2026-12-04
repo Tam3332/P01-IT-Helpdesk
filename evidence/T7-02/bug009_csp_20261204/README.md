@@ -30,3 +30,11 @@ CSP trước khi sửa (bản B, `evidence/T7-07/headers-B-0996a92.txt`): `style
 - Trong lúc test có người khác dùng tài khoản Employee A trên lab (ticket HD-2026-0022/0023 "[Edge] Mass assignment test"); không ảnh hưởng kết quả CSP.
 - Issues accessibility (`<label for>`, thiếu id/name) là quan sát phụ, chưa ghi BUG.
 - Ảnh đã thu gọn mục General và bỏ thanh địa chỉ; không có IP, token, mật khẩu.
+
+
+## Baseline lab do Chính chụp (sau ca test)
+File: `lab-baseline-20261204T085423Z.txt` (Chính gửi 04/12, nguyên văn). Capture `2026-12-04T08:54:23Z` (15:54:23 giờ VN), **sau** ca retest/audit-test, không phải đúng thời điểm test.
+- Git HEAD trên lab: `0996a9247062f3677b5410cfa08fa921efc52c25`; worktree: `nginx/nginx-waf.conf` modified, 1 file `.tar.gz` chưa tracked.
+- SHA256 `nginx/nginx-waf.conf` trên lab = `8e3b99c57f7bea9beec121f401b22f8b146d436a57a830a8ee22ffb05e76dbc5`, **trùng byte-for-byte** với file này ở main `820cdb2` (PR #102) – Khánh tự tính lại từ repo; bản `0996a92` là `1958132d…`. File sửa lúc 07:34:33 UTC (14:34 giờ VN), trước khi Chính kiểm 14:52.
+- Gateway image `sha256:c95914e1…` là image OWASP ModSecurity CRS đã ghim trong `docker-compose.yml`, không đổi; thay đổi CSP nằm ở file cấu hình mount vào container. Gateway running/healthy.
+- Ghi nhận: lab áp PR #102 bằng cách sửa file trong worktree trên nền HEAD `0996a92`, chưa checkout `820cdb2`; nội dung cấu hình CSP vẫn đúng bản đã merge.

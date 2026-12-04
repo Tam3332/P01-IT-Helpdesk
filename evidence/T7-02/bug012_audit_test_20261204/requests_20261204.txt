@@ -1,0 +1,12 @@
+BUG-HD-012 ca audit-test · 04/12/2026 (UTC+7) · lab nhóm, bản B 0996a92 + gateway 820cdb2 · WAF On · Khánh (SE193903)
+Không ghi IP, token hay mật khẩu trong file này.
+
+giờ          | ca                   | request                                                                     | status | x-request-id | ghi chú
+~14:07       | xem tài khoản        | Admin → Người dùng, tìm audit-test                                          | –      | –            | audit.test, Nhân viên, IT, Đang hoạt động; chỉ xem
+~15:45–15:47 | BUG-012 audit-test   | POST /api/v1/auth/login (audit-test@helpdesk.local, mật khẩu cố định cũ)    | 401    | không lưu    | 3 lần, cả 3 nhập đúng chuỗi cố định cũ; UI "Email hoặc mật khẩu không đúng"; Console ghi 3 dòng 401
+
+Ghi chú:
+- Dừng sau 3 lần, không thử thêm (ngưỡng khóa 5 lần/5 phút).
+- Tải lại trang trước khi lấy X-Request-Id nên không lưu được; nhờ Hoà đối chiếu audit LOGIN_FAILED theo giờ 08:44–08:48 UTC.
+
+Kết luận phía trình duyệt: mật khẩu cố định cũ bị từ chối (401) → PASS. Chờ đối chiếu audit của Hoà.

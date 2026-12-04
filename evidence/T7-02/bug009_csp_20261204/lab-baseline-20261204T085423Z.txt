@@ -1,0 +1,36 @@
+=== BASELINE CAPTURE ===
+CAPTURE_ID=20261204T085423Z
+CAPTURE_TIME_UTC=2026-12-04T08:54:23+00:00
+
+=== LAB GIT HEAD ===
+0996a9247062f3677b5410cfa08fa921efc52c25
+
+=== LAST COMMIT ===
+0996a9247062f3677b5410cfa08fa921efc52c25
+2026-12-01T09:09:41+07:00
+Merge PR #80: ho so T7-01 va tien do Excel
+
+=== WORKTREE STATUS ===
+ M nginx/nginx-waf.conf
+?? .tar.gz
+
+=== CSP CONFIG FILE ===
+8e3b99c57f7bea9beec121f401b22f8b146d436a57a830a8ee22ffb05e76dbc5  nginx/nginx-waf.conf
+FILE=nginx/nginx-waf.conf SIZE=5111 MTIME=2026-12-04 07:34:33.953366581 +0000
+
+=== GATEWAY IMAGE ===
+IMAGE_ID=sha256:c95914e1855c41791e6745c2a63864a218f99e04948b64d8b31cb7b29b1ba5b3
+CONFIG_IMAGE=owasp/modsecurity-crs@sha256:c95914e1855c41791e6745c2a63864a218f99e04948b64d8b31cb7b29b1ba5b3
+
+=== GATEWAY STATUS ===
+STATUS=running HEALTH=healthy
+
+=== GATEWAY MOUNTS ===
+/home/nhi/p01-waf-tls-20261127T130406Z -> /etc/nginx/ssl
+/home/nhi/P01-lab-v06/nginx/nginx-waf.conf -> /etc/nginx/templates/nginx.conf.template
+/var/lib/docker/volumes/p01-lab-v06_waf_audit_logs/_data -> /var/log/modsecurity/audit
+/var/lib/docker/volumes/p01-lab-v06_nginx_logs/_data -> /var/log/nginx
+
+
+=== CAPTURE FINISHED ===
+2026-12-04T08:54:27+00:00
