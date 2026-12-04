@@ -7,13 +7,13 @@ Reviewed xác nhận đã rà nội dung của đúng tài liệu/phiên bản t
 | Mã | Phiên bản hiện hành | Trạng thái hồ sơ | Người phụ trách | Việc cần chốt |
 |---|---|---|---|---|
 | 00 | v0.2 / 04-12-2026 | Reviewed hướng dẫn/danh mục | Khiêm | Đã sửa GVHD, vai trò, danh mục/PPT và hướng dẫn chốt bản nộp; không thay phê duyệt hệ thống. |
-| 01 | v1.6 Draft / 04-12-2026 | Draft / bản Trí gửi đã review và sửa số liệu | Trí; Khiêm review/gộp | Đã che địa chỉ lab và bỏ Chờ Review1; 111 TC-ID, 80 nhãn PASS dev, không tính 2 dòng trống. Sửa scope lockout/P2/dev/lab; chưa security sign-off. |
-| 02 | v1.20 Draft / 04-12-2026 | Draft / đã có review nguồn IA | Khiêm + IA/SE | Chốt nguồn, người review và phiên bản bản nộp; các điều kiện nghiệm thu/ngoại lệ vẫn theo 07. |
+| 01 | v1.7 Draft / 04-12-2026 | Draft / §9 đã đối chiếu bản sửa PR106 | Trí; Khiêm review/gộp | 111 TC-ID: 43 lab HTTP, 17 chỉ HTTP lab còn audit/DB/FE giữ dev, 20 dev, 31 baseline. Chưa full regression, P2 E2E hoặc sign-off. |
+| 02 | v1.21 Draft / 04-12-2026 | Draft / cập nhật quyết định CSP có phạm vi | Khiêm + IA/SE | BUG009 Fixed trên lab theo PR102/104. BUG012 đã chạy HTTP, còn chờ audit; giữ High/Open và các giới hạn khác. |
 | 03 | v2.7 Draft / 04-12-2026 | Draft / bản Trí gửi đã review | Trí + SE/IA; Khiêm gộp | Đã bỏ hai dòng mẫu §1/§2, cập nhật footer; giữ toàn bộ nội dung IA và giới hạn kiểm chứng hiện hành. |
-| 04 | v2.16 Draft / 04-12-2026 | Draft / bản gộp đã review nguồn | Khánh + SE/IA; Khiêm gộp | Đã đối chiếu số ca với §5. Ba ca 05.04/05.06/13.03 mới cập nhật PASS dev, chờ đối chiếu ảnh retest; chưa có full regression lab mới. |
-| 05 | v0.8 Draft / 04-12-2026 | Draft / §6 Hoà đã bổ sung và review | Hoà §6; các mục khác theo chủ sở hữu | §6 đã gộp lịch sử PR74 và bản B PR91/92/93; giữ No-Go/NOT RUN, PARTIAL/Open. Các mục triển khai/TLS/backup/troubleshooting khác vẫn cần đối chiếu bản B theo phần chủ sở hữu gửi. |
+| 04 | v2.17 Draft / 04-12-2026 | Draft / gộp Trí và ảnh Cường | Khánh + Trí/Cường; Khiêm gộp | Đã đối chiếu 5 ảnh dev PR100 và bản sửa PR106 4944e6e. Nhãn 43/17/20/31 khớp 111 TC-ID. Sáu ca cần đối chiếu giữ dev. CSP Fixed có phạm vi; audit BUG012 còn chờ. |
+| 05 | v0.9 Draft / 04-12-2026 | Draft / §6 Hoà và §7 Cường đã gộp | Hoà §6; Cường §7; các mục khác theo owner | Giữ §6 từ PR99. §7 thêm phạm vi bản B, reset-password, WAF-10, Access Matrix v1.5. Không thực hiện fallback DetectionOnly; các mục khác tiếp tục đối chiếu theo owner. |
 | 06 | v0.6 Draft / 04-12-2026 | Draft / gộp và review qua PR94 | Trí/Khánh/Hoà; Khiêm gộp | SEC-DEMO-01 tập dượt có kết quả scoped; SEC-DEMO-02 NOT RUN/No-Go. Chốt review bản nộp và trạng thái theo nguồn mới nếu có. |
-| 07 | v0.10 Draft / 04-12-2026 | Draft / gộp và review qua PR94 | Trí + Khiêm; nhóm cung cấp nguồn | Nêu đủ hạn chế. BUG012 High/Open vẫn chặn security sign-off; chưa có chữ ký nghiệm thu/GVHD. |
+| 07 | v0.11 Draft / 04-12-2026 | Draft / số liệu và quyết định 04/12 đã cập nhật | Trí + Khiêm; nhóm cung cấp nguồn | Chức năng 43/17/20/31. BUG009 Fixed trên lab; 11 bug đã đóng/triển khai theo phạm vi, BUG012 High/Open. ZAP chưa chạy lại; chưa security sign-off. |
 | 08 | v2.11 Draft / 04-12-2026 | Draft / gộp và review qua PR94 | Khiêm + các thành viên | Giữ tiến độ theo Sheet:74/88Done tại PR94; owner cập nhật task/evidence mới trước chốt nộp. |
 | 09 | v0.3 Draft / 02-12-2026 | Tham khảo, không yêu cầu PPT | Nhóm | Giữ outline/lịch sử; không coi thiếu PPT là điều kiện chặn. |
 
@@ -39,3 +39,14 @@ Access Matrix v1.5 – 04/12/2026: bổ sung đối chiếu bản B, không đ�
 Bảng 04 §2 có 111 mã TC-HD duy nhất trong 113 dòng dữ liệu, gồm 2 dòng trống. Sau cập nhật của chủ sở hữu trên 04 Drive ngày 04/12, nhãn ghi 80 PASS trên dev và 31 PASS không có hậu tố môi trường. Ba ca 05.04, 05.06 và 13.03 mới được cập nhật PASS dev, chờ người tổng hợp đối chiếu ảnh retest. Không mặc định nhãn PASS là full regression lab.
 
 Đã review bản 01 v1.6 và 03 v2.7 của Trí, sửa số đếm và các câu về phạm vi kiểm thử trước khi gộp. Bộ 165/165 là kiểm thử backend trên dev riêng (PR #81). lab-check chỉ kiểm đăng nhập, không kiểm lockout. P2 có evidence dev/v0.5 UI, chưa đủ căn cứ ghi E2E trên final. Xem [biên nhận review](../evidence/T7-01/REVIEW_TRI_01_03_20261204.md).
+
+
+## Bổ sung chiều 04/12 sau PR100/102/104/105/106
+
+Đã đối chiếu ảnh Cường và bản sửa của Trí. 06 §2/§5 và 07 §3 Cường gửi đã có trên main; nội dung khớp Drive, 32 media của 06 trùng checksum nên giữ nguyên. PR106 đã sửa và được merge với số liệu 43/17/20/31. Hai báo cáo lab là nguồn chủ sở hữu; reviewer chưa mở raw Newman JSON, HTTP hoặc audit VM.
+
+CSP BUG009 Fixed trong phạm vi lab sau PR102/104. Lab vẫn HEAD/app 0996a92, file nginx-waf.conf modified có hash khớp file tại 820cdb2; không ghi lab đã checkout 820cdb2. Chưa chạy lại ZAP10055. Audit-test BUG012 có 401 ×3 phía trình duyệt, còn chờ Hoà đối chiếu theo tài khoản/giờ, chưa đóng bug. Ba sự kiện AUTHZ_DENIED theo tóm tắt server; chỉ 1/3 có ID client đối chứng.
+
+PR105 ghi giới hạn retention; mốc 29/11 09:50 không chứng minh mất log 03/12. PR103 đã review package 14/14, fixture 6/6 và 12/12 ID giữa trích transaction/CSV; vẫn Draft. Chưa có cấu hình candidate, kiểm cú pháp, thực thi hoặc regression. FP-2/OBS-1 Open; SEC02/04 PARTIAL, R-01 OPEN; SEC-DEMO-02 No-Go/NOT RUN. Không đổi trạng thái Done của task từ việc gộp hồ sơ.
+
+Chi tiết: [biên nhận review chiều 04/12](../evidence/T7-01/REVIEW_FINAL_AFTERNOON_20261204.md).

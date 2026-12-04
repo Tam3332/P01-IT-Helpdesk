@@ -18,3 +18,5 @@ Access Matrix v1.5 đã review/merge qua PR95 (9ced5e9), không đổi quyền. 
 Đã nhận và review 01 v1.6 và 03 v2.7 Draft từ Trí ngày 04/12. Đã sửa tổng kết 04 v2.16 theo 111 TC-ID và 80 nhãn PASS dev. Xem 04 §5 và bảng chốt hồ sơ để phân biệt kết quả dev, lab và giới hạn nghiệm thu.
 
 05 v0.8 Draft ngày 04/12: đã gộp §6 Logs/Monitoring Hoà gửi trên Drive, tách evidence lịch sử PR74 với bản B 0996a92 (PR91/92/93). SEC-DEMO-02 vẫn NOT RUN/No-Go; các mục khác trong 05 không được xác nhận lại runtime từ lần gộp này.
+
+Bản gộp chiều 04/12: 01 v1.7, 02 v1.21, 04 v2.17, 05 v0.9, 07 v0.11 Draft. Đã gộp bản sửa Trí PR106, ảnh Cường PR100 và quyết định CSP PR104. Số ca là 43/17/20/31, không phải 75 ca đều PASS hoặc 111 ca lab. BUG009 Fixed trong phạm vi lab; BUG012 đã chạy HTTP nhưng audit còn chờ. Xem [bảng trạng thái](FINAL_REVIEW_STATUS_20261204.md) và [biên nhận review](../evidence/T7-01/REVIEW_FINAL_AFTERNOON_20261204.md).
