@@ -6,7 +6,7 @@ import sys, os, json, time, subprocess, io, tarfile, csv, re
 a=sys.argv[1:]; mode=os.environ.get('MODE','ok')
 st='/tmp/fakebin/st2'; os.makedirs(st, exist_ok=True)
 def P(s): sys.stdout.write(s+'\n')
-def load(): 
+def load():
     try: return json.load(open(st+'/db.json'))
     except: return {'c':{}, 'n':{}}
 def save(db): json.dump(db, open(st+'/db.json','w'))
