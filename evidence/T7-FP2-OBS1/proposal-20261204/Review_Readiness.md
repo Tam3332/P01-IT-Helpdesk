@@ -16,7 +16,7 @@ Reference: REVIEW_ISOLATED_20261204.md
 
 ## Remaining approval gates
 
-- Concrete candidate configuration diff and hash.
+- Revised candidate configuration diff and hash after regex review.
 - Candidate syntax and execution validation.
 - Review of residual SQL injection inspection risk.
 - Approved before/after security regression.
@@ -30,8 +30,8 @@ This package is not deployment authorization.
 FP-2 and OBS-1 remain OPEN.
 SEC-TC-HD-02/04 remain PARTIAL.
 R-01 remains OPEN.
-BUG-HD-012 remains High/Open.
-Audit-test remains NOT RUN.
+BUG-HD-012: Closed within lab evidence scope (PR109).
+Audit-test performed; closure is scoped, not security sign-off.
 
 All 13 post-change acceptance cases remain NOT RUN.
 No security sign-off or risk acceptance is granted.
@@ -43,7 +43,7 @@ No security sign-off or risk acceptance is granted.
 - Original override template checksum verified.
 - Supported ticket identifier forms confirmed.
 - Local rule ID uniqueness remains unverified.
-- Concrete configuration diff remains pending.
+- Historical status: configuration diff was pending at this stage.
 - Candidate syntax and execution remain NOT RUN.
 - No active gateway or Compose changes.
 
@@ -72,3 +72,17 @@ No security sign-off or risk acceptance is granted.
 - Candidate approval: PENDING.
 - Deployment: NOT PERFORMED.
 - FP-2 and OBS-1 remain OPEN.
+
+## Reviewer feedback - 2026-12-04
+
+- Commit 841f2e8 reviewed by Khiem.
+- Original candidate checksum 16/16 and diff/hash verified.
+- Ticket identifier regex requires revision.
+- Previous syntax PASS applies only to the original candidate hash.
+- Revised candidate syntax and behavioral regression: NOT RUN.
+- BUG-HD-012: Closed scoped per PR109.
+- SEC-TC-HD-02/04 remain PARTIAL; R-01 remains OPEN.
+- PR103 remains Draft.
+- FP-2 and OBS-1 remain OPEN.
+- Preserve WAF On, PL1 and thresholds 5/4.
+- No shared lab deployment authorized.
