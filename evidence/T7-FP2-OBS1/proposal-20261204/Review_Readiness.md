@@ -1,0 +1,37 @@
+# FP-2 Review Readiness
+
+Status: DRAFT - REVIEW REQUIRED
+
+Reference: REVIEW_ISOLATED_20261204.md
+
+## Supplied evidence
+
+- Exact synthetic fixtures D01-D06.
+- Fixture checksum verification: 6/6.
+- Native transaction correlation: 12/12.
+- Redacted native transaction excerpts.
+- Pinned image and retained configuration manifest.
+- Current gateway policy and baseline include order.
+- Proposed remediation scope and negative control plan.
+
+## Remaining approval gates
+
+- Concrete candidate configuration diff and hash.
+- Candidate syntax and execution validation.
+- Review of residual SQL injection inspection risk.
+- Approved before/after security regression.
+- Independent post-deployment acceptance.
+
+Historical full effective configuration and access
+log evidence remain unavailable.
+
+This package is not deployment authorization.
+
+FP-2 and OBS-1 remain OPEN.
+SEC-TC-HD-02/04 remain PARTIAL.
+R-01 remains OPEN.
+BUG-HD-012 remains High/Open.
+Audit-test remains NOT RUN.
+
+All 13 post-change acceptance cases remain NOT RUN.
+No security sign-off or risk acceptance is granted.
