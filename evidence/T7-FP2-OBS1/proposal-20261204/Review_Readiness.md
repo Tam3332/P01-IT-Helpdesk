@@ -60,3 +60,15 @@ No security sign-off or risk acceptance is granted.
 - Residual security risk: pending Khiem review.
 - Status: NOT APPROVED - NOT IMPLEMENTED.
 - FP-2 and OBS-1 remain OPEN.
+
+## Syntax validation completed - 2026-12-04
+
+- Isolated syntax validation: PASS.
+- Corrected negative controls: 2/2 rejected.
+- Candidate rule loading confirmed.
+- Evidence: syntax-validation/RESULT.md.
+- Security regression: NOT RUN.
+- Residual risk review: PENDING.
+- Candidate approval: PENDING.
+- Deployment: NOT PERFORMED.
+- FP-2 and OBS-1 remain OPEN.

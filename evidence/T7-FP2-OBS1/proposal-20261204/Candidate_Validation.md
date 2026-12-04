@@ -45,3 +45,16 @@ Chinh deploys only after approval.
 Khanh independently retests the approved deployment.
 
 FP-2 and OBS-1 remain OPEN.
+
+## Syntax validation update - 2026-12-04
+
+- Attempt 1: INCONCLUSIVE.
+- Attempt 2: PASS (4/4 expected outcomes).
+- Baseline: 856 local rules, nginx -t exit 0.
+- Candidate: 857 local rules, nginx -t exit 0.
+- Invalid directive: rejected during startup.
+- Duplicate ID 10001: rejected during startup.
+- Candidate SHA256 matches the proposed config.
+- Evidence: syntax-validation/RESULT.md.
+- Transaction-level behavior: NOT VERIFIED.
+- All behavioral regression cases remain NOT RUN.

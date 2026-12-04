@@ -162,3 +162,16 @@ Candidate and patch:
 Syntax validation: NOT RUN
 Security regression: NOT RUN
 Shared lab configuration: unchanged by this work
+
+=== Syntax validation update ===
+Date: 2026-12-04
+Attempt 1: INCONCLUSIVE
+Attempt 2: PASS
+Baseline local rules: 856
+Candidate local rules: 857
+Invalid directive rejected: YES
+Duplicate ID 10001 rejected: YES
+Original attempt 2 output checksums: 10/10 OK
+Evidence: syntax-validation/RESULT.md
+Security regression: NOT RUN
+Shared lab deployment: NOT PERFORMED

@@ -1,0 +1,6 @@
+/home/nhi/p01-private/fp2-syntax-20261204T113214Z/baseline.txt-running exit=0
+/home/nhi/p01-private/fp2-syntax-20261204T113214Z/baseline.txt:nginx_t_exit=0
+/home/nhi/p01-private/fp2-syntax-20261204T113214Z/candidate.txt-running exit=0
+/home/nhi/p01-private/fp2-syntax-20261204T113214Z/candidate.txt:nginx_t_exit=0
+/home/nhi/p01-private/fp2-syntax-20261204T113214Z/broken.txt-running exit=0
+/home/nhi/p01-private/fp2-syntax-20261204T113214Z/broken.txt:nginx_t_exit=0
