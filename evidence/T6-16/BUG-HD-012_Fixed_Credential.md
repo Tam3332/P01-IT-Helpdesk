@@ -1,6 +1,6 @@
 # BUG-HD-012 Credential cố định
 
-**High · Open · không Accepted · cập nhật 28/11/2026.** Nguyễn Trọng Khiêm (IA Lead) duyệt mức High dựa trên evidence rc1 của Khánh; chưa gán điểm CVSS. AFTER final còn NOT RUN.
+**High (lịch sử) · Closed scoped lab · cập nhật 04/12/2026 sau review PR109.** Khiêm chốt trong phạm vi nguồn Khánh/Hoà/Chính; chưa security sign-off. Các phần 26–28/11 bên dưới được giữ làm lịch sử.
 
 ## Evidence và điều kiện
 
@@ -31,3 +31,15 @@ Nguồn và checklist đầy đủ: [quyết định IA 28/11](../T6-01/REVIEW_D
 ## Lịch sử
 
 26/11: source xác nhận fallback, frontend và ví dụ seed; chưa có HTTP/VM evidence, mức Medium đề xuất. 27/11: Khánh bổ sung BEFORE thực tế. 28/11: cập nhật High/Open; merge BE/FE không thay kết quả AFTER. Thay lab-check chỉ giảm lộ credential trong công cụ, không tự sửa password đang dùng.
+
+## Quyết định sau review PR109 ngày 04/12/2026
+
+**BUG-HD-012: Closed trong phạm vi evidence lab; mức độ lịch sử High.** Closed trong phạm vi evidence lab ngày 04/12 theo review PR109. Khánh kiểm mật khẩu cố định cũ: HTTP 401 ×3; Hoà/Chính báo bản trích có 3 LOGIN_FAILED, không LOGIN_SUCCESS và WAF unique_id khớp application correlation_id 3/3 trong 08:44–08:48 UTC. Không có X-Request-Id trình duyệt; reviewer chưa nhận/mở gói tar.gz hoặc JSONL gốc độc lập. Theo kiểm kê Hoà/Chính: id 1–7 đã rotation dựa trên DB, chưa có Audit Event rotation tương ứng; id 8/9 đã xoá, id 10 tạo sau final. Audit lịch sử chỉ từ 26/11; baseline 08:54:23Z là snapshot sau test. Không mở rộng thành security sign-off, persistence hoặc toàn bộ lịch sử tài khoản.
+
+PR109; evidence/T7-02/bug012_audit_test_20261204/README.md và requests_20261204.txt; evidence/T6-02/retest_list.md. Hoà báo đã kiểm SHA256 gói và checksum 3/3 file; Khiêm review bản tóm tắt, không tự nhận đã kiểm checksum gói gốc.
+
+Giữ SEC02/04 PARTIAL, R-01 OPEN, retention 30 ngày/rotation NOT VERIFIED, FP-2/OBS-1 Open và SEC-DEMO-02 NOT RUN/No-Go; chưa security sign-off toàn bộ.
+
+Quyết định này thay trạng thái High/Open trước đó của đúng BUG012 trong phạm vi đã nêu. Không biến 3 giao dịch audit thành 3 ca chức năng hoặc thêm vào 106 assertions lịch sử. Kết quả IDOR AUTHZ_DENIED/R2 của SEC-DEMO-01 vẫn là nguồn riêng, không nhập với LOGIN_FAILED của ca này. Không đổi số liệu chức năng 43/17/20/31 hoặc trạng thái Done của task.
+
+Nguồn quyết định: [PR109](https://github.com/Tam3332/P01-IT-Helpdesk/pull/109), [evidence audit-test](../T7-02/bug012_audit_test_20261204/README.md). Các đoạn High/Open/NOT RUN có ngày trước đây là lịch sử, đọc cùng quyết định mới này.

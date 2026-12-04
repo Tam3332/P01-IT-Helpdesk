@@ -1,5 +1,7 @@
 # T7-01 Final Report và điều kiện nghiệm thu
 
+**Cập nhật 04/12 sau review PR109:** BUG012 đã Closed trong phạm vi lab, không còn là blocker audit-test trong đúng phạm vi đó. Các ghi chú High/Open bên dưới là lịch sử; SEC02/04 PARTIAL, R-01 OPEN và điều kiện sign-off khác giữ nguyên. Xem [quyết định mới](REVIEW_BUG012_PR109_20261204.md).
+
 Nguyễn Trọng Khiêm tổng hợp bản hiện hành ngày 04/12/2026. T7-01 **In progress**. Hồ sơ đã gộp phần SE của Trí, kiểm thử tập dượt của Khánh và phần Audit/Monitoring tuần 1–7 của Hoà. Chưa có xác nhận nghiệm thu toàn bộ hoặc chữ ký GVHD.
 
 ## Hồ sơ hiện hành

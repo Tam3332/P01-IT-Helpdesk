@@ -1,6 +1,6 @@
 # BUG-HD-012 – ca audit-test (mật khẩu cố định cũ) – 04/12/2026 (T7-02, Khánh SE193903)
 
-Điều kiện đóng BUG-HD-012 còn thiếu (`evidence/T6-02/retest_list.md` dòng 112, `evidence/T6-16/Defect_Log.md`): tài khoản thứ 7 `audit-test` (Chính đổi mật khẩu 28/11) chưa được kiểm mật khẩu cũ → NOT RUN.
+Điều kiện lịch sử còn thiếu trước lượt 04/12 là kiểm mật khẩu cũ của tài khoản thứ 7 `audit-test` (Chính đổi mật khẩu 28/11). PR109 bổ sung kết quả PASS bên dưới; Khiêm review và chốt Closed trong phạm vi evidence lab ngày 04/12. Giới hạn nguồn vẫn giữ nguyên.
 
 ## Môi trường
 - Lab nhóm, WAF On. Backend/frontend bản B `0996a92`; gateway sau PR #102 (`820cdb2`, deploy 14:52).
@@ -49,3 +49,9 @@ File: `lab-baseline-20261204T085423Z.txt` (Chính gửi 04/12, nguyên văn). Ca
 - Gateway image `sha256:c95914e1…` là image OWASP ModSecurity CRS đã ghim trong `docker-compose.yml`, không đổi; thay đổi CSP nằm ở file cấu hình mount vào container. Gateway running/healthy.
 - Ghi nhận: lab áp PR #102 bằng cách sửa file trong worktree trên nền HEAD `0996a92`, chưa checkout `820cdb2`; nội dung cấu hình CSP vẫn đúng bản đã merge.
 - **Xác nhận của Chính (04/12 17:25):** từ 07:34 đến 08:54 UTC ngày 04/12 không deploy hoặc restart lab. Vì vậy baseline 08:54:23Z đại diện được cho bản lab lúc retest: Git HEAD `0996a92` + `nginx/nginx-waf.conf` trùng byte với main `820cdb2` (PR #102). Đây là xác nhận của người triển khai, không phải build attestation độc lập.
+
+## Quyết định review PR109
+
+Closed trong phạm vi evidence lab ngày 04/12 theo review PR109. Khánh kiểm mật khẩu cố định cũ: HTTP 401 ×3; Hoà/Chính báo bản trích có 3 LOGIN_FAILED, không LOGIN_SUCCESS và WAF unique_id khớp application correlation_id 3/3 trong 08:44–08:48 UTC. Không có X-Request-Id trình duyệt; reviewer chưa nhận/mở gói tar.gz hoặc JSONL gốc độc lập. Theo kiểm kê Hoà/Chính: id 1–7 đã rotation dựa trên DB, chưa có Audit Event rotation tương ứng; id 8/9 đã xoá, id 10 tạo sau final. Audit lịch sử chỉ từ 26/11; baseline 08:54:23Z là snapshot sau test. Không mở rộng thành security sign-off, persistence hoặc toàn bộ lịch sử tài khoản.
+
+Giữ SEC02/04 PARTIAL, R-01 OPEN, retention 30 ngày/rotation NOT VERIFIED, FP-2/OBS-1 Open và SEC-DEMO-02 NOT RUN/No-Go; chưa security sign-off toàn bộ.
