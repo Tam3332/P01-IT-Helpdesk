@@ -52,6 +52,11 @@ File: `lab-baseline-20261204T085423Z.txt` (Chính gửi 04/12, nguyên văn). Ca
 
 ## Quyết định review PR109
 
-Closed trong phạm vi evidence lab ngày 04/12 theo review PR109. Khánh kiểm mật khẩu cố định cũ: HTTP 401 ×3; Hoà/Chính báo bản trích có 3 LOGIN_FAILED, không LOGIN_SUCCESS và WAF unique_id khớp application correlation_id 3/3 trong 08:44–08:48 UTC. Không có X-Request-Id trình duyệt; reviewer chưa nhận/mở gói tar.gz hoặc JSONL gốc độc lập. Theo kiểm kê Hoà/Chính: id 1–7 đã rotation dựa trên DB, chưa có Audit Event rotation tương ứng; id 8/9 đã xoá, id 10 tạo sau final. Audit lịch sử chỉ từ 26/11; baseline 08:54:23Z là snapshot sau test. Không mở rộng thành security sign-off, persistence hoặc toàn bộ lịch sử tài khoản.
+Closed trong phạm vi evidence lab ngày 04/12 theo review PR109. Khánh kiểm mật khẩu cố định cũ: HTTP 401 ×3; Hoà/Chính báo bản trích có 3 LOGIN_FAILED, không LOGIN_SUCCESS và WAF unique_id khớp application correlation_id 3/3 trong 08:44–08:48 UTC. Không có X-Request-Id trình duyệt; reviewer đã kiểm CSV trong gói: checksum 3/3 và WAF↔app MATCH 3/3; chưa mở JSONL gốc. Theo kiểm kê Hoà/Chính: id 1–7 đã rotation dựa trên DB, chưa có Audit Event rotation tương ứng; id 8/9 đã xoá, id 10 tạo sau final. Audit lịch sử chỉ từ 26/11; baseline 08:54:23Z là snapshot sau test. Không mở rộng thành security sign-off, persistence hoặc toàn bộ lịch sử tài khoản.
 
 Giữ SEC02/04 PARTIAL, R-01 OPEN, retention 30 ngày/rotation NOT VERIFIED, FP-2/OBS-1 Open và SEC-DEMO-02 NOT RUN/No-Go; chưa security sign-off toàn bộ.
+
+
+## Kiểm trực tiếp gói CSV ngày 04/12
+
+Khiêm đã mở gói nhận sau PR109: checksum nội bộ 3/3 khớp; application CSV có 3 LOGIN_FAILED/FAILURE/401, 0 LOGIN_SUCCESS trong bản trích; WAF CSV có31 dòng (28×200,3×401). Đối chiếu đầy đủ ID/method/URI/status khớp3/3, không phải ID trình duyệt. Gói chỉ có hai CSV và README/SHA256SUMS, không có JSONL gốc hoặc DB snapshot. Giữ Closed scoped lab và các giới hạn khác. Xem [biên nhận kiểm gói](REVIEW_CSV_PACKAGE_20261204.md).
