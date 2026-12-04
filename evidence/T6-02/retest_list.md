@@ -110,7 +110,7 @@ Ghi chú: các BUG còn lại trong 04 §4 (001, 002, 004, 005, 007) đã Closed
 | 012.7 Admin tự reset chính mình | 403 | 403 | PASS |
 | 012.3 chunk tĩnh chứa chuỗi cũ (34 file quét) | 0 | 0 | PASS |
 | 012.8 chunk cũ `/assets/UsersPage-m1T3_b_N.js` | 404 | 404 | PASS |
-| `audit-test` (tài khoản thứ 7 Chính đã đổi mật khẩu) | 401 | NOT RUN – Khánh không có mật khẩu cũ | Nhờ Hoà kiểm |
+| `audit-test` (tài khoản thứ 7 Chính đã đổi mật khẩu) | 401 | 401 ×3 (04/12 15:45:23–15:46:03, lab 0996a92 + gateway 820cdb2; mật khẩu cố định cũ trước PR #57); audit 3 LOGIN_FAILED, không LOGIN_SUCCESS, WAF↔app MATCH 3/3 (Hoà kiểm). Lần đầu 28/11: NOT RUN (Khánh không có mật khẩu cũ) | PASS – `evidence/T7-02/bug012_audit_test_20261204/` |
 
 ### SEC-TC trên final (22:31–22:35, WAF detection)
 | SEC-TC | Kết quả | Log trong repo |
