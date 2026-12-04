@@ -61,13 +61,13 @@ Nguồn: Chính tra audit trên lab ngày 04/12 cho ticket HD-2026-0008 (chỉ �
 | 12:59:23 (05:59:23Z) | như trên | `724bdd1deed0e91c621c883925308cd5` | Lần mở lại để chụp status 404; Network không lưu ID |
 
 Nhận xét:
-- 3 sự kiện có 3 `correlation_id` khác nhau, nên là 3 request riêng, không phải 1 request bị ghi hai lần. Hai dòng lúc 12:57 cách nhau 14 giây, khớp việc Khánh mở trang rồi tải lại.
+- Tóm tắt phía server báo 3 sự kiện với 3 `correlation_id` khác nhau, phù hợp 3 giao dịch. Hai dòng lúc12:57 cách nhau14 giây, phù hợp lời thuật thao tác mở rồi tải lại. Reviewer chưa mở JSONL gốc; chỉ1/3 có ID trình duyệt đối chứng, không nâng thành3/3 HTTP/audit correlation đã kiểm độc lập.
 - Theo code main (`TicketService.getTicketDetail`, chỉ được gọi từ `GET /api/v1/tickets/{id}`), mỗi request ghi đúng 1 dòng VIEW_TICKET. Lab chạy bản build production nên không có hiện tượng React StrictMode gọi API 2 lần như trên dev.
 - Sự kiện thứ 3 lúc 05:59:23Z trùng `detected_at` của alert R2 (§3): R2 bật đúng khi đạt sự kiện thứ 3 trong cửa sổ 5 phút.
 
 Giới hạn bổ sung:
 - Correlation với request ID phía trình duyệt vẫn chỉ 1/3 (12:57:55). Hai `correlation_id` còn lại lấy từ audit, chưa có log trình duyệt đối chứng.
-- Access log Nginx gateway ngày 03/12 không còn: log trên VM chỉ lưu tới 29/11 09:50 (Chính báo 04/12), nên không đối chiếu được với request ID của gateway. Đây là điểm liên quan lưu giữ log (SEC-TC-HD-04/R-01), thuộc phạm vi Hoà/Nhi, không đổi trạng thái PARTIAL/OPEN hiện có.
+- Chưa có access log gateway03/12 trong gói đối chiếu. Chính báo mốc log29/11 lúc09:50; mốc này không chứng minh ngày03/12 đã mất log hoặc log chỉ kết thúc ở29/11. Retention30 ngày, rotation và archive coverage chưa xác minh (PR105); giữ SEC-TC-HD-04 PARTIAL/R-01 OPEN.
 
 ## Giới hạn review ngày03/12
 

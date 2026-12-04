@@ -41,5 +41,5 @@ Nguồn: Chính tra audit trên lab ngày 04/12 (chỉ đọc, đã che IP), g�
   12:57:41 (2026-12-03T05:57:41Z) | AUTHZ_DENIED | VIEW_TICKET | HTTP 404 | actor 1 (Employee) | correlation_id 3e5ebecf62b0fab1a16fe46917042394
   12:57:55 (2026-12-03T05:57:55Z) | AUTHZ_DENIED | VIEW_TICKET | HTTP 404 | actor 1 (Employee) | correlation_id b9dd0a8b9fb3e3683b91e3f86268fd46  (khớp X-Request-Id Khánh chụp)
   12:59:23 (2026-12-03T05:59:23Z) | AUTHZ_DENIED | VIEW_TICKET | HTTP 404 | actor 1 (Employee) | correlation_id 724bdd1deed0e91c621c883925308cd5
-Nhận xét: 3 correlation_id khác nhau = 3 request riêng (2 dòng 12:57 cách 14 giây do mở rồi tải lại trang). Sự kiện thứ 3 trùng detected_at của R2.
-Giới hạn: chỉ 1/3 có request ID phía trình duyệt để đối chứng. Access log Nginx gateway ngày 03/12 không còn (log trên VM chỉ tới 29/11 09:50), nên chưa đối chiếu được với request ID gateway.
+Nhận xét: bản tóm tắt phía server báo3 correlation_id riêng, phù hợp3 giao dịch; chưa mở JSONL gốc. Hai dòng12:57 cách14 giây phù hợp lời thuật mở rồi tải lại. Sự kiện thứ3 trùng detected_at của R2; không suy thành3/3 đối chứng trình duyệt.
+Giới hạn: chỉ1/3 có request ID trình duyệt đối chứng. Gói chưa có access log gateway03/12; mốc log29/11 09:50 được nhóm báo không chứng minh mất log03/12 hay thời điểm cuối coverage. Retention/rotation/archive vẫn chưa xác minh; xem PR105.
