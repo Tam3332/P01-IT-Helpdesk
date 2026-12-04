@@ -12,3 +12,11 @@ Các điểm đã hòa giải:
 - Không sao chép hướng dẫn tựchuyểnDetectionOnly từbảnriêng để thay policy hiện tại. Mọi thay đổi gatewaylab phải review/cửa sổ riêng; lượtgộpkhôngđổiruntime.
 
 Giữ nguyên nội dungChính§1/2/4,Hoà§6,Cường§7,metadata/footer/media/styles và các bảngngoàiscope. 05v0.9Draft trongngày,Excel/taskstates/sốca43/17/20/31 không đổi. SEC02/04PARTIAL,R01OPEN,retention30ngày/rotationNOTVERIFIED,SEC-DEMO02NOTRUN/No-Go và chưa securitysign-off.
+
+## Cập nhật tiếp khi PR103 vừa có gói mới
+
+Trong lúc review Doc05, PR103 được pushdf6560d04a7809533348db85afee08d09d228631. Các ghi nhận chưa có gói ở phần trên mô tả đúng phạm vi commit tài liệu d720524; trạng thái reviewer hiện hành được cập nhật theo gói PR103 này.
+
+Reviewer kiểm manifestchung50/50,executionchia sẻ12/12,script3/3,fixture6/6,9inputhashes khớp. CandidateSHA256dc63c6855d6240365714a91e9c1223604ef20a7d085e14e82019166748cf2b6f,patch tái tạo khớp; regexđãsửamã5/epoch,kiểm9mẫu tĩnh,không nhận chạy lại bộoperator16ca. Log syntaxrev2 hỗ trợ4/4; startupfailureRESOLVERS và script/log xácnhậnSTOPtrướcHTTP,0/70,candidate/behaviorNOTRUN. Cleanup2container/1network/0remaining theo log;chưa VMinspection độclập,privateoriginal vàclaim7/7chưađối chiếu.
+
+Review https://github.com/Tam3332/P01-IT-Helpdesk/pull/103#pullrequestreview-6193040688 giữ REQUEST_CHANGES: chờentrypoint/readiness ổn định,khắc phụcaliassharednetworkgiữbaselinecandidatecùnglúc,assertSerialvàtransactionbinding. Giữ35/70isolated;E07/URLmởscopeREVIEW;nodeploy/residualriskacceptance. Bản05vàDrive đãđổi các câu chờgói thành kếtquảreviewpublicpackagecógiớihạn,không thaykếtluậnFP2/OBS1OPEN.
