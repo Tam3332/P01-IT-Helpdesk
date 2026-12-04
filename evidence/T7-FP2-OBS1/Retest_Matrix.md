@@ -1,6 +1,13 @@
 # FP-2 / OBS-1 Retest Matrix
 
-All cases: NOT RUN
+All 13 post-change acceptance cases: NOT RUN.
+
+Isolated debug update 04/12 (Nhi report): D01/D02 return 403 with both
+numeric and DNS Host; D03–D06 return 201 with both Host types. Twelve
+CSV/JSON summary joins agree. Exact payloads, native transaction excerpts
+and runtime/config provenance are not supplied; no independent reproduction
+or application acceptance is claimed. All eight successful scores are null,
+not measured zero. See [review receipt](REVIEW_ISOLATED_20261204.md).
 
 Debug uses only the isolated mock upstream. Application
 acceptance requires an authorized Employee, an owned open

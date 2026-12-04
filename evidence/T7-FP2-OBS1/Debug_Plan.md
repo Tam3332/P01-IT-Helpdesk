@@ -1,6 +1,12 @@
 # Controlled FP-2 Debug Plan
 
-Status: REVIEWED FOR ISOLATED INVESTIGATION ONLY - NOT RUN
+Status: REVIEWED ISOLATED PLAN; 04/12 OWNER RUN SUMMARY RECEIVED; FIX/ACCEPTANCE NOT RUN
+
+Update 04/12: Nhi reports 12 isolated requests. The supplied summary was
+checked for file integrity and CSV/JSON agreement, not independently
+reproduced or verified against native transactions/configuration.
+See [review receipt](REVIEW_ISOLATED_20261204.md). The requirements below
+remain the reference for investigation provenance and any further debug.
 
 ## Historical evidence
 Date: 2026-11-29
