@@ -16,7 +16,7 @@ Nguyễn Trọng Khiêm · IA Lead. **Bản cập nhật theo review PR #70 ngà
 | BUG | Severity | Owner | Trạng thái đề xuất | AFTER và điều kiện còn lại |
 |---|---|---|---|---|
 | BUG-HD-008 | Low lịch sử | Trí/Cường; Khánh retest | Closed ngày 29/11 trong phạm vi evidence đã kiểm | Final701c00c,#66; a/b/c/g401,d200; e1 cũ10/10→401,e2 mới10/10→200; f chỉ unit, legacy có giới hạn |
-| BUG-HD-009 | Medium | Chính; Nhi; Khánh | Theo07§8: Accepted risk riêng lab B0996a92 từ03/12 đến23:59 06/12/2026 giờ Việt Nam; chưa Fixed | Hết hiệu lực khi đổiSHA/CSP/phạm vi hoặc mở ngoài lab; Chính xử lý, Nhi review, Khánh retest; không kéo dài ngoại lệ28/11 |
+| BUG-HD-009 | Medium | Chính; Nhi; Khánh; Khiêm chốt | Fixed scoped lab, 04/12/2026 | PR102/104/110: CSP style-src/font-src self, bỏ unsafe-inline và Google Fonts; retest thủ công có phạm vi, chưa chạy lại ZAP10055/toàn bộ UI. Ngoại lệ CSP cũ chấm dứt khi đổi cấu hình; không gia hạn FP-2/OBS-1. |
 | BUG-HD-010 | Medium | Cường/Chính; Nhi; Khánh | Closed ngày 29/11 trong phạm vi evidence đã kiểm | #64 self-host; ZAP90003 không còn cảnh báo trong5 lượt; Google CSP allowlist là backlog |
 | BUG-HD-011 | Low | Trí/Chính/Nhi; Khánh | Closed ngày 29/11 trong phạm vi evidence đã kiểm | #66; HSTS1 dòng ở200/401/404; ZAP10035 hết; chưa có403 trong bộ đối chiếu |
 | BUG-HD-012 | High (lịch sử) | Cường/Chính; Hoà; Khánh; Khiêm chốt | Closed scoped lab, 04/12/2026 | PR109: AFTER15/15 + audit-test401×3; WAF↔app MATCH3/3 theo Hoà/Chính; kiểm kê id1–7/id8–9/id10 có giới hạn nguồn. Không security sign-off. |
