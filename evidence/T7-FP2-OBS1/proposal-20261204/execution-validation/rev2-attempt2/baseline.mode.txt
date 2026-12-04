@@ -1,0 +1,10 @@
+SecAuditEngine On
+SecAuditLog /dev/stdout
+SecAuditLogFormat JSON
+SecAuditLogParts ABHZ
+SecAuditLogType Serial
+SecRuleEngine On
+tx.blocking_paranoia_level=1
+tx.detection_paranoia_level=1
+tx.inbound_anomaly_score_threshold=5
+tx.outbound_anomaly_score_threshold=4

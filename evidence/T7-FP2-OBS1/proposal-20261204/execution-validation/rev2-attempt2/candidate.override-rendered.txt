@@ -1,0 +1,9 @@
+# Use this file if you need to override specific parts that are not in environment variables
+
+# FP-2 (04/12/2026)
+# Candidate supplied by Khanh.
+# Status: NOT APPROVED - NOT IMPLEMENTED.
+# Preserve WAF On, PL1 and thresholds 5/4.
+
+SecRule REQUEST_METHOD "@streq POST" "id:10001,phase:1,pass,nolog,t:none,chain"
+    SecRule REQUEST_FILENAME "@rx ^/api/v1/tickets/(?:[0-9]{1,19}|HD-[0-9]{4}-[0-9]{4,13})/comments$" "t:none,ctl:ruleRemoveTargetById=942230;ARGS:json.commentText"

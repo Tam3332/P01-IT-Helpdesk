@@ -1,0 +1,8 @@
+/home/nhi/p01-private/fp2-syntax-20261204T114136Z/baseline.txt-running exit=0
+/home/nhi/p01-private/fp2-syntax-20261204T114136Z/baseline.txt:nginx_t_exit=0
+/home/nhi/p01-private/fp2-syntax-20261204T114136Z/candidate.txt-running exit=0
+/home/nhi/p01-private/fp2-syntax-20261204T114136Z/candidate.txt:nginx_t_exit=0
+/home/nhi/p01-private/fp2-syntax-20261204T114136Z/broken_directive.txt-exited exit=1
+/home/nhi/p01-private/fp2-syntax-20261204T114136Z/broken_directive.txt:nginx_t_exit=1
+/home/nhi/p01-private/fp2-syntax-20261204T114136Z/broken_dupid.txt-exited exit=1
+/home/nhi/p01-private/fp2-syntax-20261204T114136Z/broken_dupid.txt:nginx_t_exit=1

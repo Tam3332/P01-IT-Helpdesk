@@ -1,0 +1,51 @@
+== case=broken_dupid image=owasp/modsecurity-crs@sha256:c95914e1855c41791e6745c2a63864a218f99e04948b64d8b31cb7b29b1ba5b3 utc=2026-12-04T11:42:00Z
+== container state:
+exited exit=1
+== nginx -t:
+Error response from daemon: container d32ad4ad277fee46da0e3847101ad7af805ee755438e597286a6a6b2f97a5b1a is not running
+nginx_t_exit=1
+== rendered override:
+Error response from daemon: container d32ad4ad277fee46da0e3847101ad7af805ee755438e597286a6a6b2f97a5b1a is not running
+== include order in setup.conf:
+Error response from daemon: container d32ad4ad277fee46da0e3847101ad7af805ee755438e597286a6a6b2f97a5b1a is not running
+== container logs (tail):
+20-envsubst-on-templates.sh: Running envsubst on /etc/nginx/templates/conf.d/logging.conf.template to /etc/nginx/conf.d/logging.conf
+20-envsubst-on-templates.sh: Running envsubst on /etc/nginx/templates/nginx.conf.template to /etc/nginx/nginx.conf
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/90-copy-modsecurity-config.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/91-update-resolver.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/92-update-real_ip.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/93-update-proxy-ssl-config.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/94-activate-plugins.sh
+# # #
+Running CRS plugin activation
+- - -
+
+- - -
+Finished CRS plugin activation
+# # #
+
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/95-configure-rules.sh
+# # #
+Running CRS rule configuration
+- - -
+Detected CRS config file version: v4
+Configuring 900000 for PARANOIA with blocking_paranoia_level=1
+Configuring 900001 for PARANOIA with detection_paranoia_level=1
+Configuring 900000 for BLOCKING_PARANOIA with blocking_paranoia_level=1
+Configuring 900110 for ANOMALY_INBOUND with inbound_anomaly_score_threshold=5
+Configuring 900110 for ANOMALY_OUTBOUND with outbound_anomaly_score_threshold=4
+- - -
+Finished CRS rule configuration
+# # #
+
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/96-update-http3-config.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/97-update-ssl-client-verify-config.sh
+/docker-entrypoint.d/97-update-ssl-client-verify-config.sh: client certificate verification disabled
+/docker-entrypoint.sh: Ignoring /docker-entrypoint.d/configure-rules.v3.conf
+/docker-entrypoint.sh: Ignoring /docker-entrypoint.d/configure-rules.v4.conf
+/docker-entrypoint.sh: Configuration complete; ready for start up
+2026/12/04 11:41:56 [emerg] 1#1: "modsecurity_rules_file" directive Rule id: 10001 is duplicated
+ in /etc/nginx/conf.d/modsecurity.conf:2
+nginx: [emerg] "modsecurity_rules_file" directive Rule id: 10001 is duplicated
+ in /etc/nginx/conf.d/modsecurity.conf:2

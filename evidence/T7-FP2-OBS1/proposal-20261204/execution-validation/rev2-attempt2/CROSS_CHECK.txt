@@ -1,0 +1,25 @@
+Run ID: rev2-20261204T175323Z
+Harness: v6
+Environment: Isolated Kali VirtualBox VM
+
+Matrix cases: 35
+Result cases: 35
+Audit records: 70
+Matched transactions: 70
+Unique native WAF IDs: 70
+Unique X-Request-Ids: 70
+Verdicts: PASS=33, REVIEW=2
+Errors: 0
+CROSS_CHECK_RESULT=PASS
+
+Scope:
+Cross-check between RESULTS.csv, TEST_MATRIX.csv
+and audit-sanitized.json.
+
+Limitations:
+- Not an independent re-analysis of raw audit logs.
+- Sanitized audit targets are empty arrays.
+- HTTP 201/200 indicates mock upstream acceptance,
+  not real application acceptance.
+- U01 and U02 remain REVIEW.
+- No deployment or residual risk acceptance.

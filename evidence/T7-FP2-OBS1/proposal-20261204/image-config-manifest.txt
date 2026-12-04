@@ -1,0 +1,201 @@
+FP-2 isolated investigation - 2026-12-04
+Manifest collected at:
+2026-12-04T07:00:39+00:00
+
+=== Current local image metadata ===
+ImageID=sha256:c95914e1855c41791e6745c2a63864a218f99e04948b64d8b31cb7b29b1ba5b3 Tags=["owasp/modsecurity-crs@sha256:c95914e1855c41791e6745c2a63864a218f99e04948b64d8b31cb7b29b1ba5b3"] Digests=["owasp/modsecurity-crs@sha256:c95914e1855c41791e6745c2a63864a218f99e04948b64d8b31cb7b29b1ba5b3"] Created=2026-11-16T20:24:07.063585786Z
+ImageID=sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89 Tags=["python:3.12-alpine"] Digests=["python@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89"] Created=2026-11-05T19:31:20.843028611Z
+
+=== Retained configuration SHA256 ===
+b921c4143bda45d1a1126579a84ec59e57387255b8400d09bc3f01096b4c06de  compose.yaml
+a91cf2896bd1737eab6f88564ff9537bf99334fb23998ff15f5a31d05c07f9c4  compose.session1.yaml
+28c2967ff07ac3835c958a498de7c39f767bc04f01aa59c19d69aefbd8db5185  restore.yaml
+1958132d9c22c1052d1a2e364bb3c59b122e7a05265e33b5bf392bab307373f3  nginx-waf.baseline.conf
+bcb284e5598ec2860cf6ace579ddc77707f51d4f6e99de6368cadf04910a47e0  mock.py
+dd2ccbc8edc91e605a238e8e7af476b6f05b4956837a49e40a87f5bed28cafec  private/debug-modsecurity.conf
+5b25c5d33f82826f140a6f072a19e4bbbc356c959d7fef301c4a0e90f6e04e59  private/main-modsecurity.conf
+d2c8a1fb2df2d5d8630ba0c02c3100ea82bd87167dc6a07b2e3c6964089372c8  private/main-crs-setup.conf
+5e8dd2dab4517701be865f68467df491f54805d331cdff0dd3092a30f5022876  private/main-setup.conf
+
+=== Source evidence SHA256 ===
+b4c967f8efd5466dcbd639c9c755ca2e0e85f104aa21f780d29fc9ac82d0cbe3  private/audit-raw.jsonl
+3d3dc86418c9a1ac96bdf5f7f8891df430d63dd6aae4dc858c5863c706badd48  private/results.csv
+
+=== Evidence limitations ===
+Image metadata collected after the isolated run.
+Historical container image identity not independently verified.
+Hashes describe retained configuration files.
+Historical effective_config.txt is empty.
+Historical access log is empty.
+Full effective configuration and execution order remain unverified.
+Mock HTTP 201 is not application acceptance.
+No exclusion deployed to shared lab.
+
+=== Pinned image static inspection ===
+CRS version: OWASP_CRS/4.30.0
+Rule 942230 phase: 2
+Rule 942230 paranoia level: 1
+Rule 942230 severity: CRITICAL
+Rule category: SQL injection
+
+The documented /opt/modsecurity/rules/before-crs
+directory does not exist in the inspected image.
+
+Custom rule loading and effective execution order
+remain unverified.
+
+Static inspection used a temporary read-only
+container with no network and no lab data mounts.
+
+=== Retained config comparison ===
+The retained main and debug modsecurity.conf
+snapshots differ only in:
+- SecAuditEngine: RelevantOnly versus On.
+- SecAuditLogParts: AZ versus AHZ.
+
+=== Repository limitation ===
+Last locally available origin/main:
+026a25b3e4a711be1054d46e885e65da8b1d1b7a
+
+Git fetch failed because github.com could not
+be resolved. Remote freshness is not verified.
+
+=== Additional startup script inspection ===
+90-copy-modsecurity-config.sh copies:
+  /etc/nginx/modsecurity.d/*.conf
+to:
+  /etc/modsecurity.d/
+
+94-activate-plugins.sh manages CRS plugin includes.
+
+The uninitialized image does not contain
+/etc/modsecurity.d/setup.conf.
+
+Startup scripts were inspected but not executed.
+Effective execution order remains unverified.
+
+=== Repository and DNS update ===
+Git fetch succeeded after DNS recovery.
+Proposal branch: nhi/fp2-narrow-proposal-20261204
+Base: 026a25b3e4a711be1054d46e885e65da8b1d1b7a
+
+=== Template generation mechanism ===
+Source template:
+  /etc/nginx/templates/modsecurity.d/modsecurity-override.conf.template
+
+Startup script 20 generates configuration files.
+Startup script 90 copies them to /etc/modsecurity.d.
+
+Current gateway setup.conf include order:
+  Line 8: modsecurity.conf
+  Line 9: modsecurity-override.conf
+  Line 11: CRS setup
+  Line 16: CRS rules
+
+Current gateway policy observed:
+  SecRuleEngine On
+  SecAuditEngine RelevantOnly
+  SecAuditLogParts AZ
+
+Current include order is confirmed by read-only inspection.
+Candidate execution has not been tested.
+Historical effective configuration remains unavailable.
+
+=== Current gateway verification ===
+Gateway image ID matches the pinned image digest.
+Blocking paranoia: 1
+Detection paranoia: 1
+Inbound threshold: 5
+Outbound threshold: 4
+
+Current configuration SHA256:
+5e8dd2dab4517701be865f68467df491f54805d331cdff0dd3092a30f5022876  setup.conf
+5b25c5d33f82826f140a6f072a19e4bbbc356c959d7fef301c4a0e90f6e04e59  modsecurity.conf
+1063145a6a20922d17b7c75afee4938883d6d57f2b7584b33a085cf8291c3198  modsecurity-override.conf
+
+Current setup.conf and modsecurity.conf hashes
+match the retained main snapshots.
+
+This is current runtime evidence, not a reconstruction
+of the historical isolated effective configuration.
+
+=== Pinned image template verification ===
+1063145a6a20922d17b7c75afee4938883d6d57f2b7584b33a085cf8291c3198  modsecurity-override.conf.template
+284b0ab56e5f13cba6a804f73dd05646b6f0a6c1a342f69838eca220344d76e5  modsecurity.conf.template
+c84da809210e3be340262c741c8f0eb158da2d806c110087ba0814a0223f5870  setup.conf.template
+
+The default override template contains only a comment.
+Its SHA256 matches the current gateway override file.
+
+The override is included before CRS rules.
+Template generation and configuration copy mechanisms
+were confirmed by static inspection.
+
+Candidate configuration execution remains NOT RUN.
+
+=== Candidate preflight inspection ===
+Date: 2026-12-04
+
+Provisional local rule ID: 10001.
+Static search in /etc/nginx/templates and
+/opt/owasp-crs returned GREP_EXIT=1.
+
+No matching ID was found in the searched paths.
+Full effective configuration uniqueness remains
+subject to candidate validation.
+
+The setup.conf.template confirms that
+modsecurity-override.conf is included before CRS.
+
+Candidate syntax and execution remain NOT RUN.
+No shared lab configuration was modified.
+
+=== Candidate config and diff ===
+Date: 2026-12-04
+Candidate author: Khanh
+Status: NOT APPROVED - NOT IMPLEMENTED
+Baseline template:
+1063145a6a20922d17b7c75afee4938883d6d57f2b7584b33a085cf8291c3198  /tmp/fp2-override-original.conf
+Candidate and patch:
+0b55be1c6e043be5dc07c95d69ef441d4b54acc95ad3b4894173c90217950d94  evidence/T7-FP2-OBS1/proposal-20261204/modsecurity-override.conf.template.example
+8b7201540ed152b39cf320675ac825223d14b5e4ee939e3d6aa6fa771588252e  evidence/T7-FP2-OBS1/proposal-20261204/candidate-config.patch
+Syntax validation: NOT RUN
+Security regression: NOT RUN
+Shared lab configuration: unchanged by this work
+
+=== Syntax validation update ===
+Date: 2026-12-04
+Attempt 1: INCONCLUSIVE
+Attempt 2: PASS
+Baseline local rules: 856
+Candidate local rules: 857
+Invalid directive rejected: YES
+Duplicate ID 10001 rejected: YES
+Original attempt 2 output checksums: 10/10 OK
+Evidence: syntax-validation/RESULT.md
+Security regression: NOT RUN
+Shared lab deployment: NOT PERFORMED
+
+=== Candidate rev2 update - 2026-12-04 ===
+
+Previous candidate hashes refer to rev1.
+Original files retained under candidate-rev1/.
+
+Current candidate rev2 SHA256:
+dc63c6855d6240365714a91e9c1223604ef20a7d085e14e82019166748cf2b6f  modsecurity-override.conf.template.example
+008922a7a1aa0da087e6889180db35d613aa72c22812d2737d63773f57511d37  candidate-config.patch
+
+Offline regex validation: PASS 16/16.
+Isolated syntax validation: PASS 4/4.
+Evidence: syntax-validation/rev2/RESULT.md.
+
+Execution script v3: STOP.
+Run: 20261204T155437Z.
+Baseline nginx -t exit: 1.
+Actual HTTP requests: 0/70.
+Candidate behavioral regression: NOT RUN.
+Cleanup: PASS.
+Evidence: execution-validation/rev2-attempt1/RESULT.md.
+
+FP-2 and OBS-1 remain OPEN.
+No shared lab deployment authorized.
