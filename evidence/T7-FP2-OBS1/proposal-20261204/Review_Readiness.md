@@ -35,3 +35,14 @@ Audit-test remains NOT RUN.
 
 All 13 post-change acceptance cases remain NOT RUN.
 No security sign-off or risk acceptance is granted.
+
+## Candidate scope update - 2026-12-04
+
+- Candidate_Scope.md records the confirmed baseline,
+  proposed scope and mandatory approval gates.
+- Original override template checksum verified.
+- Supported ticket identifier forms confirmed.
+- Local rule ID uniqueness remains unverified.
+- Concrete configuration diff remains pending.
+- Candidate syntax and execution remain NOT RUN.
+- No active gateway or Compose changes.

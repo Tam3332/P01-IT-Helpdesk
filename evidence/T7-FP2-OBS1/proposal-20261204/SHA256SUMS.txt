@@ -1,3 +1,4 @@
+24359f445a44740eabc192ce46ec3c848614128c8f5625421e3947214439a024  ./Candidate_Scope.md
 8ef9c6e50d7164b7ee1792a644571c7f891b3df8768c7e44888713d1a1ad9ffd  ./Candidate_Validation.md
 77fa904af1ac46b1b12b4cb13729bb165a91e9894429b9d83971cd0c34649e00  ./Debug_Volume_Cleanup.md
 d1c60d891d9ec2d53f891d569d4bb784bf628c1a1ec5bcc37b1cc71afba4efd7  ./fixtures/FP2-D01.json
@@ -10,4 +11,4 @@ d1c60d891d9ec2d53f891d569d4bb784bf628c1a1ec5bcc37b1cc71afba4efd7  ./fixtures/FP2
 74baeadafa7a3f7562ec61507b71ae5fc89110b373e49bab703a5b38457bbe27  ./FP2_Narrow_Fix_Proposal.md
 0d285078d885d80b6d8aa9cfc33722ccacd3b8f31072d252a8c6ddecc6ccb9d0  ./image-config-manifest.txt
 8e9f2f7082fb2a0001698b62df84998e2e3a4d9a7ee4c337c33c459fdb4b2c82  ./native-audit-redacted.json
-ea2f2bbedd60cb9fee50f9f88e5a46c5fe7b26e2a3e33afa94d2b8aa92cedf1b  ./Review_Readiness.md
+fabc6d6d2f6f36cef2fcacaea6012101c5aa5b42097c1c347cf7d5be2abaca36  ./Review_Readiness.md
