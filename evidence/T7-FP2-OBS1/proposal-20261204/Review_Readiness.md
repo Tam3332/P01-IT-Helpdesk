@@ -104,3 +104,41 @@ No security sign-off or risk acceptance is granted.
 - PR103 remains Draft.
 - FP-2 and OBS-1 remain OPEN.
 - No deployment approval or security sign-off.
+
+## Rev2 execution attempt 2 - 2026-12-04
+
+- Isolated Kali execution authorized by Khiem.
+- Harness v6 completed baseline and candidate.
+- HTTP requests: 70/70.
+- Behavioral results: 33 PASS, 2 REVIEW.
+- Readiness and nginx syntax: PASS.
+- Native WAF ID uniqueness: PASS 70/70.
+- CSV and sanitized audit cross-check: PASS.
+- Cleanup and checksum verification: PASS.
+- Candidate rev2 SHA256 unchanged.
+
+The earlier execution v3 STOP is retained as
+historical evidence.
+
+Remaining review gates:
+
+- Assess U01 and U02 URI normalization behavior.
+- Confirm application routing equivalence.
+- Review residual SQL injection inspection risk.
+- Address limited matched-target audit evidence.
+- Verify deployment configuration and rollback.
+- Obtain explicit candidate approval.
+- Complete independent post-deployment acceptance.
+
+Evidence:
+execution-validation/rev2-attempt2/RESULT.md
+
+PR103 remains Draft.
+FP-2 and OBS-1 remain OPEN.
+SEC-TC-HD-02/04 remain PARTIAL.
+R-01 remains OPEN.
+BUG-HD-012 closure remains scoped per PR109.
+
+All 13 post-change acceptance cases remain NOT RUN.
+Execution authorization is not deployment approval.
+No security sign-off or residual risk acceptance.

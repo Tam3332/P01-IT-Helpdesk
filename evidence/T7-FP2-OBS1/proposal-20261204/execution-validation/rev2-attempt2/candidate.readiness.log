@@ -1,0 +1,4 @@
+# candidate readiness: deadline cứng 60s; mỗi lệnh docker ≤ min(5s, thời gian còn lại) + kill grace 1s; READY chỉ khi state=running, đủ 3 điều kiện và chưa quá deadline
+2026-12-04T17:53:35Z t=1s state=running/0 entrypoint_done=0 pid1="/bin/sh /docker-entrypoint.sh nginx -g daemon off;" workers=0
+2026-12-04T17:53:36Z t=2s state=running/0 entrypoint_done=1 pid1="nginx: master process nginx -g daemon off;" workers=2
+READY t=2s

@@ -175,3 +175,42 @@ execution-validation/rev2-attempt1/RESULT.md.
 
 FP-2 and OBS-1 remain OPEN.
 No shared lab deployment or risk acceptance.
+
+## 10. Rev2 execution attempt 2 - 2026-12-04
+
+Harness v6 completed isolated execution on a
+separate Kali VirtualBox VM with Khiem's authorization.
+
+The candidate rev2 configuration was not modified.
+
+- Baseline: 35 HTTP requests.
+- Candidate: 35 HTTP requests.
+- Total: 70/70.
+- Behavioral results: 33 PASS, 2 REVIEW.
+- Native WAF ID uniqueness: 70/70.
+- CSV and sanitized audit correlation: PASS.
+- Cleanup and checksum verification: PASS.
+
+The tested legitimate FP-2 cases passed through
+the WAF to the mock upstream.
+
+The tested SQLi and XSS controls remained blocked.
+Rule 920350 remained active in OBS-1 controls.
+WAF On, PL1 and thresholds 5/4 were preserved.
+
+URI normalization cases U01 and U02 require
+review before candidate approval.
+
+Sanitized audit targets are empty arrays.
+Direct matched-target evidence remains limited.
+
+See execution-validation/rev2-attempt2/RESULT.md.
+
+These results establish isolated behavioral evidence,
+not real application acceptance or security sign-off.
+
+All 13 post-change acceptance cases remain NOT RUN.
+PR103 remains Draft.
+FP-2 and OBS-1 remain OPEN.
+
+No shared lab deployment or residual risk acceptance.
