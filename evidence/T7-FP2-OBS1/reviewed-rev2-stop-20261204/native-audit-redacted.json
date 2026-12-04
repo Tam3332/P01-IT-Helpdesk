@@ -1,0 +1,352 @@
+[
+  {
+    "case": "FP2-D01",
+    "host_type": "numeric",
+    "transaction": {
+      "time_stamp": "Fri Dec  4 05:54:57 2026",
+      "unique_id": "5fab90b33019895237a9f4cee38f827b",
+      "is_interrupted": true,
+      "request": {
+        "method": "POST",
+        "uri": "/api/v1/tickets/<REDACTED>/comments",
+        "expected_route_shape": true
+      },
+      "response": {
+        "http_code": 403
+      },
+      "messages": [
+        {
+          "ruleId": "920350",
+          "targets_observed": [
+            "REQUEST_HEADERS:Host"
+          ],
+          "severity": "4",
+          "ver": "OWASP_CRS/4.30.0",
+          "reported_score": null
+        },
+        {
+          "ruleId": "942230",
+          "targets_observed": [
+            "ARGS:json.commentText"
+          ],
+          "severity": "2",
+          "ver": "OWASP_CRS/4.30.0",
+          "reported_score": null
+        },
+        {
+          "ruleId": "949110",
+          "targets_observed": [
+            "TX:BLOCKING_INBOUND_ANOMALY_SCORE"
+          ],
+          "severity": "0",
+          "ver": "OWASP_CRS/4.30.0",
+          "reported_score": 8
+        }
+      ]
+    }
+  },
+  {
+    "case": "FP2-D01",
+    "host_type": "dns",
+    "transaction": {
+      "time_stamp": "Fri Dec  4 05:54:58 2026",
+      "unique_id": "3a6905b83f4819de1e9bd3f1dbf652ae",
+      "is_interrupted": true,
+      "request": {
+        "method": "POST",
+        "uri": "/api/v1/tickets/<REDACTED>/comments",
+        "expected_route_shape": true
+      },
+      "response": {
+        "http_code": 403
+      },
+      "messages": [
+        {
+          "ruleId": "942230",
+          "targets_observed": [
+            "ARGS:json.commentText"
+          ],
+          "severity": "2",
+          "ver": "OWASP_CRS/4.30.0",
+          "reported_score": null
+        },
+        {
+          "ruleId": "949110",
+          "targets_observed": [
+            "TX:BLOCKING_INBOUND_ANOMALY_SCORE"
+          ],
+          "severity": "0",
+          "ver": "OWASP_CRS/4.30.0",
+          "reported_score": 5
+        }
+      ]
+    }
+  },
+  {
+    "case": "FP2-D02",
+    "host_type": "numeric",
+    "transaction": {
+      "time_stamp": "Fri Dec  4 05:54:59 2026",
+      "unique_id": "03c3256e3644efe0edf49b6a99cb27e3",
+      "is_interrupted": true,
+      "request": {
+        "method": "POST",
+        "uri": "/api/v1/tickets/<REDACTED>/comments",
+        "expected_route_shape": true
+      },
+      "response": {
+        "http_code": 403
+      },
+      "messages": [
+        {
+          "ruleId": "920350",
+          "targets_observed": [
+            "REQUEST_HEADERS:Host"
+          ],
+          "severity": "4",
+          "ver": "OWASP_CRS/4.30.0",
+          "reported_score": null
+        },
+        {
+          "ruleId": "942230",
+          "targets_observed": [
+            "ARGS:json.commentText"
+          ],
+          "severity": "2",
+          "ver": "OWASP_CRS/4.30.0",
+          "reported_score": null
+        },
+        {
+          "ruleId": "949110",
+          "targets_observed": [
+            "TX:BLOCKING_INBOUND_ANOMALY_SCORE"
+          ],
+          "severity": "0",
+          "ver": "OWASP_CRS/4.30.0",
+          "reported_score": 8
+        }
+      ]
+    }
+  },
+  {
+    "case": "FP2-D02",
+    "host_type": "dns",
+    "transaction": {
+      "time_stamp": "Fri Dec  4 05:55:00 2026",
+      "unique_id": "ce81a6cf04fb7a49174556de4c95b881",
+      "is_interrupted": true,
+      "request": {
+        "method": "POST",
+        "uri": "/api/v1/tickets/<REDACTED>/comments",
+        "expected_route_shape": true
+      },
+      "response": {
+        "http_code": 403
+      },
+      "messages": [
+        {
+          "ruleId": "942230",
+          "targets_observed": [
+            "ARGS:json.commentText"
+          ],
+          "severity": "2",
+          "ver": "OWASP_CRS/4.30.0",
+          "reported_score": null
+        },
+        {
+          "ruleId": "949110",
+          "targets_observed": [
+            "TX:BLOCKING_INBOUND_ANOMALY_SCORE"
+          ],
+          "severity": "0",
+          "ver": "OWASP_CRS/4.30.0",
+          "reported_score": 5
+        }
+      ]
+    }
+  },
+  {
+    "case": "FP2-D03",
+    "host_type": "numeric",
+    "transaction": {
+      "time_stamp": "Fri Dec  4 05:55:01 2026",
+      "unique_id": "c1d2d82a1409df377f5ce8829eb76e02",
+      "is_interrupted": false,
+      "request": {
+        "method": "POST",
+        "uri": "/api/v1/tickets/<REDACTED>/comments",
+        "expected_route_shape": true
+      },
+      "response": {
+        "http_code": 201
+      },
+      "messages": [
+        {
+          "ruleId": "920350",
+          "targets_observed": [
+            "REQUEST_HEADERS:Host"
+          ],
+          "severity": "4",
+          "ver": "OWASP_CRS/4.30.0",
+          "reported_score": null
+        }
+      ]
+    }
+  },
+  {
+    "case": "FP2-D03",
+    "host_type": "dns",
+    "transaction": {
+      "time_stamp": "Fri Dec  4 05:55:02 2026",
+      "unique_id": "8d6d8fa272ddbc494fb665ee5eb122c0",
+      "is_interrupted": false,
+      "request": {
+        "method": "POST",
+        "uri": "/api/v1/tickets/<REDACTED>/comments",
+        "expected_route_shape": true
+      },
+      "response": {
+        "http_code": 201
+      },
+      "messages": []
+    }
+  },
+  {
+    "case": "FP2-D04",
+    "host_type": "numeric",
+    "transaction": {
+      "time_stamp": "Fri Dec  4 05:55:03 2026",
+      "unique_id": "a0653ce80074055b8c6b110df814b40b",
+      "is_interrupted": false,
+      "request": {
+        "method": "POST",
+        "uri": "/api/v1/tickets/<REDACTED>/comments",
+        "expected_route_shape": true
+      },
+      "response": {
+        "http_code": 201
+      },
+      "messages": [
+        {
+          "ruleId": "920350",
+          "targets_observed": [
+            "REQUEST_HEADERS:Host"
+          ],
+          "severity": "4",
+          "ver": "OWASP_CRS/4.30.0",
+          "reported_score": null
+        }
+      ]
+    }
+  },
+  {
+    "case": "FP2-D04",
+    "host_type": "dns",
+    "transaction": {
+      "time_stamp": "Fri Dec  4 05:55:04 2026",
+      "unique_id": "ff08d5218371de23719d11db1a1b5052",
+      "is_interrupted": false,
+      "request": {
+        "method": "POST",
+        "uri": "/api/v1/tickets/<REDACTED>/comments",
+        "expected_route_shape": true
+      },
+      "response": {
+        "http_code": 201
+      },
+      "messages": []
+    }
+  },
+  {
+    "case": "FP2-D05",
+    "host_type": "numeric",
+    "transaction": {
+      "time_stamp": "Fri Dec  4 05:55:05 2026",
+      "unique_id": "b207cef66247044daa275b749f61ef71",
+      "is_interrupted": false,
+      "request": {
+        "method": "POST",
+        "uri": "/api/v1/tickets/<REDACTED>/comments",
+        "expected_route_shape": true
+      },
+      "response": {
+        "http_code": 201
+      },
+      "messages": [
+        {
+          "ruleId": "920350",
+          "targets_observed": [
+            "REQUEST_HEADERS:Host"
+          ],
+          "severity": "4",
+          "ver": "OWASP_CRS/4.30.0",
+          "reported_score": null
+        }
+      ]
+    }
+  },
+  {
+    "case": "FP2-D05",
+    "host_type": "dns",
+    "transaction": {
+      "time_stamp": "Fri Dec  4 05:55:07 2026",
+      "unique_id": "50d15d77b8b7c9aa1db66934e210f3c1",
+      "is_interrupted": false,
+      "request": {
+        "method": "POST",
+        "uri": "/api/v1/tickets/<REDACTED>/comments",
+        "expected_route_shape": true
+      },
+      "response": {
+        "http_code": 201
+      },
+      "messages": []
+    }
+  },
+  {
+    "case": "FP2-D06",
+    "host_type": "numeric",
+    "transaction": {
+      "time_stamp": "Fri Dec  4 05:55:08 2026",
+      "unique_id": "5dbb0e62956890238a5592cca5df9b93",
+      "is_interrupted": false,
+      "request": {
+        "method": "POST",
+        "uri": "/api/v1/tickets/<REDACTED>/comments",
+        "expected_route_shape": true
+      },
+      "response": {
+        "http_code": 201
+      },
+      "messages": [
+        {
+          "ruleId": "920350",
+          "targets_observed": [
+            "REQUEST_HEADERS:Host"
+          ],
+          "severity": "4",
+          "ver": "OWASP_CRS/4.30.0",
+          "reported_score": null
+        }
+      ]
+    }
+  },
+  {
+    "case": "FP2-D06",
+    "host_type": "dns",
+    "transaction": {
+      "time_stamp": "Fri Dec  4 05:55:09 2026",
+      "unique_id": "48337f9c41804d355a7d3892c82bf362",
+      "is_interrupted": false,
+      "request": {
+        "method": "POST",
+        "uri": "/api/v1/tickets/<REDACTED>/comments",
+        "expected_route_shape": true
+      },
+      "response": {
+        "http_code": 201
+      },
+      "messages": []
+    }
+  }
+]

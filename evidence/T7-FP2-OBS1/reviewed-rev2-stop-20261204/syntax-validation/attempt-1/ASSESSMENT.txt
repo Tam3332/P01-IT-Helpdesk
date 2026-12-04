@@ -1,0 +1,18 @@
+FP-2 candidate syntax validation - Attempt 1
+Date: 2026-12-04
+
+Baseline: nginx -t exit 0, 856 local rules.
+Candidate: nginx -t exit 0, 857 local rules.
+Broken: nginx -t exit 0, 857 local rules.
+
+Candidate override rendered correctly.
+Override include order before CRS confirmed.
+Candidate adds one local rule compared to baseline.
+
+Negative control was unexpectedly accepted.
+Overall syntax validation: INCONCLUSIVE.
+Security regression: NOT RUN.
+Candidate approval: PENDING.
+Shared lab deployment: NOT PERFORMED.
+
+FP-2 and OBS-1 remain OPEN.

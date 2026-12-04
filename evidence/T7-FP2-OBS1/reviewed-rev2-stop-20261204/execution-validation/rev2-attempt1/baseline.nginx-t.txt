@@ -1,0 +1,4 @@
+2026/12/04 15:54:40 [emerg] 78#78: host not found in resolver "RESOLVERS" in /etc/nginx/nginx.conf:22
+nginx: [emerg] host not found in resolver "RESOLVERS" in /etc/nginx/nginx.conf:22
+nginx: configuration file /etc/nginx/nginx.conf test failed
+nginx_t_exit=1

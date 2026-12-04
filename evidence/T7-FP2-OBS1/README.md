@@ -57,3 +57,8 @@ a separate reviewable diff and approval before deployment.
 - evidence/T6-01/REVIEW_FINAL_20261129.md
 - evidence/T6-15/exclusions.csv
 - PR #70, PR #76, PR #77
+
+
+## Snapshot rev2 và execution STOP đã review
+
+Lượt 04/12 tại PR103, commit df6560d, được lưu nguyên byte trong [reviewed-rev2-stop-20261204](reviewed-rev2-stop-20261204/REVIEWED_20261205.md). Manifest 50/50, execution 12/12, script 3/3, fixture 6/6 khớp. Syntax 4/4 có log hỗ trợ; execution STOP 0/70, behavioral regression NOT RUN. PR103 vẫn Draft/REQUEST_CHANGES; FP-2/OBS-1 OPEN, chưa duyệt deploy hoặc chấp nhận residual risk; xem ghi chú review và lỗi harness trước rerun. Snapshot và candidate/script lưu trữ không phải bản được duyệt triển khai.
