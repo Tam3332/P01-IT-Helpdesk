@@ -1,0 +1,30 @@
+Date: 2026-12-04
+Environment: Isolated mock gateway
+
+Requests executed: 12
+HTTP 403: 4
+HTTP 201: 8
+Audit correlation: 12/12
+
+Root cause:
+Rule 942230 matches ARGS:json.commentText.
+DNS Host: inbound anomaly score 5.
+Numeric Host: inbound anomaly score 8.
+Rule 920350 contributes 3 additional points.
+Rule 949110 enforces the blocking threshold.
+
+Changing numeric Host to DNS does not resolve FP-2.
+
+Cleanup:
+Audit settings restored to RelevantOnly/AZ.
+nginx -t passed.
+Debug containers and network removed.
+Debug volumes retained.
+
+Limitations:
+Access log was not collected.
+Results obtained on isolated mock.
+Production fix and regression tests not executed.
+
+FP-2: Root cause identified, OPEN.
+OBS-1: OPEN.
