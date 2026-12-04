@@ -46,3 +46,17 @@ No security sign-off or risk acceptance is granted.
 - Concrete configuration diff remains pending.
 - Candidate syntax and execution remain NOT RUN.
 - No active gateway or Compose changes.
+
+## Concrete candidate update - 2026-12-04
+
+- Candidate supplied by Khanh.
+- Candidate config: modsecurity-override.conf.template.example
+- Config diff: candidate-config.patch
+- SHA256 recorded in image-config-manifest.txt.
+- Baseline template hash verified.
+- Candidate syntax validation: NOT RUN.
+- Security regression: NOT RUN.
+- Effective rule execution: NOT VERIFIED.
+- Residual security risk: pending Khiem review.
+- Status: NOT APPROVED - NOT IMPLEMENTED.
+- FP-2 and OBS-1 remain OPEN.

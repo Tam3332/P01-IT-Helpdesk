@@ -132,3 +132,33 @@ Template generation and configuration copy mechanisms
 were confirmed by static inspection.
 
 Candidate configuration execution remains NOT RUN.
+
+=== Candidate preflight inspection ===
+Date: 2026-12-04
+
+Provisional local rule ID: 10001.
+Static search in /etc/nginx/templates and
+/opt/owasp-crs returned GREP_EXIT=1.
+
+No matching ID was found in the searched paths.
+Full effective configuration uniqueness remains
+subject to candidate validation.
+
+The setup.conf.template confirms that
+modsecurity-override.conf is included before CRS.
+
+Candidate syntax and execution remain NOT RUN.
+No shared lab configuration was modified.
+
+=== Candidate config and diff ===
+Date: 2026-12-04
+Candidate author: Khanh
+Status: NOT APPROVED - NOT IMPLEMENTED
+Baseline template:
+1063145a6a20922d17b7c75afee4938883d6d57f2b7584b33a085cf8291c3198  /tmp/fp2-override-original.conf
+Candidate and patch:
+0b55be1c6e043be5dc07c95d69ef441d4b54acc95ad3b4894173c90217950d94  evidence/T7-FP2-OBS1/proposal-20261204/modsecurity-override.conf.template.example
+8b7201540ed152b39cf320675ac825223d14b5e4ee939e3d6aa6fa771588252e  evidence/T7-FP2-OBS1/proposal-20261204/candidate-config.patch
+Syntax validation: NOT RUN
+Security regression: NOT RUN
+Shared lab configuration: unchanged by this work
