@@ -2,6 +2,39 @@
 
 Dự án OJT tích hợp Kỹ thuật phần mềm (SE) và An toàn thông tin (IA), thực hiện trong 7 tuần. Nhóm xây dựng hệ thống quản lý hỗ trợ CNTT có phân quyền, bảo vệ dữ liệu ticket và giám sát bảo mật.
 
+## Chạy nhanh trên môi trường lab mới
+
+Thực hiện trong **Bash trên Ubuntu/Linux có Docker Engine và Docker Compose v2**. Máy cần Git, OpenSSL và Python3. Đây là hướng dẫn tạo stack lab mới; khi cập nhật VM nhóm đang có dữ liệu, dùng [quy trình triển khai/rollback](evidence/T6-15/DEPLOY_CHINH.md) để giữ đúng project, overrides và volumes.
+
+1. Clone repo và chọn commit đã review. Trong thư mục repo, sao chép `.env.example` thành `.env` nếu chưa có; điền `POSTGRES_PASSWORD`, `JWT_SECRET` thật và `HTTPS_PORT` phù hợp. `openssl rand -hex 32` dùng để sinh khóa JWT mới cho môi trường mới. Secret và mật khẩu tài khoản demo lấy qua kênh riêng của nhóm; không dùng giá trị `CHANGE_ME` hoặc chép secret lên repo/ảnh.
+2. Chuẩn bị `server.crt`/`server.key` và đặt `WAF_TLS_DIR` trong `.env` theo [§2 chuẩn bị TLS riêng](evidence/T6-15/DEPLOY_CHINH.md#2-cập-nhật-đúng-bản-và-chuẩn-bị-tls). Image WAF chạy non-root nên phải kiểm quyền đọc key theo UID/GID của image; chạy script tạo chứng chỉ tự ký đơn thuần chưa đủ cho bước này. Lab mới có thể tạo cert bằng `sh scripts/gen-self-signed-cert.sh localhost` rồi chuẩn bị bản sao TLS đúng quyền theo hướng dẫn. Không chạy lại lệnh tạo cert trên VM hiện hành.
+3. Sau khi `.env` và TLS đã sẵn sàng, chạy lần lượt; dừng nếu một lệnh lỗi:
+
+```bash
+set -eu
+docker compose config --quiet
+docker compose build backend frontend
+docker compose pull postgres nginx
+docker compose run --rm --no-deps -T nginx nginx -t
+docker compose up -d --no-build
+docker compose exec -T nginx nginx -t
+docker compose ps
+```
+
+Mở `https://localhost:<HTTPS_PORT>` theo `.env` và dùng tài khoản do nhóm cung cấp riêng. Mẫu `.env` khởi tạo với WAF **DetectionOnly**; chuyển On theo quy trình review và kiểm thử. Runtime lab nhóm đã báo On/PL1/5/4 là trạng thái theo evidence riêng, không thay bằng giá trị mặc định của máy mới. Base Compose không publish DB/backend; chỉ gateway HTTPS nhận kết nối từ ngoài.
+
+Monitoring là sidecar tùy chọn. Sau khi kiểm volumes/quyền/tài nguyên, cùng project lab mới có thể bật bằng:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.monitoring.yml --profile monitoring up -d --no-deps monitoring
+```
+
+Theo dõi bước kiểm tra nhanh tại [scripts/lab-check.sh](scripts/lab-check.sh), smoke GET tại [scripts/waf/smoke.py](scripts/waf/smoke.py), và toàn bộ yêu cầu vận hành trong [05 Deployment](docs/05_Deployment_Operations_Guide.docx). Smoke hoặc trạng thái container không thay regression chức năng, xác minh TLS hay security sign-off. Hướng dẫn này được đối chiếu với source; chưa chạy một stack mới trong lần cập nhật tài liệu.
+
+## Hồ sơ Final Review
+
+[Bản gộp PR94](evidence/T7-01/README.md) giữ phần SE/IA và giới hạn nghiệm thu. [Bảng chốt trạng thái 10 tài liệu](docs/FINAL_REVIEW_STATUS_20261204.md) ghi rõ phiên bản đang có, chủ sở hữu và phần còn chờ; chỉ đổi Reviewed khi có căn cứ review của đúng bản nộp. Không yêu cầu tạo/gộp/nộp PPT; 09 và các deck cũ là tham khảo.
+
 ## Liên kết làm việc
 
 - [Board và backlog tuần 1](https://github.com/users/Tam3332/projects/1)
@@ -89,9 +122,9 @@ Lần đầu chưa có nhánh local: dùng `git switch --track origin/frontend` 
 
 Các file 01–02–03–08 trong `docs/` là tài liệu dùng chung. Khi sửa Word, thống nhất người đang giữ bản chỉnh sửa; dẫn phiên bản/link nguồn trong PR vì không thể tự gộp nội dung nhị phân an toàn như file text.
 
-## Việc cần đồng bộ theo SRS mới: REOPEN_PENDING
+## Lịch sử đối chiếu SRS ngày 31/10: REOPEN_PENDING
 
-**Trạng thái: cần SE–IA đối chiếu và cập nhật; việc chia nhánh chưa triển khai thay đổi nghiệp vụ này.**
+**Đây là ghi nhận tại mốc 31/10, được giữ làm lịch sử.** REOPEN_PENDING và luồng duyệt/từ chối đã có trong mã hiện hành; xem kết quả từng build tại 04 và evidence/T6-02. Danh sách việc dưới đây không phải trạng thái tồn hiện hành.
 
 Nguồn đối chiếu là [SRS Trí cập nhật ngày 30/10/2026](https://docs.google.com/document/d/1iGDgs5MjEbOUycZbdVMG-zL4vRov60f5/edit), các phần HD07/P3 và quy tắc reopen. SRS mới bổ sung `REOPEN_PENDING` cho ticket trong lúc chờ Manager duyệt. Cần phân biệt trạng thái ticket này với `PENDING` của bản ghi yêu cầu mở lại.
 
@@ -119,8 +152,8 @@ docs/       Tài liệu và biểu mẫu 00–09, bảng phân công
 evidence/   Bằng chứng có mô tả, nguồn gốc và nội dung đã che dữ liệu nhạy cảm
 diagrams/   BPMN, DFD, ERD; file chỉnh sửa được và bản xuất
 src/frontend/   Giao diện React hiện có — Chính
-src/backend/    Vị trí backend — Cường/Trí; README chưa phải mã ứng dụng
-src/monitoring/ Vị trí monitoring — Hoà; README chưa phải dịch vụ chạy được
+src/backend/    Backend Spring Boot, pom.xml, Dockerfile và mã ứng dụng — Cường/Trí
+src/monitoring/ Monitoring Python, bộ kiểm thử và công cụ schema — Hoà
 database/       Schema và dữ liệu khởi tạo — Cường/Trí
 docker-compose.yml  Cấu hình tích hợp — Nhi/Chính phối hợp SE
 ```
@@ -140,5 +173,3 @@ Header khởi tạo của 10 biểu mẫu ngày 22/10/2026: P01, Group2, thành 
 Giữ mã T1-01…T1-07 và HD/IA-HD/TH/TC/EV nhất quán. Board dùng Todo, In Progress, Review và Done. Chuyển Review khi có bản nháp và link; chỉ Done khi đầu ra được kiểm tra và có bằng chứng thực tế. Phần setup không tự đánh hoàn thành nội dung threat model hoặc phần việc của các thành viên.
 
 Không đưa mật khẩu, token thật hoặc dữ liệu cá nhân nhạy cảm vào repo/evidence. Chỉ kiểm thử trong môi trường được phép, theo scope và quy trình phê duyệt của dự án. Hướng dẫn triển khai hiện có tại [DEPLOY_NOTES.md](DEPLOY_NOTES.md); frontend có [README riêng](src/frontend/README.md). Việc có Compose hoặc ảnh giao diện chưa chứng minh toàn bộ hệ thống đã chạy tích hợp hay đạt kiểm thử bảo mật.
-
-

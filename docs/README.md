@@ -5,3 +5,8 @@ Bản tổng hợp hiện hành: 04 v2.15, 06 v0.6, 07 v0.10, 08 v2.10 Draft ng�
 ## Hồ sơ Review1 lịch sử
 
 Bộ Review 1 hiện tại: **v1.2 Draft, 30/10/2026** cho 01–02–03–08, 12 slide và kịch bản. Xem [README Review 1](README_Review1.md) và [CHANGELOG v1.2](CHANGELOG_v1.2.md). Các biểu mẫu 00/04/05/06/07/09 giữ phiên bản của từng owner. Bản 7 slide là lịch sử v1.1; dùng bộ 12 slide cho lần review này.
+
+
+## Chốt nộp Final Review04/12
+
+00v0.2 Reviewed trong phạm vi hướng dẫn/danh mục, đã ghi GVHD Ngô Đăng Hà An. Xem[bảng chốt00–09](FINAL_REVIEW_STATUS_20261204.md) để biết tài liệu đang chờ chủ sở hữu. Bản01/03/05 chưa chốt Reviewed bản nộp; không đổi kết quả kiểm thử hoặc chữ ký nghiệm thu từ việc chuyển trạng thái tài liệu.
